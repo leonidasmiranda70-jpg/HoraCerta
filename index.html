@@ -239,13 +239,13 @@ function switchAuth(){authMode=authMode==="register"?"login":"register";renderAu
 function showMessage(id,msg){$(id).textContent=msg;$(id).style.display="block";}
 function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 async function ensureBusiness(user){
- let {data,error}=await sb.from("businesses").select("*").eq("owner_id",user.id).maybeSingle();
+ let {data,error}=await sb.from("businesses").select("id,name,slug,category,phone,created_at").eq("owner_id",user.id).maybeSingle();
  if(error) throw error;
  if(data){currentBusiness=data;return data;}
  const meta=user.user_metadata||{};
  const name=(meta.business_name||"Meu negócio").trim();
  const slug=slugify(name)+"-"+user.id.slice(0,6);
- const created=await sb.from("businesses").insert({owner_id:user.id,name,slug,category:"Profissional"}).select().single();
+ const created=await sb.from("businesses").insert({owner_id:user.id,name,slug,category:"Profissional"}).select("id,name,slug,category,phone,created_at").single();
  if(created.error) throw created.error;
  currentBusiness=created.data;return created.data;
 }
