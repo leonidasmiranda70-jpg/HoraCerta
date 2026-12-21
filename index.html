@@ -154,6 +154,24 @@ footer{padding:27px 0;color:var(--muted);font-size:11px}.foot{display:flex;justi
  </div>
 </main>
 
+
+<main id="bookingPage" class="hidden app-shell">
+ <div class="wrap"><div class="auth-card" style="max-width:620px">
+  <button class="link-button" onclick="goHome()">← Voltar ao HoraCerta</button>
+  <h2 id="bookingBusiness">Agendar atendimento</h2><p id="bookingSubtitle">Escolha um serviço e solicite seu horário.</p>
+  <form id="realBookingForm">
+   <div class="field"><label>Serviço</label><select id="bookingService" required><option value="">Carregando serviços...</option></select></div>
+   <div class="field" style="margin-top:14px"><label>Seu nome</label><input id="customerName" required maxlength="100" placeholder="Nome completo"></div>
+   <div class="field" style="margin-top:14px"><label>WhatsApp</label><input id="customerPhone" required maxlength="30" placeholder="(DDD) 99999-9999"></div>
+   <div class="form-grid" style="margin-top:14px">
+    <div class="field"><label>Data</label><input id="bookingDate" type="date" required></div>
+    <div class="field"><label>Horário</label><input id="bookingTime" type="time" required></div>
+   </div>
+   <button class="btn primary" style="width:100%;margin-top:18px" type="submit">Solicitar agendamento</button>
+  </form><div id="bookingResult" class="result"></div>
+ </div></div>
+</main>
+
 <main id="dashboardPage" class="hidden app-shell">
  <div class="wrap">
   <div class="app-top"><div><h1 id="dashTitle">Painel do negócio</h1><p>Seu espaço de demonstração no HoraCerta.</p></div><div><button class="btn outline small" onclick="goHome()">Ver site</button> <button class="btn primary small" onclick="logout()">Sair</button></div></div>
@@ -161,7 +179,19 @@ footer{padding:27px 0;color:var(--muted);font-size:11px}.foot{display:flex;justi
   <div class="panel">
    <h3 style="font:700 17px Manrope;margin:0 0 4px">Sua página de agendamento</h3>
    <p style="font-size:12px;color:var(--muted);margin:0 0 15px">Este é um endereço de demonstração local. Na versão online, cada negócio terá um link público próprio.</p>
-   <button class="btn subtle small" onclick="copyBookingLink()">Copiar link demonstrativo</button>
+   <button id="bookingLinkButton" class="btn subtle small" onclick="copyBookingLink()">Copiar meu link de agendamento</button>
+  </div>
+  
+  <div class="panel">
+   <h3 style="font:700 17px Manrope;margin:0 0 15px">Cadastrar serviço</h3>
+   <form id="serviceForm" class="form-grid">
+    <div class="field"><label>Nome do serviço</label><input id="serviceName" required maxlength="100" placeholder="Ex.: Corte de cabelo"></div>
+    <div class="field"><label>Duração (minutos)</label><input id="serviceDuration" type="number" min="5" max="480" value="30" required></div>
+    <div class="field"><label>Preço (R$)</label><input id="servicePrice" type="number" min="0" step="0.01" value="35.00" required></div>
+    <div class="field" style="justify-content:end"><button class="btn primary" type="submit">Adicionar serviço</button></div>
+   </form>
+   <div id="serviceResult" class="result"></div>
+   <div id="servicesList" style="margin-top:15px;font-size:13px;color:var(--muted)">Carregando serviços...</div>
   </div>
   <div class="panel">
    <h3 style="font:700 17px Manrope;margin:0 0 15px">Solicitações de agendamento</h3>
@@ -176,7 +206,139 @@ footer{padding:27px 0;color:var(--muted);font-size:11px}.foot{display:flex;justi
 
 <footer><div class="wrap foot"><a class="logo" href="#" onclick="goHome()">hora<b>certa.</b></a><span>© <span id="year"></span> HoraCerta. Um jeito mais simples de organizar o dia.</span><span>Privacidade · Termos</span></div></footer>
 
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+const SUPABASE_URL = "https://llnuajjcoaqzkcsrzaaz.supabase.co";
+const SUPABASE_KEY = "sb_publishable_-p877-JlJut_CyIasXi-Jg_hWI0s5Kx";
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const $ = id => document.getElementById(id);
+let authMode = "register", chosenPlan = "Essencial", currentBusiness = null, bookingBusiness = null;
+const slugify = s => (s||"negocio").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,35) || "negocio";
+function showOnly(id){
+ ["publicPage","authPage","dashboardPage","bookingPage"].forEach(x=>$(x).classList.toggle("hidden",x!==id));
+ const privatePage=id!=="publicPage";
+ $("mainNav").classList.toggle("hidden",privatePage);
+ $("navActions").classList.toggle("hidden",privatePage);
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function goHome(){ history.replaceState(null,"",location.pathname); showOnly("publicPage");}
+function showAuth(mode,plan){authMode=mode||"register";chosenPlan=plan||"Essencial";showOnly("authPage");renderAuth();}
+function renderAuth(){
+ const registering=authMode==="register";
+ $("authTitle").textContent=registering?"Criar sua conta":"Que bom ter você de volta";
+ $("authSubtitle").textContent=registering?"Monte seu espaço no HoraCerta · Plano "+chosenPlan+".":"Entre para acessar o painel do seu negócio.";
+ $("businessFields").classList.toggle("hidden",!registering);
+ $("businessName").required=registering;$("ownerName").required=registering;
+ $("authSubmit").textContent=registering?"Criar minha conta":"Entrar";
+ $("authSwitch").textContent=registering?"Já tenho conta. Entrar":"Ainda não tenho conta. Criar";
+ $("authResult").style.display="none";
+}
+function switchAuth(){authMode=authMode==="register"?"login":"register";renderAuth();}
+function showMessage(id,msg){$(id).textContent=msg;$(id).style.display="block";}
+function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+async function ensureBusiness(user){
+ let {data,error}=await sb.from("businesses").select("*").eq("owner_id",user.id).maybeSingle();
+ if(error) throw error;
+ if(data){currentBusiness=data;return data;}
+ const meta=user.user_metadata||{};
+ const name=(meta.business_name||"Meu negócio").trim();
+ const slug=slugify(name)+"-"+user.id.slice(0,6);
+ const created=await sb.from("businesses").insert({owner_id:user.id,name,slug,category:"Profissional"}).select().single();
+ if(created.error) throw created.error;
+ currentBusiness=created.data;return created.data;
+}
+async function showDashboard(){
+ const {data:{user},error}=await sb.auth.getUser();
+ if(error||!user){showAuth("login");return;}
+ try{
+  const business=await ensureBusiness(user);
+  $("dashTitle").textContent=business.name;
+  $("statPlan").textContent="Aguardando ativação";
+  $("statServices").textContent="0";
+  $("bookingLinkText") && ($("bookingLinkText").textContent=location.origin+location.pathname+"?agenda="+business.slug);
+  showOnly("dashboardPage");
+  await loadDashboardData();
+ }catch(e){alert("Não foi possível abrir seu painel: "+e.message);}
+}
+async function loadDashboardData(){
+ if(!currentBusiness)return;
+ const [services,appointments]=await Promise.all([
+  sb.from("services").select("*").eq("business_id",currentBusiness.id).order("created_at"),
+  sb.from("appointments").select("*").eq("business_id",currentBusiness.id).order("appointment_date").order("appointment_time")
+ ]);
+ if(services.error)throw services.error;if(appointments.error)throw appointments.error;
+ $("statServices").textContent=services.data.length;
+ $("statTotal").textContent=appointments.data.length;
+ $("servicesList").innerHTML=services.data.length?services.data.map(s=>'<div style="padding:9px 0;border-bottom:1px solid var(--line)"><b>'+escapeHtml(s.name)+'</b> · '+s.duration_minutes+' min · R$ '+(s.price_cents/100).toFixed(2).replace(".",",")+'</div>').join(""):"Nenhum serviço cadastrado ainda.";
+ $("appointmentsBody").innerHTML=appointments.data.length?appointments.data.map(a=>'<tr><td>'+escapeHtml(a.customer_name)+'</td><td>'+escapeHtml(services.data.find(s=>s.id===a.service_id)?.name||"Serviço")+'</td><td>'+escapeHtml(a.appointment_date)+'</td><td>'+escapeHtml(String(a.appointment_time).slice(0,5))+'</td><td><span class="pill">'+escapeHtml(a.status==="confirmed"?"Confirmado":a.status==="cancelled"?"Cancelado":"Pendente")+'</span></td></tr>').join(""):'<tr><td colspan="5" class="empty">Nenhuma solicitação por enquanto.</td></tr>';
+ const link=location.origin+location.pathname+"?agenda="+encodeURIComponent(currentBusiness.slug);
+ const btn=$("bookingLinkButton");if(btn){btn.onclick=()=>navigator.clipboard.writeText(link).then(()=>alert("Link copiado! "+link));}
+}
+$("authForm").addEventListener("submit",async e=>{
+ e.preventDefault();$("authSubmit").disabled=true;$("authResult").style.display="none";
+ const email=$("email").value.trim().toLowerCase(),password=$("password").value;
+ try{
+  if(authMode==="register"){
+   const businessName=$("businessName").value.trim(),ownerName=$("ownerName").value.trim();
+   const {data,error}=await sb.auth.signUp({email,password,options:{data:{business_name:businessName,owner_name:ownerName},emailRedirectTo:location.origin+location.pathname}});
+   if(error)throw error;
+   if(!data.session){showMessage("authResult","Conta criada. Confira seu e-mail para confirmar o cadastro e depois entre no HoraCerta.");return;}
+   await showDashboard();
+  }else{
+   const {error}=await sb.auth.signInWithPassword({email,password});if(error)throw error;
+   await showDashboard();
+  }
+ }catch(err){showMessage("authResult",err.message||"Não foi possível concluir. Tente novamente.");}
+ finally{$("authSubmit").disabled=false;}
+});
+$("serviceForm").addEventListener("submit",async e=>{
+ e.preventDefault();if(!currentBusiness)return;
+ const name=$("serviceName").value.trim(),duration_minutes=Number($("serviceDuration").value),price_cents=Math.round(Number($("servicePrice").value)*100);
+ const {error}=await sb.from("services").insert({business_id:currentBusiness.id,name,duration_minutes,price_cents});
+ if(error){showMessage("serviceResult",error.message);return;}
+ $("serviceForm").reset();$("serviceDuration").value=30;$("servicePrice").value="35.00";showMessage("serviceResult","Serviço cadastrado.");await loadDashboardData();
+});
+async function logout(){await sb.auth.signOut();currentBusiness=null;goHome();}
+function copyBookingLink(){
+ if(!currentBusiness)return;
+ const link=location.origin+location.pathname+"?agenda="+encodeURIComponent(currentBusiness.slug);
+ navigator.clipboard.writeText(link).then(()=>alert("Link de agendamento copiado!"));
+}
+async function openBooking(slug){
+ showOnly("bookingPage");
+ const {data:business,error}=await sb.from("businesses").select("id,name,slug,category").eq("slug",slug).maybeSingle();
+ if(error||!business){$("bookingBusiness").textContent="Página não encontrada";$("bookingSubtitle").textContent="Confira se o link está correto.";return;}
+ bookingBusiness=business;$("bookingBusiness").textContent="Agendar com "+business.name;
+ $("bookingSubtitle").textContent="Escolha um serviço e solicite seu horário.";
+ const {data:services,error:serviceError}=await sb.from("services").select("id,name,duration_minutes,price_cents").eq("business_id",business.id).eq("active",true);
+ if(serviceError){showMessage("bookingResult",serviceError.message);return;}
+ $("bookingService").innerHTML='<option value="">Escolha um serviço</option>'+services.map(s=>'<option value="'+s.id+'">'+escapeHtml(s.name)+' · R$ '+(s.price_cents/100).toFixed(2).replace(".",",")+' · '+s.duration_minutes+' min</option>').join("");
+ $("bookingDate").min=new Date().toISOString().slice(0,10);
+}
+$("realBookingForm").addEventListener("submit",async e=>{
+ e.preventDefault();if(!bookingBusiness)return;
+ const payload={business_id:bookingBusiness.id,service_id:$("bookingService").value,customer_name:$("customerName").value.trim(),customer_phone:$("customerPhone").value.trim(),appointment_date:$("bookingDate").value,appointment_time:$("bookingTime").value,status:"pending"};
+ const {error}=await sb.from("appointments").insert(payload);
+ if(error){showMessage("bookingResult",error.code==="23505"?"Esse horário acabou de ser ocupado. Escolha outro.":error.message);return;}
+ showMessage("bookingResult","Solicitação enviada! O profissional poderá confirmar o horário.");
+ $("realBookingForm").reset();
+});
+$("demoDate").min=new Date().toISOString().slice(0,10);
+$("demoForm").addEventListener("submit",e=>{e.preventDefault();showMessage("demoResult","Esta demonstração é apenas ilustrativa. Para agendar de verdade, use o link de um profissional cadastrado.");});
+$("year").textContent=new Date().getFullYear();
+(async()=>{
+ const slug=new URLSearchParams(location.search).get("agenda");
+ if(slug){await openBooking(slug);return;}
+ const {data:{session}}=await sb.auth.getSession();
+ if(session)await showDashboard();else goHome();
+})();
+</script>
+<script>
+const SUPABASE_URL = "https://llnuajjcoaqzkcsrzaaz.supabase.co";
+const SUPABASE_KEY = "sb_publishable_-p877-JlJut_CyIasXi-Jg_hWI0s5Kx";
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const $ = id => document.getElementById(id);
 let authMode = "register";
 let chosenPlan = "Essencial";
