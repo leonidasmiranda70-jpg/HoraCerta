@@ -313,8 +313,8 @@ function supportPage(){
  const messages=$("flexSupportMessages"),input=$("flexSupportInput");
  function addMessage(text,who){const el=document.createElement("div");el.className="support-message "+who;el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight;}
  function answer(raw){
-  const q=raw.toLocaleLowerCase("pt-BR").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"");
-  if(/\\b(ola|oi|bom dia|boa tarde|boa noite|ajuda)\\b/.test(q))return "Oi! Me conta o que você está tentando fazer no Flextimix. Posso te guiar passo a passo.";
+  const q=raw.toLocaleLowerCase("pt-BR").normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  if(/\b(ola|oi|bom dia|boa tarde|boa noite|ajuda)\b/.test(q))return "Oi! Me conta o que você está tentando fazer no Flextimix. Posso te guiar passo a passo.";
   if(/(cadastro|criar conta|registrar|entrar|login|google|senha|esqueci)/.test(q))return "Para começar, use “Criar conta” na página inicial. Depois de entrar, conclua os dados básicos do negócio. Se já tem uma conta, toque em “Entrar”. Se aparecer erro, envie o texto exato da mensagem.";
   if(/(configur|negocio|empresa|estabelecimento|onboarding|perfil)/.test(q))return "Depois de entrar, conclua a configuração inicial com o nome do negócio e a área de atuação. No painel, abra “Configurações” para atualizar nome, categoria e WhatsApp. O endereço público da página também aparece nessa área.";
   if(/(servico|preco|duracao|minutos|catalogo)/.test(q))return "No painel, abra “Serviços”. Informe nome, duração em minutos, preço e disponibilidade; depois toque em “Adicionar serviço”. Deixe ativo apenas o que o cliente pode solicitar.";
