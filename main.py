@@ -12,6 +12,16 @@ async def home():
     return FileResponse(ROOT / "index.html")
 
 
+@app.get("/sitemap.xml", include_in_schema=False)
+async def sitemap():
+    return FileResponse(ROOT / "sitemap.xml", media_type="application/xml")
+
+
+@app.get("/robots.txt", include_in_schema=False)
+async def robots():
+    return FileResponse(ROOT / "robots.txt", media_type="text/plain")
+
+
 @app.get("/{full_path:path}", include_in_schema=False)
 async def spa_fallback(full_path: str):
     if full_path.startswith("api/"):
