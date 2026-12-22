@@ -8,11 +8,11 @@ INJECTION = [
 ]
 SENSITIVE = {
     "chargeback": r"chargeback|contestação de pagamento|disputa de pagamento",
-    "judicial": r"processo|advogado|procon|juizado|ação judicial|intimação",
+    "judicial": r"processo|processar|advogado|procon|juizado|ação judicial|intimação",
     "billing": r"cobrança duplicada|cobrado duas vezes|pagamento duplicado|fraude|paguei e não liberou|pagamento não entrou|plano não liberou",
     "scheduling_conflict": r"horário duplicado|mesmo horário|conflito de horário|dois clientes.{0,30}horário|sobreposição de horário|agendamento duplicado",
     "refund_exception": r"estorno fora do prazo|reembolso fora do prazo",
-    "lgpd_delete": r"(excluir|apagar|deletar).{0,40}(meus dados|dados pessoais|minha conta)|direito ao apagamento",
+    "lgpd_delete": r"(excluir|exclua|apagar|apague|deletar|delete).{0,40}(meus dados|dados pessoais|minha conta)|direito ao apagamento",
     "abuse": r"\b(vagabundo|inútil|idiota|desgraça|lixo|golpista)\b"
 }
 CURRENCY = re.compile(r"R\$\s?\d+(?:[.,]\d{1,2})?|\b\d+(?:[.,]\d{1,2})?\s+reais?\b", re.I)
