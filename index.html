@@ -91,61 +91,6 @@ body{background:var(--bg);color:var(--ink)}
 @media(max-width:620px){.mobile-bottom-nav{background:rgba(255,255,255,.99)}}
 
 
-/* Assistente de suporte flutuante */
-.support-launcher{position:fixed;right:22px;bottom:22px;z-index:80;width:60px;height:60px;border:0;border-radius:50%;background:#e11d48;color:#fff;box-shadow:0 9px 28px rgba(136,19,55,.28);display:grid;place-items:center;transition:transform .18s,box-shadow .18s}
-.support-launcher:hover{transform:translateY(-3px);box-shadow:0 13px 32px rgba(136,19,55,.34)}
-.support-launcher svg{width:26px;height:26px}
-.support-panel{position:fixed;z-index:81;right:22px;bottom:94px;width:min(370px,calc(100vw - 28px));height:min(540px,calc(100dvh - 125px));background:#fff;border:1px solid #f1dce2;border-radius:18px;box-shadow:0 20px 65px rgba(41,35,41,.2);display:none;overflow:hidden;flex-direction:column}
-.support-panel.open{display:flex}
-.support-top{padding:17px 18px;background:#fff8f9;border-bottom:1px solid #f1dce2;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.support-top strong{display:block;font:700 15px Manrope,sans-serif;color:#292329}
-.support-top small{color:#756b70;font-size:11px}
-.support-close{border:0;background:transparent;color:#756b70;font-size:24px;line-height:1;padding:2px 5px}
-.support-messages{padding:16px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:11px;background:#fff}
-.support-message{max-width:88%;padding:11px 13px;border-radius:14px;font-size:13px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
-.support-message.bot{align-self:flex-start;background:#fff1f4;color:#3b3035;border-bottom-left-radius:5px}
-.support-message.user{align-self:flex-end;background:#e11d48;color:#fff;border-bottom-right-radius:5px}
-.support-suggestions{display:flex;gap:7px;flex-wrap:wrap;padding:0 14px 12px;background:#fff}
-.support-suggestions button{border:1px solid #f1dce2;background:#fff;color:#9f1239;border-radius:20px;padding:7px 10px;font-size:11px}
-.support-form{display:flex;gap:8px;padding:12px;border-top:1px solid #f1dce2;background:#fff}
-.support-form input{min-width:0;flex:1;border:1px solid #e9dce0;border-radius:12px;padding:11px 12px;outline:none;font-size:13px}
-.support-form input:focus{border-color:#e11d48;box-shadow:0 0 0 3px rgba(225,29,72,.09)}
-.support-form button{width:42px;flex:0 0 42px;border:0;border-radius:12px;background:#e11d48;color:#fff;font-size:18px}
-@media(max-width:520px){.support-launcher{right:16px;bottom:16px;width:56px;height:56px}.support-panel{right:10px;bottom:82px;width:calc(100vw - 20px);height:min(570px,calc(100dvh - 105px))}}
-
-
-.support-page{min-height:calc(100vh - 150px);padding:38px 0 54px;background:#fff8f9}.support-layout{width:min(860px,92%);margin:0 auto}.support-back{display:inline-flex;align-items:center;gap:8px;color:#756b70;font-size:13px;margin-bottom:20px}.support-card{background:#fff;border:1px solid #f1dce2;border-radius:20px;box-shadow:0 14px 42px rgba(41,35,41,.07);overflow:hidden}.support-page-head{padding:25px 26px;border-bottom:1px solid #f1dce2}.support-page-head h1{font:800 25px Manrope,sans-serif;letter-spacing:-.7px;margin:5px 0;color:#292329}.support-page-head p{margin:0;color:#756b70;font-size:13px}.support-page-messages{height:min(54vh,490px);min-height:300px;overflow:auto;padding:22px;background:#fff;display:flex;flex-direction:column;gap:12px}.support-page-form{display:flex;gap:10px;padding:15px;border-top:1px solid #f1dce2;background:#fff}.support-page-form input{min-width:0;flex:1;border:1px solid #e9dce0;border-radius:12px;padding:13px;outline:none}.support-page-form input:focus{border-color:#e11d48;box-shadow:0 0 0 3px rgba(225,29,72,.09)}.support-page-form button{border:0;border-radius:12px;background:#e11d48;color:white;padding:0 20px;font-weight:700}.support-page-hints{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 16px}.support-page-hints button{border:1px solid #f1dce2;background:#fff8f9;color:#9f1239;border-radius:20px;padding:8px 12px;font-size:12px}@media(max-width:560px){.support-page{padding:22px 0 35px}.support-page-head{padding:20px}.support-page-head h1{font-size:22px}.support-page-messages{height:56vh;min-height:280px;padding:16px}.support-page-form{padding:11px}.support-page-form button{padding:0 15px}}
-
-
-/* Conversa Flextimix AI */
-.support-page{min-height:calc(100vh - 150px);padding:28px 0 42px;background:#fff8f9}
-.support-layout{width:min(900px,94%);margin:0 auto}
-.chat-card{display:flex;flex-direction:column;min-height:min(760px,calc(100vh - 190px))}
-.chat-head{display:flex;justify-content:space-between;align-items:center;gap:16px}
-.chat-brand{display:flex;align-items:center;gap:14px}
-.chat-avatar{width:46px;height:46px;flex:0 0 46px;border-radius:15px;background:#ffe4eb;color:#be123c;display:grid;place-items:center;font-size:25px}
-.chat-head h1{font:800 23px Manrope,sans-serif;letter-spacing:-.7px;margin:3px 0;color:#292329}
-.chat-head p{margin:0;color:#756b70;font-size:13px}
-.chat-online{font-size:11px;color:#557b61;white-space:nowrap}
-.chat-online i{display:inline-block;width:7px;height:7px;background:#50a66a;border-radius:50%;margin-right:5px}
-.support-page-messages{flex:1;height:auto;min-height:360px;max-height:58vh;overflow:auto;padding:24px;background:#fff;display:flex;flex-direction:column;gap:14px}
-.support-message{max-width:min(78%,620px);padding:12px 15px;border-radius:16px;font-size:14px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
-.support-message.bot{align-self:flex-start;background:#f5f1f2;color:#342d30;border-bottom-left-radius:5px}
-.support-message.user{align-self:flex-end;background:#e11d48;color:#fff;border-bottom-right-radius:5px}
-.chat-composer-wrap{position:relative;padding:13px 15px 8px;border-top:1px solid #f1dce2;background:#fff}
-.chat-form{align-items:flex-end;gap:9px;padding:0;border:0}
-.chat-form textarea{min-width:0;flex:1;resize:none;max-height:140px;min-height:46px;border:1px solid #e9dce0;border-radius:15px;padding:12px 14px;outline:none;font:14px/1.45 "DM Sans",sans-serif;color:#292329;background:#fff}
-.chat-form textarea:focus{border-color:#e11d48;box-shadow:0 0 0 3px rgba(225,29,72,.09)}
-.emoji-toggle,.chat-send{height:44px;width:44px;flex:0 0 44px;border:0;border-radius:13px;display:grid;place-items:center;cursor:pointer}
-.emoji-toggle{background:#fff0f3;color:#9f1239;font-size:24px}
-.chat-send{background:#e11d48;color:white;font-size:20px}
-.chat-hint{text-align:center;color:#a0969a;font-size:10px;margin:6px 0 0}
-.emoji-picker{position:absolute;bottom:72px;left:16px;z-index:5;width:250px;padding:10px;background:#fff;border:1px solid #f1dce2;border-radius:14px;box-shadow:0 12px 32px rgba(41,35,41,.14);grid-template-columns:repeat(4,1fr);gap:5px}
-.emoji-picker:not(.hidden){display:grid}
-.emoji-picker button{height:39px;border:0;border-radius:8px;background:#fff8f9;font-size:21px;cursor:pointer}
-.emoji-picker button:hover{background:#ffe4eb}
-.chat-disclaimer{text-align:center;color:#95888e;font-size:11px;margin:12px 0}
-@media(max-width:560px){.support-page{padding:14px 0 22px}.support-layout{width:96%}.chat-card{min-height:calc(100dvh - 145px);border-radius:15px}.chat-head{align-items:flex-start;padding:17px}.chat-avatar{width:40px;height:40px;flex-basis:40px}.chat-head h1{font-size:20px}.chat-head p{max-width:240px;font-size:12px}.chat-online{font-size:10px}.support-page-messages{min-height:300px;max-height:none;padding:16px}.support-message{max-width:88%;font-size:13px}.chat-composer-wrap{padding:10px 9px 7px}.chat-form{gap:7px}.emoji-toggle,.chat-send{width:40px;height:42px;flex-basis:40px}.chat-form textarea{min-height:42px;padding:10px 11px;font-size:16px}.chat-disclaimer{font-size:10px}}
 
 </style></head><body>
 <header id="siteHeader"><div class="wrap nav">
@@ -155,7 +100,6 @@ body{background:var(--bg);color:var(--ink)}
 </div></header>
 <div id="root"></div>
 <footer class="page-foot" id="siteFooter"><div class="wrap" style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center"><span>© <span id="year"></span> Flextimix · Agenda organizada para negócios reais.</span><nav aria-label="Links legais" style="display:flex;gap:16px;flex-wrap:wrap"><a href="/termos" data-route="/termos">Termos de Uso</a><a href="/privacidade" data-route="/privacidade">Privacidade</a><a href="/reembolso" data-route="/reembolso">Reembolso e Cancelamento</a></nav></div></footer>
-<button class="support-launcher" id="flexSupportLauncher" type="button" aria-label="Abrir atendimento"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg></button>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL="https://llnuajjcoaqzkcsrzaaz.supabase.co";
@@ -338,48 +282,8 @@ if(route==="/app/configuracoes"){appShell("settings","Configurações",`<section
 appShell("home","Visão geral",`<div class="stats"><div class="stat"><small>Solicitações recebidas</small><strong>${state.appointments.length}</strong></div><div class="stat"><small>Serviços ativos</small><strong>${state.services.filter(s=>s.active).length}</strong></div><div class="stat"><small>Plano</small><strong style="font-size:17px">${plans[state.subscription?.plan]?.label||"Essencial"}</strong></div></div>${setupAndAnalytics()}<section class="panel"><h2>Próximos atendimentos</h2><p>Pedidos recentes e horários confirmados.</p>${appointmentRows()}<a class="btn soft small" href="/app/agenda" data-route="/app/agenda" style="margin-top:14px">Ver agenda completa</a></section>`);bindAppointmentActions();const qrCopy=$("qrCopy");if(qrCopy)qrCopy.onclick=async()=>{try{await navigator.clipboard.writeText(location.origin+"/b/"+state.business.slug);qrCopy.textContent="Endereço copiado";}catch{prompt("Copie o endereço:",location.origin+"/b/"+state.business.slug);}};}
 async function clientPage(slug){setHeader("client");$("root").innerHTML='<main class="wrap"><div class="client-card card">Carregando página...</div></main>';const {data:b,error}=await sb.from("businesses").select("id,name,slug,category,phone").eq("slug",slug).maybeSingle();if(error||!b){$("root").innerHTML='<main class="wrap"><div class="client-card card"><span class="eyebrow">Página indisponível</span><h1>Não encontramos esse negócio.</h1><p class="muted">O link pode estar incorreto ou a página não está publicada.</p></div></main>';return;}const {data:isActive}=await sb.rpc("is_business_publicly_active",{target_business_id:b.id});if(!isActive){$("root").innerHTML='<main class="wrap"><div class="client-card card"><span class="eyebrow">Página indisponível</span><h1>Esta página está temporariamente indisponível.</h1><p class="muted">O profissional precisa regularizar a assinatura para voltar a receber agendamentos.</p></div></main>';return;}const {data:services,error:se}=await sb.from("services").select("id,name,duration_minutes,price_cents").eq("business_id",b.id).eq("active",true).order("created_at");if(se){$("root").innerHTML='<main class="wrap"><div class="client-card card">Não foi possível carregar os serviços.</div></main>';return;}$("root").innerHTML=`<main class="wrap"><div class="client-card card"><span class="eyebrow">${esc(b.category)}</span><h1>${esc(b.name)}</h1><p class="muted">Escolha um serviço e solicite seu horário.</p><form id="bookingForm"><div class="field"><label>Serviço</label><select id="bookService" required><option value="">Selecione</option>${services.map(s=>'<option value="'+s.id+'">'+esc(s.name)+' · '+s.duration_minutes+' min · R$ '+(s.price_cents/100).toFixed(2).replace(".",",")+'</option>').join("")}</select></div><div id="bookingPreview" class="booking-preview">Selecione um serviço para ver duração e valor.</div><div class="field"><label>Seu nome</label><input id="customer" required maxlength="100"></div><div class="field"><label>WhatsApp</label><input id="customerPhone" required maxlength="30"></div><div class="form-grid"><div class="field"><label>Data</label><input id="bookDate" type="date" min="${new Date().toISOString().slice(0,10)}" required></div><div class="field"><label>Horário</label><input id="bookTime" type="time" required></div></div><button class="btn primary" type="submit">Solicitar agendamento</button></form><div id="bookingMessage"></div></div></main>`;const updatePreview=()=>{const selected=services.find(s=>s.id===$("bookService").value);$("bookingPreview").innerHTML=selected?"<strong>"+esc(selected.name)+"</strong><br>"+selected.duration_minutes+" minutos · R$ "+(selected.price_cents/100).toFixed(2).replace(".",","):"Selecione um serviço para ver duração e valor.";};$("bookService").addEventListener("change",updatePreview);$("bookingForm").onsubmit=async e=>{e.preventDefault();const service=services.find(s=>s.id===$("bookService").value);if(!service){msg("bookingMessage","Selecione um serviço.",true);return;}const {error}=await sb.from("appointments").insert({business_id:b.id,service_id:service.id,customer_name:$("customer").value.trim(),customer_phone:$("customerPhone").value.trim(),appointment_date:$("bookDate").value,appointment_time:$("bookTime").value,status:"pending"});if(error){msg("bookingMessage",error.code==="23505"?"Esse horário já foi solicitado. Escolha outro.":error.message,true);return;}const date=new Date($("bookDate").value+"T12:00:00").toLocaleDateString("pt-BR");$("root").innerHTML='<main class="wrap"><div class="client-card card receipt"><div class="receipt-mark">✓</div><span class="eyebrow">Pedido enviado</span><h1>Solicitação recebida!</h1><p class="muted">Seu pedido foi enviado para '+esc(b.name)+'. O horário ainda depende da confirmação do profissional.</p><div class="receipt-details"><div><span>Serviço</span><strong>'+esc(service.name)+'</strong></div><div><span>Data</span><strong>'+date+'</strong></div><div><span>Horário</span><strong>'+esc($("bookTime").value)+'</strong></div><div><span>Valor</span><strong>R$ '+(service.price_cents/100).toFixed(2).replace(".",",")+'</strong></div><div><span>Cliente</span><strong>'+esc($("customer").value.trim())+'</strong></div></div><p class="muted" style="font-size:12px">Guarde estas informações. Se precisar alterar o pedido, entre em contato diretamente com o estabelecimento.</p></div></main>';};}
 
-function supportPage(){
- setHeader("public");
- $("root").innerHTML=`<main class="support-page"><div class="support-layout"><a class="support-back" href="/" data-route="/">← Voltar ao Flextimix</a><section class="support-card chat-card"><header class="support-page-head chat-head"><div class="chat-brand"><span class="chat-avatar">✦</span><div><span class="eyebrow">FLEXTIMIX AI</span><h1>Vamos conversar.</h1><p>Pode escrever do seu jeito. Estou aqui para ajudar.</p></div></div><span class="chat-online"><i></i> disponível</span></header><div class="support-page-messages" id="flexSupportMessages" aria-live="polite"><div class="support-message bot">Olá! 😊 Sou o assistente do Flextimix. Pode me contar sua dúvida ou o que aconteceu.</div></div><div class="chat-composer-wrap"><div class="emoji-picker hidden" id="flexEmojiPicker" aria-label="Escolher emoji"><button type="button">😀</button><button type="button">😂</button><button type="button">🥹</button><button type="button">😍</button><button type="button">🤔</button><button type="button">😎</button><button type="button">😭</button><button type="button">❤️</button><button type="button">👍</button><button type="button">🙏</button><button type="button">🔥</button><button type="button">✨</button><button type="button">🎉</button><button type="button">💡</button><button type="button">🚀</button><button type="button">😊</button></div><form class="support-page-form chat-form" id="flexSupportForm"><button class="emoji-toggle" id="flexEmojiToggle" type="button" aria-label="Abrir emojis" title="Emojis">☺</button><textarea id="flexSupportInput" maxlength="5000" rows="1" placeholder="Digite sua mensagem..." autocomplete="off" aria-label="Digite sua mensagem"></textarea><button class="chat-send" id="flexChatSend" type="submit" aria-label="Enviar mensagem" title="Enviar">➤</button></form><p class="chat-hint">Enter para enviar · Shift + Enter para pular linha</p></div></section><p class="chat-disclaimer">O assistente usa informações oficiais do Flextimix. Casos que exigem análise serão encaminhados para atendimento humano.</p></div></main>`;
- const messages=$("flexSupportMessages"),input=$("flexSupportInput"),picker=$("flexEmojiPicker"),form=$("flexSupportForm"),sendButton=$("flexChatSend");
- const makeId=()=>window.crypto?.randomUUID?crypto.randomUUID():"s"+Date.now().toString(36)+Math.random().toString(36).slice(2);
- let sessionId=sessionStorage.getItem("flex_ai_session");
- if(!sessionId){sessionId=makeId();sessionStorage.setItem("flex_ai_session",sessionId);}
- const tenantId=String(state.business?.id||state.business?.slug||"public-widget");
- function addMessage(text,who,feedbackId){
-  const el=document.createElement("div");el.className="support-message "+who;el.textContent=text;messages.appendChild(el);
-  if(who==="bot"&&feedbackId){
-   const action=document.createElement("button");action.type="button";action.className="chat-feedback";action.textContent="👎 Não resolveu";
-   action.style.cssText="display:block;margin:5px 0 10px 8px;border:0;background:transparent;color:var(--muted);font-size:11px;cursor:pointer";
-   action.addEventListener("click",async()=>{action.disabled=true;try{await fetch("/api/suporte/feedback",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({session_id:sessionId,tenant_id:tenantId,message_id:feedbackId,rating:"thumbs_down"})});action.textContent="Obrigado pelo feedback";}catch(e){action.textContent="Não foi possível enviar";}});
-   messages.appendChild(action);
-  }
-  messages.scrollTop=messages.scrollHeight;return el;
- }
- async function send(value){
-  const v=(value||"").trim();if(!v||sendButton.disabled)return;
-  addMessage(v,"user");input.value="";input.style.height="auto";picker.classList.add("hidden");sendButton.disabled=true;
-  const typing=addMessage("Estou pensando...","bot");
-  try{
-   const response=await fetch("/api/suporte/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({session_id:sessionId,tenant_id:tenantId,mensagem:v})});
-   const data=await response.json();
-   typing.remove();
-   if(!response.ok)throw new Error(data.detail||"Não foi possível enviar agora.");
-   const reply=String(data.resposta||"Não consegui preparar uma resposta neste momento.");
-   addMessage(reply,"bot",makeId());
-   if(data.handoff_humano){const note=document.createElement("div");note.className="chat-hint";note.style.cssText="padding:0 10px 8px";note.textContent="Este caso precisa de atendimento humano. Contato: suporteaoclientehoracerta@gmail.com";messages.appendChild(note);messages.scrollTop=messages.scrollHeight;}
-  }catch(err){typing.remove();addMessage("Não consegui conectar ao atendimento agora. Tente novamente em instantes ou escreva para suporteaoclientehoracerta@gmail.com.","bot");}
-  finally{sendButton.disabled=false;input.focus();}
- }
- form.addEventListener("submit",e=>{e.preventDefault();send(input.value);});
- input.addEventListener("input",()=>{input.style.height="auto";input.style.height=Math.min(input.scrollHeight,140)+"px";});
- input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send(input.value);}});
- $("flexEmojiToggle").addEventListener("click",()=>picker.classList.toggle("hidden"));
- picker.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const a=input.selectionStart,z=input.selectionEnd,emoji=b.textContent;input.value=input.value.slice(0,a)+emoji+input.value.slice(z);input.focus();input.setSelectionRange(a+emoji.length,a+emoji.length);picker.classList.add("hidden");input.dispatchEvent(new Event("input"));});
- document.addEventListener("click",e=>{if(!e.target.closest("#flexEmojiPicker")&&!e.target.closest("#flexEmojiToggle"))picker.classList.add("hidden");},{once:true});
-}
+
 async function renderRoute(){const p=path();try{await refreshSession();if(state.user){state.plan=sessionStorage.getItem("hc_selected_plan")||state.user.user_metadata?.selected_plan||state.plan;}if(p==="/"||p===""){home();if(location.hash){document.getElementById(location.hash.slice(1))?.scrollIntoView();}if(state.user){$("publicActions").innerHTML='<a class="btn primary small" href="/app" data-route="/app">Meu painel</a><button class="btn outline small" id="homeLogout">Sair</button>';$("homeLogout").onclick=async()=>{await sb.auth.signOut();state.user=null;go("/");};}return;}
-if(p==="/suporte"){supportPage();return;}
 if(["/termos","/privacidade","/reembolso"].includes(p)){legalPage(p);return;}
 if(p==="/login"||p==="/cadastro"){if(state.user){go("/app");return;}authPage(p==="/cadastro");return;}
 if(p==="/onboarding"){if(!state.user){go("/login");return;}await loadAccount();if(state.business){go("/app");return;}onboarding();return;}
@@ -389,8 +293,6 @@ go("/");}catch(err){setHeader("public");$("root").innerHTML='<main class="wrap">
 $("year").textContent=new Date().getFullYear();
 sb.auth.onAuthStateChange((_event,session)=>{state.user=session?.user||null;});
 renderRoute();
-const supportLauncher=document.getElementById("flexSupportLauncher");
-if(supportLauncher)supportLauncher.addEventListener("click",()=>go("/suporte"));
 
 
 
