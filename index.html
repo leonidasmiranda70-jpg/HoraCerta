@@ -340,25 +340,38 @@ async function clientPage(slug){setHeader("client");$("root").innerHTML='<main c
 
 function supportPage(){
  setHeader("public");
- $("root").innerHTML=`<main class="support-page"><div class="support-layout"><a class="support-back" href="/" data-route="/">← Voltar ao Flextimix</a><section class="support-card chat-card"><header class="support-page-head chat-head"><div class="chat-brand"><span class="chat-avatar">✦</span><div><span class="eyebrow">FLEXTIMIX AI</span><h1>Vamos conversar.</h1><p>Pode escrever do seu jeito. Estou aqui para trocar ideias e ajudar.</p></div></div><span class="chat-online"><i></i> disponível</span></header><div class="support-page-messages" id="flexSupportMessages" aria-live="polite"><div class="support-message bot">Olá! 😊 Eu sou a inteligência artificial do Flextimix. Pode conversar comigo livremente: fazer perguntas, pedir ideias, explicar um problema ou simplesmente bater papo.</div></div><div class="chat-composer-wrap"><div class="emoji-picker hidden" id="flexEmojiPicker" aria-label="Escolher emoji"><button type="button">😀</button><button type="button">😂</button><button type="button">🥹</button><button type="button">😍</button><button type="button">🤔</button><button type="button">😎</button><button type="button">😭</button><button type="button">❤️</button><button type="button">👍</button><button type="button">🙏</button><button type="button">🔥</button><button type="button">✨</button><button type="button">🎉</button><button type="button">💡</button><button type="button">🚀</button><button type="button">😊</button></div><form class="support-page-form chat-form" id="flexSupportForm"><button class="emoji-toggle" id="flexEmojiToggle" type="button" aria-label="Abrir emojis" title="Emojis">☺</button><textarea id="flexSupportInput" maxlength="5000" rows="1" placeholder="Digite sua mensagem..." autocomplete="off" aria-label="Digite sua mensagem"></textarea><button class="chat-send" type="submit" aria-label="Enviar mensagem" title="Enviar">➤</button></form><p class="chat-hint">Enter para enviar · Shift + Enter para pular linha</p></div></section><p class="chat-disclaimer">As respostas atuais ainda são uma versão inicial. A conexão com um modelo de IA real será ativada na próxima etapa.</p></div></main>`;
- const messages=$("flexSupportMessages"),input=$("flexSupportInput"),picker=$("flexEmojiPicker");
- function addMessage(text,who){const el=document.createElement("div");el.className="support-message "+who;el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight;}
- function answer(raw){
-  const q=raw.toLocaleLowerCase("pt-BR").normalize("NFD").replace(/[\u0300-\u036f]/g,"");
-  if(/\b(ola|oi|bom dia|boa tarde|boa noite|ajuda)\b/.test(q))return "Oi! 😊 Que bom conversar com você. O que está passando pela sua cabeça?";
-  if(/(cadastro|criar conta|registrar|entrar|login|google|senha|esqueci)/.test(q))return "Posso ajudar com isso. Para criar sua conta, use “Criar conta” na página inicial e siga as etapas. Se aparecer algum erro, me conte exatamente o que aconteceu.";
-  if(/(configur|negocio|empresa|estabelecimento|onboarding|perfil)/.test(q))return "Vamos organizar isso. Depois de entrar, abra “Configurações” no painel para atualizar os dados do seu negócio. Se me disser o que quer mudar, te explico o caminho.";
-  if(/(servico|preco|duracao|minutos|catalogo)/.test(q))return "Acesse “Serviços” no painel para cadastrar nome, duração e preço. Quer ajuda para organizar seus serviços ou definir os preços?";
-  if(/(agenda|horario|disponibilidade|encaixe|conflito)/.test(q))return "A agenda fica no painel, na opção “Agenda”. Ali você acompanha os pedidos e os horários. Me conte o que você quer fazer nela.";
-  if(/(agendamento|marcar|cliente|pedido|solicitacao|confirmar|cancelar|falta)/.test(q))return "Os clientes usam seu link público para escolher um serviço e solicitar um horário. O pedido aparece na sua agenda para você acompanhar. Se tiver uma situação específica, pode explicar.";
-  if(/(link|pagina publica|compartilhar|divulgar)/.test(q))return "Seu link público pode ser encontrado no painel, em “Configurações”. Você pode compartilhar esse endereço com seus clientes.";
-  if(/(plano|assinatura|teste|gratis|7 dias|pagamento|mercado pago|cobranca|renovar)/.test(q))return "O Flextimix oferece 7 dias corridos de teste grátis. Na área “Assinatura” você consulta os planos e segue para o Mercado Pago. Cada pagamento aprovado libera um mês; não há renovação automática habilitada no momento.";
-  if(/(erro|bug|problema|nao funciona|travou|falha)/.test(q))return "Vamos tentar resolver juntos. Me diga em qual tela aconteceu e copie a mensagem de erro, se houver. Não envie senha, códigos de verificação ou dados do cartão.";
-  if(/(humano|pessoa|atendente|suporte|falar com)/.test(q))return "Se quiser falar com uma pessoa, escreva para suporteaoclientehoracerta@gmail.com. Nunca envie sua senha.";
-  return "Entendi o que você escreveu. Neste momento ainda estou usando respostas iniciais e não consigo compreender qualquer assunto como uma IA completa. Essa conversa será conectada a um modelo de inteligência artificial na próxima etapa.";
+ $("root").innerHTML=`<main class="support-page"><div class="support-layout"><a class="support-back" href="/" data-route="/">← Voltar ao Flextimix</a><section class="support-card chat-card"><header class="support-page-head chat-head"><div class="chat-brand"><span class="chat-avatar">✦</span><div><span class="eyebrow">FLEXTIMIX AI</span><h1>Vamos conversar.</h1><p>Pode escrever do seu jeito. Estou aqui para ajudar.</p></div></div><span class="chat-online"><i></i> disponível</span></header><div class="support-page-messages" id="flexSupportMessages" aria-live="polite"><div class="support-message bot">Olá! 😊 Sou o assistente do Flextimix. Pode me contar sua dúvida ou o que aconteceu.</div></div><div class="chat-composer-wrap"><div class="emoji-picker hidden" id="flexEmojiPicker" aria-label="Escolher emoji"><button type="button">😀</button><button type="button">😂</button><button type="button">🥹</button><button type="button">😍</button><button type="button">🤔</button><button type="button">😎</button><button type="button">😭</button><button type="button">❤️</button><button type="button">👍</button><button type="button">🙏</button><button type="button">🔥</button><button type="button">✨</button><button type="button">🎉</button><button type="button">💡</button><button type="button">🚀</button><button type="button">😊</button></div><form class="support-page-form chat-form" id="flexSupportForm"><button class="emoji-toggle" id="flexEmojiToggle" type="button" aria-label="Abrir emojis" title="Emojis">☺</button><textarea id="flexSupportInput" maxlength="5000" rows="1" placeholder="Digite sua mensagem..." autocomplete="off" aria-label="Digite sua mensagem"></textarea><button class="chat-send" id="flexChatSend" type="submit" aria-label="Enviar mensagem" title="Enviar">➤</button></form><p class="chat-hint">Enter para enviar · Shift + Enter para pular linha</p></div></section><p class="chat-disclaimer">O assistente usa informações oficiais do Flextimix. Casos que exigem análise serão encaminhados para atendimento humano.</p></div></main>`;
+ const messages=$("flexSupportMessages"),input=$("flexSupportInput"),picker=$("flexEmojiPicker"),form=$("flexSupportForm"),sendButton=$("flexChatSend");
+ const makeId=()=>window.crypto?.randomUUID?crypto.randomUUID():"s"+Date.now().toString(36)+Math.random().toString(36).slice(2);
+ let sessionId=sessionStorage.getItem("flex_ai_session");
+ if(!sessionId){sessionId=makeId();sessionStorage.setItem("flex_ai_session",sessionId);}
+ const tenantId=String(state.business?.id||state.business?.slug||"public-widget");
+ function addMessage(text,who,feedbackId){
+  const el=document.createElement("div");el.className="support-message "+who;el.textContent=text;messages.appendChild(el);
+  if(who==="bot"&&feedbackId){
+   const action=document.createElement("button");action.type="button";action.className="chat-feedback";action.textContent="👎 Não resolveu";
+   action.style.cssText="display:block;margin:5px 0 10px 8px;border:0;background:transparent;color:var(--muted);font-size:11px;cursor:pointer";
+   action.addEventListener("click",async()=>{action.disabled=true;try{await fetch("/api/suporte/feedback",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({session_id:sessionId,tenant_id:tenantId,message_id:feedbackId,rating:"thumbs_down"})});action.textContent="Obrigado pelo feedback";}catch(e){action.textContent="Não foi possível enviar";}});
+   messages.appendChild(action);
+  }
+  messages.scrollTop=messages.scrollHeight;return el;
  }
- function send(value){const v=(value||"").trim();if(!v)return;addMessage(v,"user");input.value="";input.style.height="auto";picker.classList.add("hidden");setTimeout(()=>addMessage(answer(v),"bot"),180);}
- $("flexSupportForm").addEventListener("submit",e=>{e.preventDefault();send(input.value);});
+ async function send(value){
+  const v=(value||"").trim();if(!v||sendButton.disabled)return;
+  addMessage(v,"user");input.value="";input.style.height="auto";picker.classList.add("hidden");sendButton.disabled=true;
+  const typing=addMessage("Estou pensando...","bot");
+  try{
+   const response=await fetch("/api/suporte/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({session_id:sessionId,tenant_id:tenantId,mensagem:v})});
+   const data=await response.json();
+   typing.remove();
+   if(!response.ok)throw new Error(data.detail||"Não foi possível enviar agora.");
+   const reply=String(data.resposta||"Não consegui preparar uma resposta neste momento.");
+   addMessage(reply,"bot",makeId());
+   if(data.handoff_humano){const note=document.createElement("div");note.className="chat-hint";note.style.cssText="padding:0 10px 8px";note.textContent="Este caso precisa de atendimento humano. Contato: suporteaoclientehoracerta@gmail.com";messages.appendChild(note);messages.scrollTop=messages.scrollHeight;}
+  }catch(err){typing.remove();addMessage("Não consegui conectar ao atendimento agora. Tente novamente em instantes ou escreva para suporteaoclientehoracerta@gmail.com.","bot");}
+  finally{sendButton.disabled=false;input.focus();}
+ }
+ form.addEventListener("submit",e=>{e.preventDefault();send(input.value);});
  input.addEventListener("input",()=>{input.style.height="auto";input.style.height=Math.min(input.scrollHeight,140)+"px";});
  input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send(input.value);}});
  $("flexEmojiToggle").addEventListener("click",()=>picker.classList.toggle("hidden"));
