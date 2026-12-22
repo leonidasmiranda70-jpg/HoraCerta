@@ -1,576 +1,81 @@
 <!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="HoraCerta — plataforma de agendamentos para profissionais, equipes e negócios de diferentes áreas.">
-<meta name="theme-color" content="#172B4D">
-<title>HoraCerta — sua agenda trabalhando por você</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#193b43"><meta name="description" content="HoraCerta — agenda online para negócios e profissionais.">
+<title>HoraCerta — agenda organizada, negócio em movimento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--green:#315d49;--deep:#244b3a;--mint:#eaf0e9;--cream:#f7f7f2;--ink:#202923;--muted:#748078;--line:#e5e9e2;--white:#fff;--gold:#c99b55;--red:#a64b43;--shadow:0 18px 50px rgba(35,61,44,.09)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",sans-serif;line-height:1.55}button,input,select{font:inherit}button,a{cursor:pointer}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,91%);margin:auto}.hidden{display:none!important}
-header{height:76px;position:sticky;top:0;z-index:20;background:rgba(247,247,242,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}.logo{font:800 25px Manrope,sans-serif;letter-spacing:-1.3px;color:var(--deep)}.logo b{color:var(--gold)}.navlinks{display:flex;align-items:center;gap:27px;font-size:13px;color:#5e6961}.navlinks a:hover{color:var(--green)}.nav-actions{display:flex;gap:9px;align-items:center}
-.btn{border:1px solid transparent;border-radius:8px;padding:12px 18px;font-weight:700;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.18s}.btn:hover{transform:translateY(-1px)}.primary{background:var(--green);color:white}.primary:hover{background:var(--deep)}.outline{border-color:#cbd5ca;color:var(--green);background:transparent}.light{background:white;color:var(--deep)}.subtle{background:var(--mint);color:var(--deep)}.small{padding:8px 12px;font-size:12px}
-.hero{padding:82px 0 76px}.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:65px;align-items:center}.eyebrow{display:inline-block;padding:6px 12px;border-radius:30px;background:#e8eee6;color:var(--green);font-size:11px;font-weight:700;letter-spacing:.4px;margin-bottom:19px}.hero h1{font:800 clamp(40px,5.2vw,64px)/1.08 Manrope,sans-serif;letter-spacing:-2.7px;margin:0 0 20px;max-width:620px}.hero h1 em{font-style:normal;color:var(--green)}.hero p{font-size:16px;color:var(--muted);max-width:480px;margin:0 0 26px}.actions{display:flex;gap:11px;flex-wrap:wrap}.micro{font-size:11px;color:#89928a;margin-top:16px}
-.preview{background:white;border:1px solid var(--line);border-radius:15px;padding:23px;box-shadow:var(--shadow);transform:rotate(.7deg)}.preview-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.preview-head strong{font:700 15px Manrope}.pill{font-size:10px;font-weight:700;color:#39724f;background:#edf5ed;border-radius:30px;padding:5px 9px}.preview-date{font-size:11px;color:var(--muted);margin-bottom:10px}.booking-row{display:flex;align-items:center;gap:12px;padding:13px 0;border-top:1px solid #edf0eb}.booking-time{font-weight:700;font-size:12px;width:43px}.avatar{width:35px;height:35px;border-radius:50%;background:#e9eee7;color:var(--green);display:grid;place-items:center;font-size:11px;font-weight:700}.booking-person{flex:1}.booking-person b{display:block;font-size:12px}.booking-person small{font-size:10px;color:var(--muted)}.confirmed{font-size:10px;color:#39724f;font-weight:700}
-section{padding:78px 0}.section-head{text-align:center;max-width:640px;margin:0 auto 38px}.kicker{font-size:11px;color:var(--green);font-weight:800;text-transform:uppercase;letter-spacing:1.2px}.section-head h2{font:700 clamp(29px,4vw,42px)/1.18 Manrope;letter-spacing:-1.5px;margin:10px 0}.section-head p{color:var(--muted);font-size:14px;margin:0}
-.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.feature{background:white;border:1px solid var(--line);border-radius:11px;padding:25px}.feature-icon{width:41px;height:41px;border-radius:10px;background:var(--mint);display:grid;place-items:center;font-size:19px;margin-bottom:16px}.feature h3{font:700 16px Manrope;margin:0 0 8px}.feature p{font-size:13px;color:var(--muted);margin:0}
-.steps-section{background:#edf0e9}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}.step-no{font:800 35px Manrope;color:#a6b5a4}.step h3{font:700 17px Manrope;margin:8px 0}.step p{font-size:13px;color:var(--muted);margin:0}
-.demo-card{max-width:720px;margin:auto;padding:29px;background:white;border:1px solid var(--line);border-radius:13px;box-shadow:0 10px 35px rgba(35,61,44,.05)}.demo-card h3{font:700 21px Manrope;margin:0 0 4px}.demo-card>p{font-size:13px;color:var(--muted);margin:0 0 22px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:11px;font-weight:700}.field input,.field select{width:100%;padding:12px;border:1px solid #dce2da;border-radius:7px;background:#fcfdfa;color:var(--ink);outline:none;font-size:13px}.field input:focus,.field select:focus{border-color:var(--green)}.form-note{font-size:11px;color:var(--muted);margin-top:12px}.result{display:none;margin-top:16px;padding:13px;border-radius:8px;background:#edf5ed;color:var(--deep);font-size:13px}
-.pricing{background:white}.plans{max-width:790px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:18px}.plan{padding:28px;border:1px solid var(--line);border-radius:12px}.plan.best{border:2px solid var(--green);background:#fbfcf9}.plan-label{font-size:10px;color:var(--green);font-weight:800;letter-spacing:1px;text-transform:uppercase}.plan h3{font:700 21px Manrope;margin:9px 0 4px}.plan-desc{font-size:12px;color:var(--muted)}.price{font:800 37px Manrope;margin:20px 0}.price small{font:12px "DM Sans";color:var(--muted)}.plan ul{list-style:none;padding:0;margin:18px 0 22px}.plan li{font-size:12px;color:#566158;padding:8px 0;border-bottom:1px solid #edf0eb}.plan li:before{content:"✓";font-weight:800;color:var(--green);margin-right:9px}.plan .btn{width:100%}
-.faq{max-width:760px;margin:auto}details{padding:17px 0;border-bottom:1px solid var(--line)}summary{font-weight:700;font-size:14px;cursor:pointer;list-style:none}summary:after{content:"+";float:right;color:var(--green);font-size:19px}details[open] summary:after{content:"−"}details p{font-size:13px;color:var(--muted);margin:10px 0 0}
-.cta{background:var(--deep);color:white;text-align:center;padding:66px 20px}.cta h2{font:700 clamp(28px,4vw,40px) Manrope;margin:0 0 10px}.cta p{font-size:14px;color:#d6e2d8;margin:0 0 22px}.cta .btn{background:white;color:var(--deep)}
-footer{padding:27px 0;color:var(--muted);font-size:11px}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-/* Áreas do sistema */
-.app-shell{min-height:calc(100vh - 76px);padding:35px 0 65px}.app-top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:25px}.app-top h1{font:700 27px Manrope;margin:0}.app-top p{font-size:12px;color:var(--muted);margin:4px 0 0}.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:22px;margin-bottom:17px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:17px}.stat{background:white;border:1px solid var(--line);border-radius:10px;padding:18px}.stat small{color:var(--muted);font-size:11px}.stat strong{display:block;font:700 26px Manrope;margin-top:5px}.table{width:100%;border-collapse:collapse;font-size:12px}.table th,.table td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--line)}.table th{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.5px}.empty{text-align:center;color:var(--muted);padding:25px;font-size:13px}.auth-card{max-width:450px;margin:35px auto;background:white;border:1px solid var(--line);border-radius:13px;padding:28px}.auth-card h2{font:700 24px Manrope;margin:0 0 5px}.auth-card>p{color:var(--muted);font-size:13px;margin:0 0 22px}.auth-card .field{margin-bottom:14px}.notice{background:#fff7e8;color:#74572b;border:1px solid #f0dfbd;padding:12px;border-radius:8px;font-size:11px;margin-top:15px}.link-button{border:0;background:none;color:var(--green);font-size:12px;font-weight:700;padding:8px 0}.danger{color:var(--red)}
-
-/* Refinamento visual: mais contraste, ritmo e foco nos formulários */
-:root{--green:#355b48;--deep:#203d31;--mint:#e9efe8;--cream:#f8f8f4;--ink:#202820;--muted:#707b72;--line:#e3e8e0;--gold:#b9945b;--shadow:0 22px 60px rgba(28,48,35,.10)}
-body{background:#f8f8f4;color:#202820}
-header{height:74px;background:rgba(250,250,247,.96);border-bottom-color:#e6e9e3}
-.logo{font-size:26px;letter-spacing:-1.5px}
-.hero{padding:94px 0 88px;background:radial-gradient(ellipse at 84% 40%,rgba(220,231,218,.62),transparent 38%),linear-gradient(180deg,#f8f8f4 0%,#f4f6f0 100%)}
-.hero-grid{gap:76px}
-.hero h1{font-size:clamp(43px,5.4vw,68px);letter-spacing:-3.1px;line-height:1.04}
-.hero p{font-size:16px;line-height:1.75;color:#68746a}
-.eyebrow{letter-spacing:1px;padding:7px 13px}
-.btn{border-radius:7px;min-height:43px;letter-spacing:.05px}
-.primary{box-shadow:0 5px 13px rgba(39,78,55,.13)}
-.preview{border-radius:12px;padding:25px;box-shadow:0 26px 65px rgba(32,61,45,.12);border-color:#e1e7df}
-.booking-row{padding:15px 0}
-.avatar{border-radius:10px}
-section{padding:86px 0}
-.section-head{margin-bottom:42px}
-.section-head h2{letter-spacing:-1.8px}
-.feature{border-radius:9px;padding:27px 25px;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
-.feature:hover{transform:translateY(-3px);border-color:#d3ddd1;box-shadow:0 12px 30px rgba(32,61,45,.06)}
-.feature-icon{border-radius:9px}
-.steps-section{background:#eef1eb}
-.demo-card,.plan,.auth-card,.panel,.stat{border-radius:10px}
-.demo-card{box-shadow:0 18px 48px rgba(32,61,45,.07);padding:32px}
-.field input,.field select{border-radius:6px;min-height:45px;background:#fff;border-color:#d9e0d7}
-.field input:focus,.field select:focus{border-color:#78927d;box-shadow:0 0 0 3px rgba(73,112,82,.10)}
-.plan{padding:30px}
-.plan.best{box-shadow:0 12px 32px rgba(32,61,45,.07)}
-.cta{background:linear-gradient(115deg,#203d31,#315743);padding:76px 20px}
-footer{border-top:1px solid #e7ebe5;background:#f8f8f4}
-.auth-card{max-width:470px;padding:34px 32px;box-shadow:0 20px 55px rgba(32,61,45,.08);border-color:#e4e9e2}
-.auth-card h2{font-size:26px;letter-spacing:-.8px}
-.auth-card>p{line-height:1.6}
-.auth-card .field{gap:7px;margin-bottom:15px}
-.auth-card .field label{color:#3b493e;font-size:12px}
-.password-wrap{position:relative;display:flex;align-items:center}
-.password-wrap input{padding-right:52px}
-.password-toggle{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:36px;height:34px;border:0;border-radius:5px;background:transparent;color:#66766a;display:grid;place-items:center;cursor:pointer}
-.password-toggle:hover{background:#eef2ec;color:var(--deep)}
-.password-toggle svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.password-toggle .hidden{display:none!important}
-.auth-card .notice{line-height:1.55;border-radius:7px}
-.google-auth{
- width:100%;min-height:44px;margin-top:14px;padding:10px 14px;
- display:flex;align-items:center;justify-content:center;gap:11px;
- border:1px solid #d9dde3;border-radius:7px;background:#fff;color:#252a32;
- font:600 13px "DM Sans",sans-serif;cursor:pointer;transition:background .18s,border-color .18s;
-}
-.google-auth:hover{background:#f7f8fa;border-color:#bfc5ce}
-.google-auth:disabled{opacity:.65;cursor:wait}
-.google-auth svg{width:18px;height:18px;flex:0 0 18px}
-.auth-divider{display:flex;align-items:center;gap:12px;margin:15px 0 0;color:#858a92;font-size:11px}
-.auth-divider:before,.auth-divider:after{content:"";height:1px;flex:1;background:#e7e8ea}
-.link-button{font-size:12px}
-@media(max-width:800px){.hero{padding:70px 0 64px}.hero-grid{gap:40px}}
-@media(max-width:560px){section{padding:64px 0}.auth-card{padding:27px 22px}.demo-card{padding:22px}.hero h1{letter-spacing:-2px}}
-
-@media(max-width:800px){.hero-grid{grid-template-columns:1fr;gap:38px}.preview{transform:none}.feature-grid{grid-template-columns:1fr 1fr}.navlinks{gap:14px}.navlinks>a:not(.btn){display:none}}
-@media(max-width:560px){section{padding:60px 0}.feature-grid,.steps,.plans{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.demo-card{padding:21px}.nav-actions .outline{display:none}.stats{grid-template-columns:1fr 1fr}.app-top{align-items:flex-start;flex-direction:column}.table{min-width:570px}.table-wrap{overflow-x:auto}}
-
-/* Identidade HoraCerta: azul profundo, azul vivo e detalhe âmbar */
-:root{--green:#315fc7;--deep:#172b4d;--mint:#eaf0ff;--cream:#f5f7fc;--ink:#18243a;--muted:#66738a;--line:#e2e8f2;--gold:#e2a13b;--shadow:0 20px 55px rgba(23,43,77,.10)}
-body{background:#f5f7fc;color:#18243a}
-header{background:rgba(249,251,255,.95);border-bottom-color:#e3e9f3}
-.logo{color:#172b4d}.logo b{color:#e2a13b}
-.navlinks{color:#65728a}.navlinks a:hover{color:#315fc7}
-.primary{background:#315fc7;color:#fff}.primary:hover{background:#244da9}
-.outline{border-color:#cbd6ea;color:#294f9e}.light{color:#172b4d}.subtle{background:#eaf0ff;color:#244da9}
-.hero{background:radial-gradient(ellipse at 84% 38%,rgba(211,224,255,.72),transparent 39%),linear-gradient(180deg,#f8faff 0%,#f1f5fc 100%)}
-.hero h1 em{color:#315fc7}.eyebrow{background:#eaf0ff;color:#294f9e}
-.preview{border-color:#e0e7f2;box-shadow:0 26px 65px rgba(23,43,77,.12)}
-.pill{color:#2858ae;background:#edf3ff}.avatar{background:#eaf0ff;color:#315fc7}.confirmed{color:#315fc7}
-.kicker{color:#315fc7}.feature-icon{background:#eaf0ff;color:#315fc7}
-.steps-section{background:#edf2fa}.step-no{color:#9aafd8}
-.demo-card{box-shadow:0 18px 48px rgba(23,43,77,.07)}
-.field input,.field select{border-color:#d9e1ef;background:#fff}
-.field input:focus,.field select:focus{border-color:#6488d7;box-shadow:0 0 0 3px rgba(49,95,199,.11)}
-.result{background:#edf3ff;color:#244da9}
-.plan.best{border-color:#315fc7;background:#f9fbff}.plan-label{color:#315fc7}.plan li:before{color:#315fc7}
-details summary:after{color:#315fc7}
-.cta{background:linear-gradient(115deg,#172b4d 0%,#244b86 100%)}.cta p{color:#dce6fa}.cta .btn{background:#fff;color:#244da9}
-.auth-card{box-shadow:0 20px 55px rgba(23,43,77,.09);border-color:#e2e8f2}
-.auth-card .field label{color:#344765}.password-toggle{color:#637795}.password-toggle:hover{background:#eaf0ff;color:#244da9}
-.link-button{color:#315fc7}.panel,.stat{border-color:#e2e8f2}
-.notice{background:#fff7e9;color:#78521d;border-color:#f0dfbd}
-
-
-/* Direção visual minimalista: referência editorial em branco, cinza e grafite */
-:root{
- --green:#30343b;--deep:#202329;--mint:#f0f1f2;--cream:#f7f7f6;
- --ink:#202329;--muted:#73777f;--line:#e6e7e9;--gold:#9b8768;
- --shadow:0 18px 48px rgba(25,28,33,.07)
-}
-body{background:#f7f7f6;color:#202329}
-header{background:rgba(255,255,255,.94);border-bottom-color:#e8e8e8}
-.logo,.logo b{color:#202329}
-.logo b{font-weight:600}
-.navlinks{color:#696d74}
-.navlinks a:hover,.link-button{color:#30343b}
-.primary{background:#292d33;color:#fff;box-shadow:none}
-.primary:hover{background:#111418}
-.outline{border-color:#d5d7da;color:#30343b;background:transparent}
-.light{background:#fff;color:#202329}
-.subtle{background:#f0f1f2;color:#30343b}
-.hero{background:linear-gradient(180deg,#fff 0%,#f6f6f5 100%)}
-.hero h1 em{color:#555b63}
-.eyebrow{background:#f0f1f2;color:#555b63}
-.preview{border-color:#e6e7e9;box-shadow:0 24px 58px rgba(25,28,33,.08)}
-.pill{background:#f0f1f2;color:#4d535b}
-.avatar,.feature-icon{background:#f0f1f2;color:#454a52}
-.confirmed,.kicker,.plan-label{color:#555b63}
-.steps-section{background:#f0f1f1}
-.step-no{color:#aeb1b6}
-.feature{border-color:#e7e8e9;box-shadow:none}
-.feature:hover{border-color:#cfd1d4;box-shadow:0 10px 28px rgba(25,28,33,.05)}
-.demo-card,.auth-card{border-color:#e5e6e8;box-shadow:0 16px 42px rgba(25,28,33,.06)}
-.field input,.field select{border-color:#dfe1e3;background:#fff}
-.field input:focus,.field select:focus{border-color:#858a92;box-shadow:0 0 0 3px rgba(55,60,68,.08)}
-.result{background:#f0f1f2;color:#30343b}
-.plan.best{border-color:#777d85;background:#fafafa;box-shadow:none}
-.plan li:before{color:#555b63}
-details summary:after{color:#555b63}
-.cta{background:#24282e}
-.cta p{color:#d4d6d9}
-.cta .btn{background:#fff;color:#24282e}
-footer{background:#f7f7f6;border-top-color:#e6e7e9}
-.auth-card .field label{color:#3f434a}
-.password-toggle{color:#6f747c}
-.password-toggle:hover{background:#f0f1f2;color:#202329}
-.panel,.stat{border-color:#e5e6e8}
-.notice{background:#f5f2ec;color:#665b49;border-color:#e7dfd2}
-@media(max-width:560px){.hero{background:linear-gradient(180deg,#fff 0%,#f6f6f5 100%)}}
-
-
-/* Acabamento final — identidade editorial do HoraCerta */
-:root{--green:#376b68;--deep:#193b43;--mint:#eaf1ef;--cream:#f6f7f5;--ink:#202b31;--muted:#6d797d;--line:#e2e8e6;--gold:#bd9864;--shadow:0 18px 48px rgba(25,59,67,.075)}
-body{background:#f6f7f5;color:#202b31;font-size:14px;-webkit-font-smoothing:antialiased}
-header{height:72px;background:rgba(250,251,249,.94);border-bottom:1px solid #e2e8e6}
-.logo{font-size:25px;letter-spacing:-1.4px;color:#193b43}.logo b{color:#376b68}
-.navlinks{font-size:13px;gap:30px}.navlinks a:hover,.link-button{color:#376b68}
-.btn{border-radius:8px;min-height:44px;padding:12px 18px;font-size:13px;font-weight:700}
-.primary{background:#376b68;box-shadow:0 5px 14px rgba(55,107,104,.13)}.primary:hover{background:#285653}
-.outline{border-color:#cbd8d5;color:#285653}.subtle,.eyebrow{background:#eaf1ef;color:#285653}
-.hero{padding:88px 0 82px;background:radial-gradient(ellipse at 84% 38%,rgba(216,231,226,.62),transparent 40%),linear-gradient(180deg,#fbfcfa,#f3f6f3)}
-.hero-grid{gap:68px}.hero h1{font-size:clamp(42px,5.1vw,65px);line-height:1.07;letter-spacing:-2.8px}.hero h1 em{color:#376b68}
-.hero p{color:#68767a;line-height:1.75}.preview{border-radius:14px;padding:25px;border-color:#e1e9e5;box-shadow:0 24px 58px rgba(25,59,67,.10);transform:rotate(.35deg)}
-.booking-row{padding:15px 0}.avatar{border-radius:11px;background:#eaf1ef;color:#376b68}.pill{background:#eaf1ef;color:#376b68}
-section{padding:80px 0}.section-head h2{letter-spacing:-1.5px}
-.feature{border-radius:12px;padding:26px;border-color:#e4e9e6}.feature-icon{border-radius:11px;background:#eaf1ef;color:#376b68}
-.feature:hover{transform:translateY(-2px);border-color:#cedbd6;box-shadow:0 12px 28px rgba(25,59,67,.06)}
-.steps-section{background:#edf2ef}.step-no{color:#9aafa7}
-.demo-card,.auth-card,.panel,.stat,.plan{border-radius:12px;border-color:#e2e8e6}
-.demo-card,.auth-card{box-shadow:0 16px 42px rgba(25,59,67,.065)}
-.field label{color:#34464a}.field input,.field select{border-radius:8px;min-height:46px;border-color:#d9e2df;background:#fff}
-.field input:focus,.field select:focus{border-color:#6b9690;box-shadow:0 0 0 3px rgba(55,107,104,.10)}
-.plan.best{border:1.5px solid #78958e;background:#f9fbf9}.plan-label,.kicker,details summary:after{color:#376b68}.plan li:before{color:#376b68}
-.cta{background:linear-gradient(115deg,#193b43,#285653);padding:72px 20px}.cta p{color:#d8e5e1}.cta .btn{color:#193b43}
-footer{background:#f6f7f5;border-top:1px solid #e2e8e6}
-.app-shell{padding-top:34px}.app-top h1{font-size:28px;letter-spacing:-.8px}
-.panel{padding:24px;box-shadow:0 5px 18px rgba(25,59,67,.025)}.stat{padding:19px;background:linear-gradient(145deg,#fff,#fbfcfb)}.stat strong{color:#193b43}
-.table th{letter-spacing:.7px}.table td{vertical-align:middle}
-.auth-card{padding:34px}.auth-card h2{letter-spacing:-.9px}.google-auth{border-radius:8px;min-height:46px}
-.notice{border-radius:8px}.result{border:1px solid #dce8e1;border-radius:9px;line-height:1.5}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid rgba(55,107,104,.24);outline-offset:2px}
-@media(max-width:800px){.hero{padding:68px 0 62px}.hero-grid{gap:38px}.preview{transform:none}}
-@media(max-width:560px){header{height:66px}.logo{font-size:23px}.hero{padding:57px 0 54px}.hero h1{font-size:clamp(37px,10vw,48px);letter-spacing:-1.9px}.hero p{font-size:15px}section{padding:60px 0}.panel{padding:18px}.auth-card{padding:26px 21px}.app-shell{padding-top:23px}.stats{gap:9px}.stat{padding:14px}.stat strong{font-size:23px}}
-
-</style>
-</head>
-<body>
-<header>
- <div class="wrap nav">
-  <a class="logo" href="#" onclick="goHome()">hora<b>certa.</b></a>
-  <nav class="navlinks" id="mainNav">
-   <a href="#recursos" onclick="goHome()">Recursos</a><a href="#como-funciona" onclick="goHome()">Como funciona</a><a href="#planos" onclick="goHome()">Planos</a>
-  </nav>
-  <div class="nav-actions" id="navActions">
-   <button class="btn outline small" id="navLogin" onclick="showAuth('login')">Entrar</button>
-   <button class="btn primary small" id="navRegister" onclick="showAuth('register')">Criar conta</button>
-   <button class="btn primary small hidden" id="navDashboard" onclick="showDashboard()">Meu painel</button>
-  </div>
- </div>
-</header>
-
-<main id="publicPage">
- <section class="hero">
-  <div class="wrap hero-grid">
-   <div>
-    <span class="eyebrow">MENOS CONFUSÃO. MAIS TEMPO.</span>
-    <h1>Sua agenda em dia. Seu negócio <em>em movimento.</em></h1>
-    <p>Uma plataforma para organizar serviços, profissionais e horários em um só lugar. Do primeiro atendimento à rotina cheia, cada negócio monta sua própria agenda.</p>
-    <div class="actions"><button class="btn primary" onclick="showAuth('register')">Começar agora <span>→</span></button><a class="btn outline" href="#demo">Ver como funciona</a></div>
-    <div class="micro">Para negócios de beleza, saúde, educação, consultoria, manutenção e muito mais.</div>
-   </div>
-   <div class="preview">
-    <div class="preview-head"><strong>Agenda de hoje</strong><span class="pill">● Dia organizado</span></div>
-    <div class="preview-date">Exemplo de agenda · serviços variados</div>
-    <div class="booking-row"><span class="booking-time">09:00</span><span class="avatar">MC</span><span class="booking-person"><b>Marina Costa</b><small>Consulta inicial · 45 min</small></span><span class="confirmed">Confirmado</span></div>
-    <div class="booking-row"><span class="booking-time">10:30</span><span class="avatar">RA</span><span class="booking-person"><b>Rafael Alves</b><small>Aula particular · 1h</small></span><span class="confirmed">Confirmado</span></div>
-    <div class="booking-row"><span class="booking-time">13:00</span><span class="avatar">JL</span><span class="booking-person"><b>João Lima</b><small>Manutenção de equipamento · 30 min</small></span><span class="confirmed">Confirmado</span></div>
-    <div class="booking-row"><span class="booking-time">15:30</span><span class="avatar">AS</span><span class="booking-person"><b>Ana Souza</b><small>Sessão de orientação · 50 min</small></span><span class="confirmed">Confirmado</span></div>
-   </div>
-  </div>
- </section>
-
- <section id="recursos">
-  <div class="wrap">
-   <div class="section-head"><span class="kicker">Tudo no lugar</span><h2>Uma plataforma que acompanha o jeito do seu negócio.</h2><p>Configure sua operação do seu jeito: serviços, duração, valores e disponibilidade, sem ficar preso a um único segmento.</p></div>
-   <div class="feature-grid">
-    <article class="feature"><div class="feature-icon">▦</div><h3>Agendamento online</h3><p>Seus clientes consultam os serviços disponíveis e solicitam um horário pela sua página.</p></article>
-    <article class="feature"><div class="feature-icon">◷</div><h3>Agenda organizada</h3><p>Veja os próximos atendimentos em um só lugar e acompanhe os pedidos recebidos.</p></article>
-    <article class="feature"><div class="feature-icon">↗</div><h3>Seu próprio link</h3><p>Compartilhe sua página de agendamento no Instagram, WhatsApp ou onde seus clientes estiverem.</p></article>
-    <article class="feature"><div class="feature-icon">✦</div><h3>Serviços configuráveis</h3><p>Cadastre qualquer tipo de atendimento, produto de serviço, duração e preço.</p></article>
-    <article class="feature"><div class="feature-icon">▤</div><h3>Visão do negócio</h3><p>Tenha uma visão rápida dos agendamentos que chegaram e dos horários ocupados.</p></article>
-    <article class="feature"><div class="feature-icon">♡</div><h3>Vários segmentos</h3><p>Use em negócios individuais ou equipes: cada empresa organiza sua própria operação.</p></article>
-   </div>
-  </div>
- </section>
-
- <section class="steps-section" id="como-funciona">
-  <div class="wrap">
-   <div class="section-head"><span class="kicker">É simples assim</span><h2>Seu espaço, do seu jeito.</h2><p>Configure as informações do negócio e publique uma página para seus clientes.</p></div>
-   <div class="steps">
-    <article class="step"><div class="step-no">01</div><h3>Crie sua conta</h3><p>Informe o nome do negócio e seus dados básicos para montar seu espaço.</p></article>
-    <article class="step"><div class="step-no">02</div><h3>Configure sua operação</h3><p>Adicione os serviços, defina duração e valores e organize sua disponibilidade.</p></article>
-    <article class="step"><div class="step-no">03</div><h3>Compartilhe seu link</h3><p>Divulgue sua página e receba solicitações de agendamento.</p></article>
-   </div>
-  </div>
- </section>
-
- <section id="demo">
-  <div class="wrap">
-   <div class="section-head"><span class="kicker">Experimente</span><h2>Veja como um cliente agenda.</h2><p>Esta é uma demonstração. Nenhum horário real será reservado.</p></div>
-   <div class="demo-card">
-    <h3>Solicitar um horário</h3><p>Exemplo ilustrativo de uma página de negócio</p>
-    <form id="demoForm" class="form-grid">
-     <div class="field full"><label>Seu nome</label><input required placeholder="Como podemos te chamar?"></div>
-     <div class="field"><label>Serviço</label><select required><option value="">Escolha um serviço</option><option>Consulta inicial — R$ 80</option><option>Aula particular — R$ 60</option><option>Manutenção — R$ 45</option></select></div>
-     <div class="field"><label>Data</label><input type="date" required id="demoDate"></div>
-     <div class="field full"><label>Horário disponível (exemplo)</label><select required><option value="">Escolha um horário</option><option>09:00</option><option>10:30</option><option>13:00</option><option>15:30</option></select></div>
-     <div class="field full"><button class="btn primary" type="submit">Testar agendamento</button></div>
-    </form>
-    <div class="result" id="demoResult"></div>
-    <div class="form-note">Demonstração ilustrativa; não envia mensagens nem bloqueia horários.</div>
-   </div>
-  </div>
- </section>
-
- <section class="pricing" id="planos">
-  <div class="wrap">
-   <div class="section-head"><span class="kicker">Planos</span><h2>Planos para acompanhar seu negócio.</h2><p>Escolha a estrutura que faz sentido para sua operação. Os valores são a proposta inicial da plataforma.</p></div>
-   <div class="plans">
-    <article class="plan"><span class="plan-label">Para começar</span><h3>Essencial</h3><p class="plan-desc">Para quem quer organizar os primeiros agendamentos.</p><div class="price">R$ 19<small>/mês</small></div><ul><li>Página de agendamento</li><li>Cadastro de serviços</li><li>Agenda básica</li><li>Link para compartilhar</li></ul><button class="btn outline" onclick="showAuth('register','Essencial')">Escolher Essencial</button></article>
-    <article class="plan best"><span class="plan-label">Mais completo</span><h3>Profissional</h3><p class="plan-desc">Para quem já atende com frequência.</p><div class="price">R$ 39<small>/mês</small></div><ul><li>Tudo do Essencial</li><li>Mais opções de organização</li><li>Visão dos próximos atendimentos</li><li>Suporte prioritário (a implementar)</li></ul><button class="btn primary" onclick="showAuth('register','Profissional')">Escolher Profissional</button></article>
-   </div>
-   <p class="form-note" style="text-align:center;margin-top:18px">Não há cobrança nesta versão de demonstração. Os planos ainda não estão conectados a um meio de pagamento.</p>
-  </div>
- </section>
-
- <section>
-  <div class="wrap">
-   <div class="section-head"><span class="kicker">Dúvidas comuns</span><h2>Antes de começar.</h2></div>
-   <div class="faq">
-    <details><summary>O cliente precisa criar uma conta para agendar?</summary><p>A experiência ideal é permitir que o cliente solicite um horário informando apenas os dados necessários. Essa etapa será conectada ao sistema completo.</p></details>
-    <details><summary>Quais tipos de negócio podem usar?</summary><p>O HoraCerta foi pensado para diferentes atividades com hora marcada: beleza, saúde, bem-estar, educação, consultoria, serviços técnicos, manutenção e outros segmentos. Cada negócio cadastra seus próprios serviços.</p></details>
-    <details><summary>Como funciona a mensalidade?</summary><p>Os preços exibidos são uma proposta inicial. Para cobrar de forma automática, será necessário integrar um provedor de pagamentos recorrentes e controlar a situação da assinatura.</p></details>
-    <details><summary>Meus dados ficam salvos?</summary><p>Nesta versão, os dados de demonstração ficam apenas no armazenamento local do navegador. Uma versão comercial precisa de banco de dados e autenticação segura.</p></details>
-   </div>
-  </div>
- </section>
- <section class="cta"><h2>Seu negócio merece uma agenda organizada.</h2><p>Crie seu espaço e reúna serviços, clientes e horários em uma única plataforma.</p><button class="btn" onclick="showAuth('register')">Criar minha conta →</button></section>
-</main>
-
-<main id="authPage" class="hidden app-shell">
- <div class="wrap">
-  <div class="auth-card">
-   <button class="link-button" onclick="goHome()">← Voltar ao site</button>
-   <h2 id="authTitle">Criar sua conta</h2><p id="authSubtitle">Monte o espaço do seu negócio no HoraCerta.</p>
-   <form id="authForm">
-    <div id="businessFields">
-     <div class="field"><label>Nome do negócio</label><input id="businessName" placeholder="Ex.: Studio da Ana" required></div>
-     <div class="field"><label>Seu nome</label><input id="ownerName" placeholder="Nome do responsável" required></div>
-     <div class="field"><label>Área de atuação</label><select id="businessCategory" required><option value="">Selecione a área do negócio</option><option>Beleza e estética</option><option>Saúde e bem-estar</option><option>Educação e aulas</option><option>Consultoria e serviços profissionais</option><option>Assistência técnica e manutenção</option><option>Automotivo</option><option>Esportes e atividades físicas</option><option>Outros serviços</option></select></div>
-    </div>
-    <div class="field"><label>E-mail</label><input id="email" type="email" placeholder="voce@email.com" required></div>
-    <div class="field"><label for="password">Senha</label><div class="password-wrap"><input id="password" type="password" minlength="6" placeholder="Mínimo de 6 caracteres" autocomplete="new-password" required><button class="password-toggle" type="button" onclick="togglePassword()" aria-label="Mostrar senha" aria-pressed="false"><svg class="eye-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-closed hidden" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 3 18 18M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a15 15 0 0 1-3 3.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.2 0 2.3-.3 3.3-.7"/></svg></button></div></div>
-    <button class="btn primary" style="width:100%;margin-top:8px" id="authSubmit">Criar conta de demonstração</button>
-   </form>
-   <div class="auth-divider"><span>ou continue com</span></div>
-   <button class="google-auth" id="googleAuthButton" type="button" onclick="signInWithGoogle()">
-    <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5Z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.74 7.18l7.73 6C44.43 37.95 46.98 31.8 46.98 24.55Z"/><path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78l7.97-6.19Z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.15 1.45-4.92 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48Z"/></svg>
-    <span>Continuar com Google</span>
-   </button>
-   <button class="link-button" id="authSwitch" onclick="switchAuth()">Já tenho conta. Entrar</button>
-   <div class="notice">Sua conta é protegida pelo sistema de autenticação. Após criar o cadastro, confirme o e-mail enviado para acessar seu painel.</div>
-   <div class="result" id="authResult"></div>
-  </div>
- </div>
-</main>
-
-
-<main id="bookingPage" class="hidden app-shell">
- <div class="wrap"><div class="auth-card" style="max-width:620px">
-  <button class="link-button" onclick="goHome()">← Voltar ao HoraCerta</button>
-  <h2 id="bookingBusiness">Agendar atendimento</h2><p id="bookingSubtitle">Escolha um serviço e solicite seu horário.</p>
-  <form id="realBookingForm">
-   <div class="field"><label>Serviço</label><select id="bookingService" required><option value="">Carregando serviços...</option></select></div>
-   <div class="field" style="margin-top:14px"><label>Seu nome</label><input id="customerName" required maxlength="100" placeholder="Nome completo"></div>
-   <div class="field" style="margin-top:14px"><label>WhatsApp</label><input id="customerPhone" required maxlength="30" placeholder="(DDD) 99999-9999"></div>
-   <div class="form-grid" style="margin-top:14px">
-    <div class="field"><label>Data</label><input id="bookingDate" type="date" required></div>
-    <div class="field"><label>Horário</label><input id="bookingTime" type="time" required></div>
-   </div>
-   <button class="btn primary" style="width:100%;margin-top:18px" type="submit">Solicitar agendamento</button>
-  </form><div id="bookingResult" class="result"></div>
- </div></div>
-</main>
-
-<main id="dashboardPage" class="hidden app-shell">
- <div class="wrap">
-  <div class="app-top"><div><h1 id="dashTitle">Painel do negócio</h1><p>Bem-vindo ao seu espaço de gestão.</p></div><div><button class="btn outline small" onclick="openPublicSite()">Abrir página pública ↗</button> <button class="btn primary small" onclick="logout()">Sair da conta</button></div></div>
-  <div class="stats"><div class="stat"><small>Agendamentos recebidos</small><strong id="statTotal">0</strong></div><div class="stat"><small>Serviços cadastrados</small><strong id="statServices">3</strong></div><div class="stat"><small>Plano selecionado</small><strong style="font-size:18px" id="statPlan">Essencial</strong></div></div>
-  <div class="panel">
-   <h3 style="font:700 17px Manrope;margin:0 0 4px">Sua página pública</h3>
-   <p style="font-size:12px;color:var(--muted);margin:0 0 15px">Abrir sua página pública não encerra sua sessão. Compartilhe este link para receber solicitações.</p>
-   <div class="actions"><button id="bookingLinkButton" class="btn subtle small" onclick="copyBookingLink()">Copiar link de agendamento</button><button class="btn outline small" onclick="openPublicSite()">Visualizar página ↗</button></div>
-  </div>
-  <div class="panel">
-   <h3 style="font:700 17px Manrope;margin:0 0 5px">Dados do negócio</h3>
-   <p style="font-size:12px;color:var(--muted);margin:0 0 15px">Mantenha as informações da sua página atualizadas.</p>
-   <form id="businessForm" class="form-grid">
-    <div class="field"><label for="profileBusinessName">Nome do negócio</label><input id="profileBusinessName" required maxlength="100"></div>
-    <div class="field"><label for="profileBusinessCategory">Área de atuação</label><select id="profileBusinessCategory" required><option>Beleza e estética</option><option>Saúde e bem-estar</option><option>Educação e aulas</option><option>Consultoria e serviços profissionais</option><option>Assistência técnica e manutenção</option><option>Automotivo</option><option>Esportes e atividades físicas</option><option>Outros serviços</option></select></div>
-    <div class="field"><label for="profileBusinessPhone">WhatsApp do negócio</label><input id="profileBusinessPhone" maxlength="30" placeholder="(DDD) 99999-9999"></div>
-    <div class="field" style="justify-content:end"><button class="btn primary" type="submit">Salvar dados</button></div>
-   </form>
-   <div id="businessResult" class="result"></div>
-  </div>
-  
-  <div class="panel">
-   <h3 style="font:700 17px Manrope;margin:0 0 15px">Cadastrar serviço ou atendimento</h3>
-   <form id="serviceForm" class="form-grid">
-    <div class="field"><label>Nome do serviço</label><input id="serviceName" required maxlength="100" placeholder="Ex.: Consulta, aula, sessão ou manutenção"></div>
-    <div class="field"><label>Duração (minutos)</label><input id="serviceDuration" type="number" min="5" max="480" value="30" required></div>
-    <div class="field"><label>Preço (R$)</label><input id="servicePrice" type="number" min="0" step="0.01" value="35.00" required></div>
-    <div class="field" style="justify-content:end"><button class="btn primary" type="submit">Adicionar serviço</button></div>
-   </form>
-   <div id="serviceResult" class="result"></div>
-   <div id="servicesList" style="margin-top:15px;font-size:13px;color:var(--muted)">Carregando serviços...</div>
-  </div>
-  <div class="panel">
-   <h3 style="font:700 17px Manrope;margin:0 0 15px">Solicitações de agendamento</h3>
-   <div class="table-wrap"><table class="table"><thead><tr><th>Cliente</th><th>Serviço</th><th>Data</th><th>Horário</th><th>Status</th><th>Ações</th></tr></thead><tbody id="appointmentsBody"><tr><td colspan="5" class="empty">Nenhuma solicitação por enquanto.</td></tr></tbody></table></div>
-  </div>
-  <div class="panel">
-   <h3 style="font:700 17px Manrope;margin:0 0 7px">Sua operação no HoraCerta</h3>
-   <p style="font-size:12px;color:var(--muted);margin:0">Este painel comprova a navegação do protótipo. Para começar a receber clientes de verdade, o próximo desenvolvimento é conectar banco de dados, login seguro, página pública individual e pagamentos recorrentes.</p>
-  </div>
- </div>
-</main>
-
-<footer><div class="wrap foot"><a class="logo" href="#" onclick="goHome()">hora<b>certa.</b></a><span>© <span id="year"></span> HoraCerta. Um jeito mais simples de organizar o dia.</span><span>Privacidade · Termos</span></div></footer>
-
-
-
+:root{--brand:#376b68;--deep:#193b43;--ink:#202b31;--muted:#6d797d;--bg:#f6f7f5;--line:#e2e8e6;--soft:#eaf1ef;--white:#fff;--gold:#bd9864;--shadow:0 18px 48px rgba(25,59,67,.075)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 "DM Sans",sans-serif}button,input,select{font:inherit}button,a{cursor:pointer}a{color:inherit;text-decoration:none}.hidden{display:none!important}.wrap{width:min(1120px,92%);margin:auto}
+header{height:72px;background:rgba(255,255,255,.95);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)}.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}.logo{font:800 25px Manrope;letter-spacing:-1.4px;color:var(--deep)}.logo span{color:var(--brand)}.navlinks,.nav-actions{display:flex;align-items:center;gap:24px}.navlinks{color:var(--muted);font-size:13px}.nav-actions{gap:9px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:43px;padding:11px 17px;border:1px solid transparent;border-radius:8px;font-size:13px;font-weight:700;transition:.18s}.btn:hover{transform:translateY(-1px)}.primary{background:var(--brand);color:#fff}.primary:hover{background:#285653}.outline{border-color:#cbd8d5;color:#285653;background:transparent}.soft{background:var(--soft);color:#285653}.small{min-height:35px;padding:7px 11px;font-size:12px}
+main{min-height:60vh}.hero{padding:88px 0 82px;background:radial-gradient(ellipse at 82% 35%,#d8e7e299,transparent 40%),linear-gradient(#fbfcfa,#f3f6f3)}.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:65px;align-items:center}.eyebrow,.tag{display:inline-block;border-radius:30px;background:var(--soft);color:#285653;padding:6px 12px;font-size:10px;font-weight:800;letter-spacing:1px}.hero h1{font:800 clamp(42px,5.2vw,65px)/1.06 Manrope;letter-spacing:-2.8px;margin:18px 0}.hero h1 em{font-style:normal;color:var(--brand)}.hero p{max-width:500px;color:var(--muted);font-size:16px;line-height:1.75}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:23px}.preview,.card,.panel,.auth-card{background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow)}.preview{padding:24px;transform:rotate(.4deg)}.preview-head{display:flex;justify-content:space-between;align-items:center}.preview-head strong{font:700 15px Manrope}.preview-row{display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid #edf0ed;font-size:12px}.preview-row:last-child{border:0}.avatar{width:34px;height:34px;border-radius:10px;background:var(--soft);display:grid;place-items:center;color:var(--brand);font-weight:700}.muted{color:var(--muted)}section{padding:76px 0}.section-head{text-align:center;max-width:650px;margin:0 auto 35px}.section-head h2{font:700 clamp(28px,4vw,41px)/1.2 Manrope;letter-spacing:-1.5px;margin:10px 0}.section-head p{color:var(--muted)}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{padding:24px;box-shadow:none}.card h3{font:700 16px Manrope;margin:8px 0}.card p{color:var(--muted);font-size:13px;margin:0}.alt{background:#edf2ef}.plans{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;max-width:780px;margin:auto}.plan{padding:28px;border:1px solid var(--line);border-radius:12px;background:#fff}.plan.pro{border:1.5px solid #78958e;background:#fbfdfb}.price{font:800 37px Manrope;margin:17px 0}.price small{font:500 12px "DM Sans";color:var(--muted)}.plan ul{padding-left:18px;color:var(--muted);font-size:13px;line-height:2}.plan .btn{width:100%}.preview-label{margin:0 0 12px;font-size:10px;font-weight:800;letter-spacing:.8px;color:#65736b;text-transform:uppercase}
+.auth-wrap{padding:45px 0 65px}.auth-card{max-width:460px;margin:auto;padding:32px}.auth-card h1{font:700 26px Manrope;letter-spacing:-.8px;margin:12px 0 4px}.auth-card>p{color:var(--muted);margin:0 0 22px}.field{display:grid;gap:6px;margin:13px 0}.field label{font-size:12px;font-weight:700}.field input,.field select{width:100%;height:45px;border:1px solid #d9e2df;border-radius:8px;padding:0 12px;background:white;color:var(--ink)}.field input:focus,.field select:focus{outline:3px solid #376b681c;border-color:#6b9690}.auth-card form>.btn{width:100%;margin-top:8px}.google{width:100%;margin-top:12px;background:#fff;border:1px solid #d9dde3;color:#30343b}.auth-links{display:flex;justify-content:space-between;gap:10px;margin-top:17px;font-size:12px;color:var(--brand)}.message{display:none;margin-top:14px;padding:12px;border-radius:8px;background:#edf4ef;color:#285653;font-size:12px}.message.error{background:#fff0ee;color:#9b3f37}
+.app-layout{display:grid;grid-template-columns:225px 1fr;min-height:calc(100vh - 72px)}.sidebar{background:#fff;border-right:1px solid var(--line);padding:25px 15px}.side-label{padding:8px 12px;color:#89938e;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase}.side-link{display:flex;align-items:center;gap:10px;padding:11px 12px;margin:3px 0;border-radius:8px;color:#58665f;font-size:13px;font-weight:600}.side-link.active,.side-link:hover{background:var(--soft);color:var(--deep)}.app-main{padding:28px clamp(16px,3vw,38px) 60px;min-width:0}.appbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:23px}.appbar h1{font:700 25px Manrope;margin:0;letter-spacing:-.7px}.appbar p{margin:3px 0 0;color:var(--muted);font-size:12px}.appbar-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.status{font-size:11px;font-weight:700;padding:6px 9px;border-radius:20px;background:#f4f0e7;color:#806333}.status.active{background:#eaf4ed;color:#36734b}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:16px}.stat{padding:17px;background:#fff;border:1px solid var(--line);border-radius:10px}.stat small{color:var(--muted);font-size:11px}.stat strong{display:block;font:700 25px Manrope;color:var(--deep);margin-top:5px}.panel{padding:22px;margin-bottom:15px;box-shadow:none}.panel h2,.panel h3{font:700 16px Manrope;margin:0 0 5px}.panel>p{color:var(--muted);font-size:12px;margin:0 0 16px}.table-wrap{overflow:auto}.table{width:100%;border-collapse:collapse;font-size:12px;min-width:650px}.table th,.table td{text-align:left;padding:12px 9px;border-bottom:1px solid var(--line);vertical-align:middle}.table th{color:#7a8580;font-size:10px;letter-spacing:.7px;text-transform:uppercase}.empty{text-align:center;color:var(--muted);padding:25px!important}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.form-grid .wide{grid-column:1/-1}.service-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.service-row:last-child{border:0}.price-text{font-weight:700;color:var(--deep)}.page-foot{padding:25px 0;border-top:1px solid var(--line);color:var(--muted);font-size:11px}.notice{padding:13px;border-radius:8px;background:#f5f2ec;color:#665b49;font-size:12px;margin:12px 0}.client-card{max-width:620px;margin:55px auto;padding:30px}.client-card h1{font:700 27px Manrope;margin:8px 0}.client-card .btn{width:100%}
+@media(max-width:850px){.hero-grid{grid-template-columns:1fr;gap:35px}.preview{transform:none}.grid3{grid-template-columns:1fr 1fr}.app-layout{grid-template-columns:185px 1fr}.appbar{align-items:flex-start;flex-direction:column}}
+@media(max-width:620px){header{height:65px}.navlinks{display:none}.hero{padding:57px 0}.hero h1{font-size:43px;letter-spacing:-2px}.grid3,.plans{grid-template-columns:1fr}.app-layout{display:block}.sidebar{display:flex;overflow:auto;gap:4px;padding:9px;border-right:0;border-bottom:1px solid var(--line)}.side-label{display:none}.side-link{white-space:nowrap;padding:9px}.app-main{padding:20px 14px 40px}.appbar-actions{width:100%}.stats{grid-template-columns:1fr 1fr}.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}.auth-card{padding:24px 20px}.client-card{margin:25px auto;padding:22px}.preview{padding:19px}}
+</style></head><body>
+<header id="siteHeader"><div class="wrap nav">
+<a class="logo" href="/" data-route="/">hora<span>certa.</span></a>
+<nav class="navlinks"><a href="/#recursos" data-anchor="recursos">Recursos</a><a href="/#como-funciona" data-anchor="como-funciona">Como funciona</a><a href="/#planos" data-anchor="planos">Planos</a></nav>
+<div class="nav-actions" id="publicActions"><a class="btn outline small" href="/login" data-route="/login">Entrar</a><a class="btn primary small" href="/cadastro" data-route="/cadastro">Criar conta</a></div>
+</div></header>
+<div id="root"></div>
+<footer class="page-foot" id="siteFooter"><div class="wrap">© <span id="year"></span> HoraCerta · Agenda organizada para negócios reais.</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const SUPABASE_URL = "https://llnuajjcoaqzkcsrzaaz.supabase.co";
-const SUPABASE_KEY = "sb_publishable_-p877-JlJut_CyIasXi-Jg_hWI0s5Kx";
-const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-const $ = id => document.getElementById(id);
-let authMode = "register", chosenPlan = "Essencial", currentBusiness = null, bookingBusiness = null, dashboardLoading = false;
-const slugify = s => (s||"negocio").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,35) || "negocio";
-function showOnly(id){
- ["publicPage","authPage","dashboardPage","bookingPage"].forEach(x=>$(x).classList.toggle("hidden",x!==id));
- const privatePage=id!=="publicPage";
- $("mainNav").classList.toggle("hidden",privatePage);
- $("navActions").classList.toggle("hidden",privatePage);
- window.scrollTo({top:0,behavior:"smooth"});
+const SUPABASE_URL="https://llnuajjcoaqzkcsrzaaz.supabase.co";
+const SUPABASE_KEY="sb_publishable_-p877-JlJut_CyIasXi-Jg_hWI0s5Kx";
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+const state={user:null,business:null,subscription:null,services:[],appointments:[],plan:"essential"};
+const plans={essential:{label:"Essencial",price:19},pro:{label:"Profissional",price:39}};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const slugify=s=>(s||"negocio").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,35)||"negocio";
+const path=()=>location.pathname.replace(/\/$/,"")||"/";
+function go(to){history.pushState({}, "",to);renderRoute();}
+window.addEventListener("popstate",renderRoute);
+document.addEventListener("click",e=>{const a=e.target.closest("[data-route]");if(a){e.preventDefault();go(a.getAttribute("data-route"));}const anchor=e.target.closest("[data-anchor]");if(anchor){e.preventDefault();if(path()!=="/")go("/#"+anchor.dataset.anchor);else document.getElementById(anchor.dataset.anchor)?.scrollIntoView({behavior:"smooth"});}});
+function setHeader(mode){$("siteHeader").classList.toggle("hidden",mode==="app"||mode==="client");$("siteFooter").classList.toggle("hidden",mode==="app"||mode==="client");}
+function msg(id,text,error=false){const el=$(id);if(!el)return;el.textContent=text;el.classList.add("message");el.classList.toggle("error",error);el.style.display="block";}
+function statusLabel(s){return ({trialing:"Período de teste",active:"Ativa",past_due:"Pagamento pendente",canceled:"Cancelada"})[s]||"Sem assinatura";}
+async function refreshSession(){const {data:{session}}=await sb.auth.getSession();state.user=session?.user||null;return state.user;}
+async function loadAccount(){if(!state.user)return;const {data:b,error}=await sb.from("businesses").select("id,name,slug,category,phone").eq("owner_id",state.user.id).maybeSingle();if(error)throw error;state.business=b||null;state.subscription=null;if(b){const r=await sb.from("subscriptions").select("plan,status,current_period_end").eq("business_id",b.id).maybeSingle();if(r.error)throw r.error;state.subscription=r.data;state.plan=r.data?.plan||"essential";}}
+async function routeGuard(){if(!state.user){go("/login");return false;}await loadAccount();if(!state.business&&path()!=="/onboarding"){go("/onboarding");return false;}return true;}
+function home(){setHeader("public");$("root").innerHTML=`
+<main><section class="hero"><div class="wrap hero-grid"><div><span class="eyebrow">MENOS CONFUSÃO. MAIS TEMPO.</span><h1>Sua agenda em dia. Seu negócio <em>em movimento.</em></h1><p>Organize serviços, horários e solicitações em uma página profissional. Compartilhe seu link e deixe seus clientes pedirem um horário sem trocar dezenas de mensagens.</p><div class="actions"><a class="btn primary" href="/cadastro?plano=essential" data-route="/cadastro?plano=essential">Começar com Essencial · R$ 19/mês</a><a class="btn outline" href="#recursos" data-anchor="recursos">Conhecer a plataforma</a></div><p class="muted" style="font-size:11px">Para profissionais autônomos, estúdios e pequenos negócios.</p></div><div><div class="preview-label">Preview ilustrativo · não representa agendamentos reais</div><div class="preview"><div class="preview-head"><strong>Agenda de hoje</strong><span class="tag">Exemplo</span></div><div class="preview-row"><span class="avatar">MC</span><span><b>Marina Costa</b><br><small class="muted">Consulta · 09:00</small></span><span style="margin-left:auto;color:var(--brand)">Confirmado</span></div><div class="preview-row"><span class="avatar">RA</span><span><b>Rafael Alves</b><br><small class="muted">Sessão · 10:30</small></span><span style="margin-left:auto;color:var(--brand)">Confirmado</span></div><div class="preview-row"><span class="avatar">AS</span><span><b>Ana Souza</b><br><small class="muted">Atendimento · 14:00</small></span><span style="margin-left:auto;color:var(--brand)">Confirmado</span></div></div></div></div></section>
+<section id="recursos"><div class="wrap"><div class="section-head"><span class="eyebrow">Recursos</span><h2>Uma rotina mais organizada, do primeiro clique ao atendimento.</h2><p>O básico bem resolvido para você cuidar do seu negócio.</p></div><div class="grid3"><article class="card"><span class="tag">01</span><h3>Link próprio</h3><p>Uma página pública com seus serviços para compartilhar no WhatsApp e nas redes.</p></article><article class="card"><span class="tag">02</span><h3>Solicitações centralizadas</h3><p>Receba pedidos e confirme, cancele ou conclua cada atendimento pelo painel.</p></article><article class="card"><span class="tag">03</span><h3>Serviços e valores</h3><p>Cadastre duração, preço e disponibilidade de cada serviço.</p></article></div></div></section>
+<section class="alt" id="como-funciona"><div class="wrap"><div class="section-head"><span class="eyebrow">Como funciona</span><h2>Configure uma vez. Compartilhe sempre.</h2></div><div class="grid3"><article class="card"><h3>1. Crie sua conta</h3><p>Entre com e-mail e senha ou use sua conta Google.</p></article><article class="card"><h3>2. Monte seu espaço</h3><p>Informe o negócio, adicione serviços e escolha seu plano.</p></article><article class="card"><h3>3. Receba solicitações</h3><p>Compartilhe sua página e gerencie os pedidos pelo painel.</p></article></div></div></section>
+<section id="planos"><div class="wrap"><div class="section-head"><span class="eyebrow">Assinatura mensal</span><h2>Escolha o plano que acompanha seu momento.</h2><p>Valores mensais, sem taxa de configuração.</p></div><div class="plans"><article class="plan"><span class="tag">Para começar</span><h3>Essencial</h3><div class="price">R$ 19<small>/mês</small></div><ul><li>Página pública de agendamento</li><li>Cadastro e gestão de serviços</li><li>Agenda e solicitações</li><li>Link próprio para compartilhar</li></ul><a class="btn outline" href="/cadastro?plano=essential" data-route="/cadastro?plano=essential">Assinar Essencial</a></article><article class="plan pro"><span class="tag">Mais recursos</span><h3>Profissional</h3><div class="price">R$ 39<small>/mês</small></div><ul><li>Tudo do Essencial</li><li>Organização ampliada da operação</li><li>Visão gerencial dos atendimentos</li><li>Estrutura preparada para equipes</li></ul><a class="btn primary" href="/cadastro?plano=pro" data-route="/cadastro?plano=pro">Assinar Profissional</a></article></div></div></section>
+</main>`;}
+function authPage(register){setHeader("public");const chosen=new URLSearchParams(location.search).get("plano")==="pro"?"pro":"essential";state.plan=chosen;$("root").innerHTML=`<main class="auth-wrap"><div class="wrap"><div class="auth-card"><a class="logo" href="/" data-route="/">hora<span>certa.</span></a><h1>${register?"Crie sua conta":"Entre na sua conta"}</h1><p>${register?"Seu espaço profissional começa aqui.":"Acesse a gestão do seu negócio."}</p><form id="authForm">${register?'<div class="field"><label>Nome completo</label><input id="fullName" autocomplete="name" required></div>':''}<div class="field"><label>E-mail</label><input id="email" type="email" autocomplete="email" required></div><div class="field"><label>Senha</label><input id="password" type="password" minlength="6" autocomplete="${register?"new-password":"current-password"}" required></div><button class="btn primary" type="submit">${register?"Criar conta":"Entrar"}</button></form><button id="googleButton" class="btn google" type="button">Continuar com Google</button><div class="auth-links"><a href="${register?"/login":"/cadastro"}" data-route="${register?"/login":"/cadastro"}">${register?"Já tenho conta? Entrar":"Criar uma conta"}</a><a href="/" data-route="/">Voltar ao site</a></div><div id="authMessage"></div></div></div></main>`;
+$("authForm").addEventListener("submit",async e=>{e.preventDefault();const button=e.currentTarget.querySelector("button[type=submit]");button.disabled=true;try{const email=$("email").value.trim().toLowerCase(),password=$("password").value;if(register){const {data,error}=await sb.auth.signUp({email,password,options:{data:{full_name:$("fullName").value.trim(),selected_plan:state.plan},emailRedirectTo:location.origin+"/login"}});if(error)throw error;if(!data.session){msg("authMessage","Conta criada. Confirme seu e-mail e depois entre para continuar.");return;}}else{const {error}=await sb.auth.signInWithPassword({email,password});if(error)throw error;}await refreshSession();go("/onboarding");}catch(err){msg("authMessage",err.message||"Não foi possível concluir.",true);}finally{button.disabled=false;}});
+$("googleButton").onclick=async()=>{const {error}=await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+"/onboarding"}});if(error)msg("authMessage",error.message,true);};
 }
-function goHome(){history.replaceState(null,"",location.pathname);showOnly("publicPage");updatePublicNav();}
-async function updatePublicNav(){
- const {data:{session}}=await sb.auth.getSession(),logged=!!session;
- $("navLogin").classList.toggle("hidden",logged);$("navRegister").classList.toggle("hidden",logged);
- $("navDashboard").classList.toggle("hidden",!logged);
-}
-function openPublicSite(){
- if(!currentBusiness?.slug){alert("O link público ainda não está disponível.");return;}
- window.open(location.origin+location.pathname+"?agenda="+encodeURIComponent(currentBusiness.slug),"_blank","noopener");
-}
-function showAuth(mode,plan){authMode=mode||"register";chosenPlan=plan||"Essencial";showOnly("authPage");renderAuth();}
-function renderAuth(){
- const registering=authMode==="register";
- $("authTitle").textContent=registering?"Criar sua conta":"Que bom ter você de volta";
- $("authSubtitle").textContent=registering?"Monte seu espaço no HoraCerta · Plano "+chosenPlan+".":"Entre para acessar o painel do seu negócio.";
- $("businessFields").classList.toggle("hidden",!registering);
- $("businessCategory").required=registering;
- $("businessName").required=registering;$("ownerName").required=registering;$("businessCategory").required=registering;
- $("authSubmit").textContent=registering?"Criar minha conta":"Entrar";
- $("authSwitch").textContent=registering?"Já tenho conta. Entrar":"Ainda não tenho conta. Criar";
- $("authResult").style.display="none";
-}
-function switchAuth(){authMode=authMode==="register"?"login":"register";renderAuth();}
-async function signInWithGoogle(){
- const button=$("googleAuthButton");
- button.disabled=true;
- button.querySelector("span").textContent="Conectando ao Google...";
- try{
-  const {error}=await sb.auth.signInWithOAuth({
-   provider:"google",
-   options:{redirectTo:location.origin+location.pathname}
-  });
-  if(error)throw error;
- }catch(err){
-  showMessage("authResult",err.message||"Não foi possível entrar com Google. Tente novamente.");
-  button.disabled=false;
-  button.querySelector("span").textContent="Continuar com Google";
- }
-}
-function togglePassword(){const input=$("password"),button=document.querySelector(".password-toggle"),show=input.type==="password";input.type=show?"text":"password";button.setAttribute("aria-label",show?"Ocultar senha":"Mostrar senha");button.setAttribute("aria-pressed",String(show));button.querySelector(".eye-open").classList.toggle("hidden",show);button.querySelector(".eye-closed").classList.toggle("hidden",!show);}
-function showMessage(id,msg){$(id).textContent=msg;$(id).style.display="block";}
-function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-async function ensureBusiness(user){
- let {data,error}=await sb.from("businesses").select("id,name,slug,category,phone,created_at").eq("owner_id",user.id).maybeSingle();
- if(error) throw error;
- if(data){currentBusiness=data;return data;}
- const meta=user.user_metadata||{};
- const displayName=(meta.full_name||meta.name||meta.user_name||"").trim();
- const name=(meta.business_name||(displayName?displayName+" · Negócio":"Meu negócio")).trim();
- const category=(meta.business_category||"Outros serviços").trim();
- const slug=slugify(name)+"-"+user.id.slice(0,6);
- const created=await sb.from("businesses").insert({owner_id:user.id,name,slug,category}).select("id,name,slug,category,phone,created_at").single();
- if(created.error) throw created.error;
- currentBusiness=created.data;return created.data;
-}
-async function showDashboard(){
- if(dashboardLoading)return;dashboardLoading=true;
- try{
-  const {data:{user},error}=await sb.auth.getUser();if(error||!user){showAuth("login");return;}
-  const business=await ensureBusiness(user);
-  $("dashTitle").textContent=business.name;
-  $("profileBusinessName").value=business.name||"";
-  $("profileBusinessCategory").value=business.category||"Outros serviços";
-  $("profileBusinessPhone").value=business.phone||"";
-  $("statPlan").textContent="Ainda não assinado";
-  showOnly("dashboardPage");await loadDashboardData();
- }catch(e){showMessage("businessResult","Não foi possível abrir o painel: "+e.message);}
- finally{dashboardLoading=false;}
-}
-async function loadDashboardData(){
- if(!currentBusiness)return;
- const [services,appointments]=await Promise.all([
-  sb.from("services").select("*").eq("business_id",currentBusiness.id).order("created_at"),
-  sb.from("appointments").select("*").eq("business_id",currentBusiness.id).order("appointment_date").order("appointment_time")
- ]);
- if(services.error)throw services.error;if(appointments.error)throw appointments.error;
- $("statServices").textContent=services.data.length;
- $("statTotal").textContent=appointments.data.length;
- $("servicesList").innerHTML=services.data.length?services.data.map(s=>'<div style="padding:9px 0;border-bottom:1px solid var(--line)"><b>'+escapeHtml(s.name)+'</b> · '+s.duration_minutes+' min · R$ '+(s.price_cents/100).toFixed(2).replace(".",",")+'</div>').join(""):"Nenhum serviço cadastrado ainda.";
- $("appointmentsBody").innerHTML=appointments.data.length?appointments.data.map(a=>{
-   const status=a.status==="confirmed"?"Confirmado":a.status==="cancelled"?"Cancelado":"Pendente";
-   const actions=a.status==="pending"?'<button class="btn primary small" data-id="'+a.id+'" data-status="confirmed" onclick="updateAppointment(this.dataset.id,this.dataset.status)">Confirmar</button> <button class="btn outline small" data-id="'+a.id+'" data-status="cancelled" onclick="updateAppointment(this.dataset.id,this.dataset.status)">Cancelar</button>':(a.status==="confirmed"?'<button class="btn outline small" data-id="'+a.id+'" data-status="cancelled" onclick="updateAppointment(this.dataset.id,this.dataset.status)">Cancelar</button>':'—');
-   return '<tr><td>'+escapeHtml(a.customer_name)+'</td><td>'+escapeHtml(services.data.find(s=>s.id===a.service_id)?.name||"Serviço")+'</td><td>'+escapeHtml(a.appointment_date)+'</td><td>'+escapeHtml(String(a.appointment_time).slice(0,5))+'</td><td><span class="pill">'+status+'</span></td><td>'+actions+'</td></tr>';
-  }).join(""):'<tr><td colspan="6" class="empty">Nenhuma solicitação por enquanto.</td></tr>';
- const link=location.origin+location.pathname+"?agenda="+encodeURIComponent(currentBusiness.slug);
- const btn=$("bookingLinkButton");if(btn){btn.onclick=()=>navigator.clipboard.writeText(link).then(()=>alert("Link copiado! "+link));}
-}
-$("authForm").addEventListener("submit",async e=>{
- e.preventDefault();$("authSubmit").disabled=true;$("authResult").style.display="none";
- const email=$("email").value.trim().toLowerCase(),password=$("password").value;
- try{
-  if(authMode==="register"){
-   const businessName=$("businessName").value.trim(),ownerName=$("ownerName").value.trim();
-   const {data,error}=await sb.auth.signUp({email,password,options:{data:{business_name:businessName,owner_name:ownerName,business_category:$("businessCategory").value},emailRedirectTo:location.origin+location.pathname}});
-   if(error)throw error;
-   if(!data.session){showMessage("authResult","Conta criada. Confira seu e-mail para confirmar o cadastro e depois entre no HoraCerta.");return;}
-   await showDashboard();
-  }else{
-   const {error}=await sb.auth.signInWithPassword({email,password});if(error)throw error;
-   await showDashboard();
-  }
- }catch(err){showMessage("authResult",err.message||"Não foi possível concluir. Tente novamente.");}
- finally{$("authSubmit").disabled=false;}
-});
-$("businessForm").addEventListener("submit",saveBusinessProfile);
-$("serviceForm").addEventListener("submit",async e=>{
- e.preventDefault();if(!currentBusiness)return;
- const name=$("serviceName").value.trim(),duration_minutes=Number($("serviceDuration").value),price_cents=Math.round(Number($("servicePrice").value)*100);
- const {error}=await sb.from("services").insert({business_id:currentBusiness.id,name,duration_minutes,price_cents});
- if(error){showMessage("serviceResult",error.message);return;}
- $("serviceForm").reset();$("serviceDuration").value=30;$("servicePrice").value="35.00";showMessage("serviceResult","Serviço cadastrado.");await loadDashboardData();
-});
-async function updateAppointment(id,status){
- const {error}=await sb.from("appointments").update({status}).eq("id",id).eq("business_id",currentBusiness.id);
- if(error){alert("Não foi possível atualizar o agendamento: "+error.message);return;}
- await loadDashboardData();showMessage("businessResult",status==="confirmed"?"Agendamento confirmado.":"Agendamento cancelado.");
-}
-async function saveBusinessProfile(e){
- e.preventDefault();if(!currentBusiness)return;
- const name=$("profileBusinessName").value.trim(),category=$("profileBusinessCategory").value,phone=$("profileBusinessPhone").value.trim();
- if(!name){showMessage("businessResult","Informe o nome do negócio.");return;}
- const {data,error}=await sb.from("businesses").update({name,category,phone:phone||null}).eq("id",currentBusiness.id).select("id,name,slug,category,phone,created_at").single();
- if(error){showMessage("businessResult","Não foi possível salvar: "+error.message);return;}
- currentBusiness=data;$("dashTitle").textContent=data.name;showMessage("businessResult","Dados do negócio salvos.");
-}
-async function logout(){
- const {error}=await sb.auth.signOut();if(error){alert("Não foi possível sair: "+error.message);return;}
- currentBusiness=null;bookingBusiness=null;history.replaceState(null,"",location.pathname);goHome();await updatePublicNav();
-}
-function copyBookingLink(){
- if(!currentBusiness)return;
- const link=location.origin+location.pathname+"?agenda="+encodeURIComponent(currentBusiness.slug);
- navigator.clipboard.writeText(link).then(()=>alert("Link de agendamento copiado!"));
-}
-async function openBooking(slug){
- showOnly("bookingPage");
- const {data:business,error}=await sb.from("businesses").select("id,name,slug,category").eq("slug",slug).maybeSingle();
- if(error||!business){$("bookingBusiness").textContent="Página não encontrada";$("bookingSubtitle").textContent="Confira se o link está correto.";return;}
- bookingBusiness=business;$("bookingBusiness").textContent="Agendar com "+business.name;
- $("bookingSubtitle").textContent="Escolha um serviço e solicite seu horário.";
- const {data:services,error:serviceError}=await sb.from("services").select("id,name,duration_minutes,price_cents").eq("business_id",business.id).eq("active",true);
- if(serviceError){showMessage("bookingResult",serviceError.message);return;}
- $("bookingService").innerHTML='<option value="">Escolha um serviço</option>'+services.map(s=>'<option value="'+s.id+'">'+escapeHtml(s.name)+' · R$ '+(s.price_cents/100).toFixed(2).replace(".",",")+' · '+s.duration_minutes+' min</option>').join("");
- $("bookingDate").min=new Date().toISOString().slice(0,10);
-}
-$("realBookingForm").addEventListener("submit",async e=>{
- e.preventDefault();if(!bookingBusiness)return;
- const payload={business_id:bookingBusiness.id,service_id:$("bookingService").value,customer_name:$("customerName").value.trim(),customer_phone:$("customerPhone").value.trim(),appointment_date:$("bookingDate").value,appointment_time:$("bookingTime").value,status:"pending"};
- const {error}=await sb.from("appointments").insert(payload);
- if(error){showMessage("bookingResult",error.code==="23505"?"Esse horário acabou de ser ocupado. Escolha outro.":error.message);return;}
- showMessage("bookingResult","Solicitação enviada! O profissional poderá confirmar o horário.");
- $("realBookingForm").reset();
-});
-$("demoDate").min=new Date().toISOString().slice(0,10);
-$("demoForm").addEventListener("submit",e=>{e.preventDefault();showMessage("demoResult","Esta demonstração é apenas ilustrativa. Para agendar de verdade, use o link de um profissional cadastrado.");});
+function onboarding(){setHeader("app");$("root").innerHTML=`<main class="auth-wrap"><div class="wrap"><div class="auth-card"><span class="eyebrow">Configuração inicial</span><h1>Vamos configurar seu negócio.</h1><p>Esses dados aparecem na sua página pública de agendamento.</p><form id="onboardForm"><div class="field"><label>Nome do negócio</label><input id="businessName" required maxlength="100" placeholder="Ex.: Studio da Ana"></div><div class="field"><label>Área de atuação</label><select id="category"><option>Beleza e estética</option><option>Saúde e bem-estar</option><option>Educação e aulas</option><option>Consultoria e serviços profissionais</option><option>Assistência técnica e manutenção</option><option>Automotivo</option><option>Esportes e atividades físicas</option><option>Outros serviços</option></select></div><div class="field"><label>WhatsApp do negócio</label><input id="phone" maxlength="30" placeholder="(DDD) 99999-9999"></div><button class="btn primary" type="submit">Salvar e abrir painel</button></form><div id="onboardMessage"></div></div></div></main>`;
+$("onboardForm").onsubmit=async e=>{e.preventDefault();const name=$("businessName").value.trim(),slug=slugify(name)+"-"+state.user.id.slice(0,6);const {data,error}=await sb.from("businesses").insert({owner_id:state.user.id,name,slug,category:$("category").value,phone:$("phone").value.trim()||null}).select("id,name,slug,category,phone").single();if(error){msg("onboardMessage",error.message,true);return;}state.business=data;await loadAccount();go("/app");};}
+function sidebar(active){return `<aside class="sidebar"><div class="side-label">Seu negócio</div><a class="side-link ${active==="home"?"active":""}" href="/app" data-route="/app">◫ Visão geral</a><a class="side-link ${active==="agenda"?"active":""}" href="/app/agenda" data-route="/app/agenda">◷ Agenda / Solicitações</a><a class="side-link ${active==="services"?"active":""}" href="/app/servicos" data-route="/app/servicos">▤ Serviços</a><a class="side-link ${active==="subscription"?"active":""}" href="/app/assinatura" data-route="/app/assinatura">◇ Assinatura</a><a class="side-link ${active==="settings"?"active":""}" href="/app/configuracoes" data-route="/app/configuracoes">⚙ Configurações</a></aside>`;}
+function appShell(active,title,body){setHeader("app");const url=location.origin+"/b/"+(state.business?.slug||"");const sub=state.subscription;const label=sub?statusLabel(sub.status):"Sem assinatura";$("root").innerHTML=`<div class="app-layout">${sidebar(active)}<main class="app-main"><div class="appbar"><div><h1>${title}</h1><p>${esc(state.business?.name||"Seu negócio")} · <span class="status ${sub?.status==="active"||sub?.status==="trialing"?"active":""}">${label}</span></p></div><div class="appbar-actions"><a class="btn outline small" href="${url}" target="_blank" rel="noopener">Abrir página pública ↗</a><button class="btn soft small" id="copyLink">Copiar link</button><button class="btn primary small" id="logout">Sair</button></div></div>${body}</main></div>`;
+$("copyLink").onclick=async()=>{try{await navigator.clipboard.writeText(url);$("copyLink").textContent="Link copiado";setTimeout(()=>$("copyLink").textContent="Copiar link",1800);}catch{prompt("Copie o link da sua página:",url);}};
+$("logout").onclick=async()=>{await sb.auth.signOut();state.user=null;state.business=null;go("/");};}
+async function loadBusinessData(){if(!state.business)return;const [s,a]=await Promise.all([sb.from("services").select("*").eq("business_id",state.business.id).order("created_at"),sb.from("appointments").select("*").eq("business_id",state.business.id).order("appointment_date").order("appointment_time")]);if(s.error)throw s.error;if(a.error)throw a.error;state.services=s.data;state.appointments=a.data;}
+function appointmentRows(){return state.appointments.map(a=>{const svc=state.services.find(s=>s.id===a.service_id);let actions="—";if(a.status==="pending")actions='<button class="btn primary small" data-action="confirmed" data-id="'+a.id+'">Confirmar</button> <button class="btn outline small" data-action="canceled" data-id="'+a.id+'">Cancelar</button>';else if(a.status==="confirmed")actions='<button class="btn outline small" data-action="canceled" data-id="'+a.id+'">Cancelar</button> <button class="btn soft small" data-action="done" data-id="'+a.id+'">Concluir</button>';return '<tr><td>'+esc(a.customer_name)+'</td><td>'+esc(svc?.name||"Serviço")+'</td><td>'+esc(a.appointment_date)+'</td><td>'+esc(String(a.appointment_time).slice(0,5))+'</td><td>'+({pending:"Pendente",confirmed:"Confirmado",canceled:"Cancelado",done:"Concluído"}[a.status]||a.status)+'</td><td>'+actions+'</td></tr>';}).join("")||'<tr><td class="empty" colspan="6">Nenhuma solicitação recebida ainda.</td></tr>';}
+function bindAppointmentActions(){document.querySelectorAll("[data-action]").forEach(b=>b.onclick=async()=>{b.disabled=true;const {error}=await sb.from("appointments").update({status:b.dataset.action}).eq("id",b.dataset.id).eq("business_id",state.business.id);if(error){alert(error.message);b.disabled=false;return;}await loadBusinessData();go("/app/agenda");});}
+async function dashboard(route){await loadBusinessData();if(route==="/app/agenda"){appShell("agenda","Agenda e solicitações",`<section class="panel"><h2>Solicitações recebidas</h2><p>Confirme os pedidos aceitos, cancele os indisponíveis e conclua os atendimentos realizados.</p><div class="table-wrap"><table class="table"><thead><tr><th>Cliente</th><th>Serviço</th><th>Data</th><th>Hora</th><th>Status</th><th>Ações</th></tr></thead><tbody>${appointmentRows()}</tbody></table></div></section>`);bindAppointmentActions();return;}
+if(route==="/app/servicos"){appShell("services","Serviços",`<section class="panel"><h2>Adicionar serviço</h2><p>Cadastre o que o cliente pode solicitar pela sua página.</p><form id="serviceForm" class="form-grid"><div class="field"><label>Nome</label><input id="serviceName" required maxlength="100"></div><div class="field"><label>Duração (minutos)</label><input id="duration" type="number" min="5" max="480" value="30" required></div><div class="field"><label>Preço (R$)</label><input id="price" type="number" min="0" step=".01" value="0" required></div><div class="field"><label>Disponibilidade</label><select id="active"><option value="true">Ativo</option><option value="false">Inativo</option></select></div><div class="wide"><button class="btn primary">Adicionar serviço</button></div></form><div id="serviceMessage"></div></section><section class="panel"><h2>Seus serviços</h2>${state.services.map(s=>'<div class="service-row"><div><b>'+esc(s.name)+'</b><br><small class="muted">'+s.duration_minutes+' min · '+(s.active?"Ativo":"Inativo")+'</small></div><span class="price-text">R$ '+(s.price_cents/100).toFixed(2).replace(".",",")+'</span></div>').join("")||'<p class="muted">Você ainda não cadastrou serviços.</p>'}</section>`);
+$("serviceForm").onsubmit=async e=>{e.preventDefault();const {error}=await sb.from("services").insert({business_id:state.business.id,name:$("serviceName").value.trim(),duration_minutes:Number($("duration").value),price_cents:Math.round(Number($("price").value)*100),active:$("active").value==="true"});if(error){msg("serviceMessage",error.message,true);return;}await dashboard("/app/servicos");};return;}
+if(route==="/app/assinatura"){const sub=state.subscription;appShell("subscription","Assinatura",`<section class="panel"><h2>Seu plano atual</h2><p>Os recursos da página pública dependem da situação da assinatura.</p><div class="stats"><div class="stat"><small>Plano</small><strong>${plans[sub?.plan]?.label||"Não definido"}</strong></div><div class="stat"><small>Mensalidade</small><strong>R$ ${plans[sub?.plan]?.price||19}</strong></div><div class="stat"><small>Status</small><strong style="font-size:16px">${statusLabel(sub?.status)}</strong></div></div><h3>Planos HoraCerta</h3><div class="plans"><article class="plan"><h3>Essencial</h3><div class="price">R$ 19<small>/mês</small></div><p class="muted">Agenda, serviços e página pública.</p></article><article class="plan pro"><h3>Profissional</h3><div class="price">R$ 39<small>/mês</small></div><p class="muted">Estrutura ampliada para uma operação com mais demanda.</p></article></div><div class="notice">A ativação e a alteração de plano são controladas pelo provedor de cobrança. O webhook de pagamento atualiza <code>subscriptions.status</code> e <code>subscriptions.plan</code>; a aplicação não libera acesso apenas porque o usuário clicou em um plano.</div></section>`);return;}
+if(route==="/app/configuracoes"){appShell("settings","Configurações",`<section class="panel"><h2>Dados do negócio</h2><p>Essas informações identificam sua página de agendamento.</p><form id="settingsForm" class="form-grid"><div class="field"><label>Nome do negócio</label><input id="businessName" value="${esc(state.business.name)}" required></div><div class="field"><label>Área de atuação</label><input id="category" value="${esc(state.business.category)}" required></div><div class="field"><label>WhatsApp</label><input id="phone" value="${esc(state.business.phone||"")}"></div><div class="field"><label>Endereço da página</label><input value="/b/${esc(state.business.slug)}" disabled></div><div class="wide"><button class="btn primary">Salvar alterações</button></div></form><div id="settingsMessage"></div></section>`);$("settingsForm").onsubmit=async e=>{e.preventDefault();const {data,error}=await sb.from("businesses").update({name:$("businessName").value.trim(),category:$("category").value.trim(),phone:$("phone").value.trim()||null}).eq("id",state.business.id).select("id,name,slug,category,phone").single();if(error){msg("settingsMessage",error.message,true);return;}state.business=data;msg("settingsMessage","Dados salvos.");};return;}
+appShell("home","Visão geral",`<div class="stats"><div class="stat"><small>Solicitações recebidas</small><strong>${state.appointments.length}</strong></div><div class="stat"><small>Serviços ativos</small><strong>${state.services.filter(s=>s.active).length}</strong></div><div class="stat"><small>Plano</small><strong style="font-size:17px">${plans[state.subscription?.plan]?.label||"Essencial"}</strong></div></div><section class="panel"><h2>Próximos atendimentos</h2><p>Pedidos recentes e horários confirmados.</p><div class="table-wrap"><table class="table"><thead><tr><th>Cliente</th><th>Serviço</th><th>Data</th><th>Hora</th><th>Status</th><th>Ações</th></tr></thead><tbody>${appointmentRows()}</tbody></table></div><a class="btn soft small" href="/app/agenda" data-route="/app/agenda" style="margin-top:14px">Ver agenda completa</a></section>`);bindAppointmentActions();}
+async function clientPage(slug){setHeader("client");$("root").innerHTML='<main class="wrap"><div class="client-card card">Carregando página...</div></main>';const {data:b,error}=await sb.from("businesses").select("id,name,slug,category,phone").eq("slug",slug).maybeSingle();if(error||!b){$("root").innerHTML='<main class="wrap"><div class="client-card card"><span class="eyebrow">Página indisponível</span><h1>Não encontramos esse negócio.</h1><p class="muted">O link pode estar incorreto ou a página não está publicada.</p></div></main>';return;}const {data:sub}=await sb.from("subscriptions").select("status").eq("business_id",b.id).maybeSingle();if(!sub||!["active","trialing"].includes(sub.status)){$("root").innerHTML='<main class="wrap"><div class="client-card card"><span class="eyebrow">Página indisponível</span><h1>Esta página está temporariamente indisponível.</h1><p class="muted">O profissional precisa regularizar a assinatura para voltar a receber agendamentos.</p></div></main>';return;}const {data:services,error:se}=await sb.from("services").select("id,name,duration_minutes,price_cents").eq("business_id",b.id).eq("active",true).order("created_at");if(se){$("root").innerHTML='<main class="wrap"><div class="client-card card">Não foi possível carregar os serviços.</div></main>';return;}$("root").innerHTML=`<main class="wrap"><div class="client-card card"><span class="eyebrow">${esc(b.category)}</span><h1>${esc(b.name)}</h1><p class="muted">Escolha um serviço e solicite seu horário.</p><form id="bookingForm"><div class="field"><label>Serviço</label><select id="bookService" required><option value="">Selecione</option>${services.map(s=>'<option value="'+s.id+'">'+esc(s.name)+' · '+s.duration_minutes+' min · R$ '+(s.price_cents/100).toFixed(2).replace(".",",")+'</option>').join("")}</select></div><div class="field"><label>Seu nome</label><input id="customer" required maxlength="100"></div><div class="field"><label>WhatsApp</label><input id="customerPhone" required maxlength="30"></div><div class="form-grid"><div class="field"><label>Data</label><input id="bookDate" type="date" min="${new Date().toISOString().slice(0,10)}" required></div><div class="field"><label>Horário</label><input id="bookTime" type="time" required></div></div><button class="btn primary" type="submit">Solicitar agendamento</button></form><div id="bookingMessage"></div></div></main>`;$("bookingForm").onsubmit=async e=>{e.preventDefault();const {error}=await sb.from("appointments").insert({business_id:b.id,service_id:$("bookService").value,customer_name:$("customer").value.trim(),customer_phone:$("customerPhone").value.trim(),appointment_date:$("bookDate").value,appointment_time:$("bookTime").value,status:"pending"});if(error){msg("bookingMessage",error.code==="23505"?"Esse horário já foi solicitado. Escolha outro.":error.message,true);return;}msg("bookingMessage","Solicitação enviada. Aguarde a confirmação do profissional.");$("bookingForm").reset();};}
+async function renderRoute(){const p=path();try{await refreshSession();if(p==="/"||p===""){home();if(state.user){$("publicActions").innerHTML='<a class="btn primary small" href="/app" data-route="/app">Meu painel</a><button class="btn outline small" id="homeLogout">Sair</button>';$("homeLogout").onclick=async()=>{await sb.auth.signOut();state.user=null;go("/");};}return;}
+if(p==="/login"||p==="/cadastro"){if(state.user){go("/app");return;}authPage(p==="/cadastro");return;}
+if(p==="/onboarding"){if(!state.user){go("/login");return;}await loadAccount();if(state.business){go("/app");return;}onboarding();return;}
+if(p.startsWith("/b/")){await clientPage(decodeURIComponent(p.slice(3)));return;}
+if(p==="/app"||p.startsWith("/app/")){if(!await routeGuard())return;await dashboard(p);return;}
+go("/");}catch(err){setHeader("public");$("root").innerHTML='<main class="wrap"><div class="client-card card"><h1>Não foi possível carregar esta página.</h1><p class="muted">'+esc(err.message)+'</p><a class="btn primary" href="/" data-route="/">Voltar ao início</a></div></main>';}}
 $("year").textContent=new Date().getFullYear();
-(async()=>{
- const params=new URLSearchParams(location.search);
- const slug=params.get("agenda");
- if(slug){await openBooking(slug);return;}
- const {data:{session}}=await sb.auth.getSession();
- if(params.get("site")==="1"){showOnly("publicPage");await updatePublicNav();return;}
- if(session)await showDashboard();else goHome();
-})();
-</script>
-</body>
-</html>
+sb.auth.onAuthStateChange((_event,session)=>{state.user=session?.user||null;});
+renderRoute();
+</script></body></html>
