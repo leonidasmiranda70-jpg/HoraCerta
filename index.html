@@ -679,7 +679,7 @@ if(route==="/app/servicos"){appShell("services","Serviços",`<section class="pan
 $("serviceForm").onsubmit=async e=>{e.preventDefault();const {error}=await sb.from("services").insert({business_id:state.business.id,name:$("serviceName").value.trim(),duration_minutes:Number($("duration").value),price_cents:Math.round(Number($("price").value)*100),active:$("active").value==="true"});if(error){msg("serviceMessage",error.message,true);return;}await dashboard("/app/servicos");};return;}
 if(route==="/app/assinatura"){
  const sub=state.subscription;
- const current=plans[sub?.plan]||plans.essential;
+ const current=sub?.status==="trial_active"&&sub?.trial_ends_at&&new Date(sub.trial_ends_at).getTime()>Date.now()?plans.premium:(plans[sub?.plan]||plans.essential);
  const pendingPlan=sub?.pending_plan?plans[sub.pending_plan]:null;
  let selectedCheckoutPlan=sub?.pending_plan||sub?.plan||"essential";
  const trialEnd=sub?.trial_ends_at?new Date(sub.trial_ends_at):null;
