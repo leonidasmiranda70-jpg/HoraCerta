@@ -116,6 +116,37 @@ body{background:var(--bg);color:var(--ink)}
 
 .support-page{min-height:calc(100vh - 150px);padding:38px 0 54px;background:#fff8f9}.support-layout{width:min(860px,92%);margin:0 auto}.support-back{display:inline-flex;align-items:center;gap:8px;color:#756b70;font-size:13px;margin-bottom:20px}.support-card{background:#fff;border:1px solid #f1dce2;border-radius:20px;box-shadow:0 14px 42px rgba(41,35,41,.07);overflow:hidden}.support-page-head{padding:25px 26px;border-bottom:1px solid #f1dce2}.support-page-head h1{font:800 25px Manrope,sans-serif;letter-spacing:-.7px;margin:5px 0;color:#292329}.support-page-head p{margin:0;color:#756b70;font-size:13px}.support-page-messages{height:min(54vh,490px);min-height:300px;overflow:auto;padding:22px;background:#fff;display:flex;flex-direction:column;gap:12px}.support-page-form{display:flex;gap:10px;padding:15px;border-top:1px solid #f1dce2;background:#fff}.support-page-form input{min-width:0;flex:1;border:1px solid #e9dce0;border-radius:12px;padding:13px;outline:none}.support-page-form input:focus{border-color:#e11d48;box-shadow:0 0 0 3px rgba(225,29,72,.09)}.support-page-form button{border:0;border-radius:12px;background:#e11d48;color:white;padding:0 20px;font-weight:700}.support-page-hints{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 16px}.support-page-hints button{border:1px solid #f1dce2;background:#fff8f9;color:#9f1239;border-radius:20px;padding:8px 12px;font-size:12px}@media(max-width:560px){.support-page{padding:22px 0 35px}.support-page-head{padding:20px}.support-page-head h1{font-size:22px}.support-page-messages{height:56vh;min-height:280px;padding:16px}.support-page-form{padding:11px}.support-page-form button{padding:0 15px}}
 
+
+/* Conversa Flextimix AI */
+.support-page{min-height:calc(100vh - 150px);padding:28px 0 42px;background:#fff8f9}
+.support-layout{width:min(900px,94%);margin:0 auto}
+.chat-card{display:flex;flex-direction:column;min-height:min(760px,calc(100vh - 190px))}
+.chat-head{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.chat-brand{display:flex;align-items:center;gap:14px}
+.chat-avatar{width:46px;height:46px;flex:0 0 46px;border-radius:15px;background:#ffe4eb;color:#be123c;display:grid;place-items:center;font-size:25px}
+.chat-head h1{font:800 23px Manrope,sans-serif;letter-spacing:-.7px;margin:3px 0;color:#292329}
+.chat-head p{margin:0;color:#756b70;font-size:13px}
+.chat-online{font-size:11px;color:#557b61;white-space:nowrap}
+.chat-online i{display:inline-block;width:7px;height:7px;background:#50a66a;border-radius:50%;margin-right:5px}
+.support-page-messages{flex:1;height:auto;min-height:360px;max-height:58vh;overflow:auto;padding:24px;background:#fff;display:flex;flex-direction:column;gap:14px}
+.support-message{max-width:min(78%,620px);padding:12px 15px;border-radius:16px;font-size:14px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.support-message.bot{align-self:flex-start;background:#f5f1f2;color:#342d30;border-bottom-left-radius:5px}
+.support-message.user{align-self:flex-end;background:#e11d48;color:#fff;border-bottom-right-radius:5px}
+.chat-composer-wrap{position:relative;padding:13px 15px 8px;border-top:1px solid #f1dce2;background:#fff}
+.chat-form{align-items:flex-end;gap:9px;padding:0;border:0}
+.chat-form textarea{min-width:0;flex:1;resize:none;max-height:140px;min-height:46px;border:1px solid #e9dce0;border-radius:15px;padding:12px 14px;outline:none;font:14px/1.45 "DM Sans",sans-serif;color:#292329;background:#fff}
+.chat-form textarea:focus{border-color:#e11d48;box-shadow:0 0 0 3px rgba(225,29,72,.09)}
+.emoji-toggle,.chat-send{height:44px;width:44px;flex:0 0 44px;border:0;border-radius:13px;display:grid;place-items:center;cursor:pointer}
+.emoji-toggle{background:#fff0f3;color:#9f1239;font-size:24px}
+.chat-send{background:#e11d48;color:white;font-size:20px}
+.chat-hint{text-align:center;color:#a0969a;font-size:10px;margin:6px 0 0}
+.emoji-picker{position:absolute;bottom:72px;left:16px;z-index:5;width:250px;padding:10px;background:#fff;border:1px solid #f1dce2;border-radius:14px;box-shadow:0 12px 32px rgba(41,35,41,.14);grid-template-columns:repeat(4,1fr);gap:5px}
+.emoji-picker:not(.hidden){display:grid}
+.emoji-picker button{height:39px;border:0;border-radius:8px;background:#fff8f9;font-size:21px;cursor:pointer}
+.emoji-picker button:hover{background:#ffe4eb}
+.chat-disclaimer{text-align:center;color:#95888e;font-size:11px;margin:12px 0}
+@media(max-width:560px){.support-page{padding:14px 0 22px}.support-layout{width:96%}.chat-card{min-height:calc(100dvh - 145px);border-radius:15px}.chat-head{align-items:flex-start;padding:17px}.chat-avatar{width:40px;height:40px;flex-basis:40px}.chat-head h1{font-size:20px}.chat-head p{max-width:240px;font-size:12px}.chat-online{font-size:10px}.support-page-messages{min-height:300px;max-height:none;padding:16px}.support-message{max-width:88%;font-size:13px}.chat-composer-wrap{padding:10px 9px 7px}.chat-form{gap:7px}.emoji-toggle,.chat-send{width:40px;height:42px;flex-basis:40px}.chat-form textarea{min-height:42px;padding:10px 11px;font-size:16px}.chat-disclaimer{font-size:10px}}
+
 </style></head><body>
 <header id="siteHeader"><div class="wrap nav">
 <a class="logo" href="/" data-route="/">flex<span>timix.</span></a>
@@ -309,29 +340,31 @@ async function clientPage(slug){setHeader("client");$("root").innerHTML='<main c
 
 function supportPage(){
  setHeader("public");
- $("root").innerHTML=`<main class="support-page"><div class="support-layout"><a class="support-back" href="/" data-route="/">← Voltar ao Flextimix</a><section class="support-card"><header class="support-page-head"><span class="eyebrow">CENTRAL DE AJUDA</span><h1>Atendimento</h1><p>Conte o que você precisa. Vamos orientar você passo a passo.</p></header><div class="support-page-messages" id="flexSupportMessages" aria-live="polite"><div class="support-message bot">Olá! Sou o assistente de ajuda do Flextimix. Posso orientar sobre cadastro, configuração do negócio, serviços, agenda, agendamentos e assinatura. O que você gostaria de fazer?</div></div><div class="support-page-hints" id="flexSupportSuggestions"><button type="button">Configurar meu negócio</button><button type="button">Cadastrar serviços</button><button type="button">Entender a agenda</button><button type="button">Ver minha assinatura</button></div><form class="support-page-form" id="flexSupportForm"><input id="flexSupportInput" maxlength="500" placeholder="Escreva sua dúvida..." autocomplete="off" aria-label="Escreva sua dúvida"><button type="submit">Enviar</button></form></section></div></main>`;
- const messages=$("flexSupportMessages"),input=$("flexSupportInput");
+ $("root").innerHTML=`<main class="support-page"><div class="support-layout"><a class="support-back" href="/" data-route="/">← Voltar ao Flextimix</a><section class="support-card chat-card"><header class="support-page-head chat-head"><div class="chat-brand"><span class="chat-avatar">✦</span><div><span class="eyebrow">FLEXTIMIX AI</span><h1>Vamos conversar.</h1><p>Pode escrever do seu jeito. Estou aqui para trocar ideias e ajudar.</p></div></div><span class="chat-online"><i></i> disponível</span></header><div class="support-page-messages" id="flexSupportMessages" aria-live="polite"><div class="support-message bot">Olá! 😊 Eu sou a inteligência artificial do Flextimix. Pode conversar comigo livremente: fazer perguntas, pedir ideias, explicar um problema ou simplesmente bater papo.</div></div><div class="chat-composer-wrap"><div class="emoji-picker hidden" id="flexEmojiPicker" aria-label="Escolher emoji"><button type="button">😀</button><button type="button">😂</button><button type="button">🥹</button><button type="button">😍</button><button type="button">🤔</button><button type="button">😎</button><button type="button">😭</button><button type="button">❤️</button><button type="button">👍</button><button type="button">🙏</button><button type="button">🔥</button><button type="button">✨</button><button type="button">🎉</button><button type="button">💡</button><button type="button">🚀</button><button type="button">😊</button></div><form class="support-page-form chat-form" id="flexSupportForm"><button class="emoji-toggle" id="flexEmojiToggle" type="button" aria-label="Abrir emojis" title="Emojis">☺</button><textarea id="flexSupportInput" maxlength="5000" rows="1" placeholder="Digite sua mensagem..." autocomplete="off" aria-label="Digite sua mensagem"></textarea><button class="chat-send" type="submit" aria-label="Enviar mensagem" title="Enviar">➤</button></form><p class="chat-hint">Enter para enviar · Shift + Enter para pular linha</p></div></section><p class="chat-disclaimer">As respostas atuais ainda são uma versão inicial. A conexão com um modelo de IA real será ativada na próxima etapa.</p></div></main>`;
+ const messages=$("flexSupportMessages"),input=$("flexSupportInput"),picker=$("flexEmojiPicker");
  function addMessage(text,who){const el=document.createElement("div");el.className="support-message "+who;el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight;}
  function answer(raw){
   const q=raw.toLocaleLowerCase("pt-BR").normalize("NFD").replace(/[\u0300-\u036f]/g,"");
-  if(/\b(ola|oi|bom dia|boa tarde|boa noite|ajuda)\b/.test(q))return "Oi! Me conta o que você está tentando fazer no Flextimix. Posso te guiar passo a passo.";
-  if(/(cadastro|criar conta|registrar|entrar|login|google|senha|esqueci)/.test(q))return "Para começar, use “Criar conta” na página inicial. Depois de entrar, conclua os dados básicos do negócio. Se já tem uma conta, toque em “Entrar”. Se aparecer erro, envie o texto exato da mensagem.";
-  if(/(configur|negocio|empresa|estabelecimento|onboarding|perfil)/.test(q))return "Depois de entrar, conclua a configuração inicial com o nome do negócio e a área de atuação. No painel, abra “Configurações” para atualizar nome, categoria e WhatsApp. O endereço público da página também aparece nessa área.";
-  if(/(servico|preco|duracao|minutos|catalogo)/.test(q))return "No painel, abra “Serviços”. Informe nome, duração em minutos, preço e disponibilidade; depois toque em “Adicionar serviço”. Deixe ativo apenas o que o cliente pode solicitar.";
-  if(/(agenda|horario|disponibilidade|encaixe|conflito)/.test(q))return "A área “Agenda” reúne as solicitações recebidas. Confira data e horário antes de confirmar cada pedido. Mantenha seus serviços e horários atualizados para evitar pedidos que não consegue atender.";
-  if(/(agendamento|marcar|cliente|pedido|solicitacao|confirmar|cancelar|falta)/.test(q))return "O cliente acessa seu link público, escolhe um serviço e informa nome, WhatsApp, data e horário. O pedido chega como solicitação e depende da confirmação do profissional. No painel, abra “Agenda” para acompanhar.";
-  if(/(link|pagina publica|compartilhar|divulgar)/.test(q))return "Seu link público fica no painel e também pode ser encontrado em “Configurações”, no endereço da página. Compartilhe no Instagram ou WhatsApp para receber solicitações.";
-  if(/(plano|assinatura|teste|gratis|7 dias|pagamento|mercado pago|cobranca|renovar)/.test(q))return "O Flextimix oferece 7 dias corridos de teste grátis. Na área “Assinatura” você consulta seu plano e segue para o pagamento pelo Mercado Pago. Cada pagamento aprovado libera um mês; a renovação automática ainda não está habilitada.";
-  if(/(whatsapp|telefone|contato)/.test(q))return "Você pode atualizar o WhatsApp do estabelecimento em “Configurações”.";
-  if(/(erro|bug|problema|nao funciona|travou|falha)/.test(q))return "Vamos resolver. Diga em qual tela acontece e copie a mensagem de erro completa. Não envie senha, código de verificação nem dados do cartão.";
-  if(/(humano|pessoa|atendente|suporte|falar com)/.test(q))return "Se precisar de atendimento humano, escreva para suporteaoclientehoracerta@gmail.com. Informe o e-mail da conta e descreva o ocorrido — nunca envie sua senha.";
-  return "Ainda estou aprendendo sobre essa parte do Flextimix. Me diga se sua dúvida é sobre cadastro, configuração, serviços, agenda, link público ou assinatura. Se for um erro, copie a mensagem que apareceu.";
+  if(/\b(ola|oi|bom dia|boa tarde|boa noite|ajuda)\b/.test(q))return "Oi! 😊 Que bom conversar com você. O que está passando pela sua cabeça?";
+  if(/(cadastro|criar conta|registrar|entrar|login|google|senha|esqueci)/.test(q))return "Posso ajudar com isso. Para criar sua conta, use “Criar conta” na página inicial e siga as etapas. Se aparecer algum erro, me conte exatamente o que aconteceu.";
+  if(/(configur|negocio|empresa|estabelecimento|onboarding|perfil)/.test(q))return "Vamos organizar isso. Depois de entrar, abra “Configurações” no painel para atualizar os dados do seu negócio. Se me disser o que quer mudar, te explico o caminho.";
+  if(/(servico|preco|duracao|minutos|catalogo)/.test(q))return "Acesse “Serviços” no painel para cadastrar nome, duração e preço. Quer ajuda para organizar seus serviços ou definir os preços?";
+  if(/(agenda|horario|disponibilidade|encaixe|conflito)/.test(q))return "A agenda fica no painel, na opção “Agenda”. Ali você acompanha os pedidos e os horários. Me conte o que você quer fazer nela.";
+  if(/(agendamento|marcar|cliente|pedido|solicitacao|confirmar|cancelar|falta)/.test(q))return "Os clientes usam seu link público para escolher um serviço e solicitar um horário. O pedido aparece na sua agenda para você acompanhar. Se tiver uma situação específica, pode explicar.";
+  if(/(link|pagina publica|compartilhar|divulgar)/.test(q))return "Seu link público pode ser encontrado no painel, em “Configurações”. Você pode compartilhar esse endereço com seus clientes.";
+  if(/(plano|assinatura|teste|gratis|7 dias|pagamento|mercado pago|cobranca|renovar)/.test(q))return "O Flextimix oferece 7 dias corridos de teste grátis. Na área “Assinatura” você consulta os planos e segue para o Mercado Pago. Cada pagamento aprovado libera um mês; não há renovação automática habilitada no momento.";
+  if(/(erro|bug|problema|nao funciona|travou|falha)/.test(q))return "Vamos tentar resolver juntos. Me diga em qual tela aconteceu e copie a mensagem de erro, se houver. Não envie senha, códigos de verificação ou dados do cartão.";
+  if(/(humano|pessoa|atendente|suporte|falar com)/.test(q))return "Se quiser falar com uma pessoa, escreva para suporteaoclientehoracerta@gmail.com. Nunca envie sua senha.";
+  return "Entendi o que você escreveu. Neste momento ainda estou usando respostas iniciais e não consigo compreender qualquer assunto como uma IA completa. Essa conversa será conectada a um modelo de inteligência artificial na próxima etapa.";
  }
- function send(value){const v=(value||"").trim();if(!v)return;addMessage(v,"user");input.value="";setTimeout(()=>addMessage(answer(v),"bot"),180);}
+ function send(value){const v=(value||"").trim();if(!v)return;addMessage(v,"user");input.value="";input.style.height="auto";picker.classList.add("hidden");setTimeout(()=>addMessage(answer(v),"bot"),180);}
  $("flexSupportForm").addEventListener("submit",e=>{e.preventDefault();send(input.value);});
- $("flexSupportSuggestions").addEventListener("click",e=>{const b=e.target.closest("button");if(b)send(b.textContent);});
+ input.addEventListener("input",()=>{input.style.height="auto";input.style.height=Math.min(input.scrollHeight,140)+"px";});
+ input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send(input.value);}});
+ $("flexEmojiToggle").addEventListener("click",()=>picker.classList.toggle("hidden"));
+ picker.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const a=input.selectionStart,z=input.selectionEnd,emoji=b.textContent;input.value=input.value.slice(0,a)+emoji+input.value.slice(z);input.focus();input.setSelectionRange(a+emoji.length,a+emoji.length);picker.classList.add("hidden");input.dispatchEvent(new Event("input"));});
+ document.addEventListener("click",e=>{if(!e.target.closest("#flexEmojiPicker")&&!e.target.closest("#flexEmojiToggle"))picker.classList.add("hidden");},{once:true});
 }
-
 async function renderRoute(){const p=path();try{await refreshSession();if(state.user){state.plan=sessionStorage.getItem("hc_selected_plan")||state.user.user_metadata?.selected_plan||state.plan;}if(p==="/"||p===""){home();if(location.hash){document.getElementById(location.hash.slice(1))?.scrollIntoView();}if(state.user){$("publicActions").innerHTML='<a class="btn primary small" href="/app" data-route="/app">Meu painel</a><button class="btn outline small" id="homeLogout">Sair</button>';$("homeLogout").onclick=async()=>{await sb.auth.signOut();state.user=null;go("/");};}return;}
 if(p==="/suporte"){supportPage();return;}
 if(["/termos","/privacidade","/reembolso"].includes(p)){legalPage(p);return;}
