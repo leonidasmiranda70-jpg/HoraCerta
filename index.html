@@ -78,7 +78,7 @@ async function routeGuard(){if(!state.user){go("/login");return false;}await loa
 function legalPage(route){
  setHeader("public");
  const pages={
- "/termos":{title:"Termos de Uso",updated:"22 de dezembro de 2026",intro:"Estes Termos regulam o acesso e o uso do HoraCerta. Ao criar uma conta ou utilizar a plataforma, você declara que leu e aceita estas condições.",body:\`
+ "/termos":{title:"Termos de Uso",updated:"22 de dezembro de 2026",intro:"Estes Termos regulam o acesso e o uso do HoraCerta. Ao criar uma conta ou utilizar a plataforma, você declara que leu e aceita estas condições.",body:`
  <h2>1. Quem presta o serviço</h2>
  <p>O HoraCerta é uma ferramenta online de organização de agenda e recebimento de solicitações de agendamento por negócios e profissionais, como barbearias, salões, clínicas e prestadores de serviços.</p>
  <p><strong>Responsável:</strong> [PREENCHER RAZÃO SOCIAL OU NOME COMPLETO DO RESPONSÁVEL] · <strong>CPF/CNPJ:</strong> [PREENCHER CPF OU CNPJ] · <strong>Contato:</strong> [PREENCHER E-MAIL DE SUPORTE].</p>
@@ -105,8 +105,8 @@ function legalPage(route){
  <p>Podem ocorrer interrupções para manutenção, atualizações, falhas de terceiros ou eventos fora do nosso controle. Mudanças relevantes nestes Termos serão comunicadas pelos meios disponíveis. A versão vigente ficará publicada nesta página.</p>
  <h2>10. Legislação e foro</h2>
  <p>Estes Termos são regidos pelas leis da República Federativa do Brasil. Foro indicado: <strong>[PREENCHER CIDADE/ESTADO DO RESPONSÁVEL]</strong>, observadas as regras legais de competência e os direitos do consumidor.</p>
- \`},
- "/privacidade":{title:"Política de Privacidade",updated:"22 de dezembro de 2026",intro:"Esta Política explica como o HoraCerta trata dados pessoais no uso da plataforma, em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018 — LGPD).",body:\`
+ `},
+ "/privacidade":{title:"Política de Privacidade",updated:"22 de dezembro de 2026",intro:"Esta Política explica como o HoraCerta trata dados pessoais no uso da plataforma, em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018 — LGPD).",body:`
  <h2>1. Responsável e contato</h2>
  <p><strong>Responsável:</strong> [PREENCHER RAZÃO SOCIAL OU NOME COMPLETO] · <strong>CPF/CNPJ:</strong> [PREENCHER CPF OU CNPJ] · <strong>Canal de privacidade e suporte:</strong> [PREENCHER E-MAIL DE SUPORTE].</p>
  <h2>2. Dados tratados</h2>
@@ -129,8 +129,8 @@ function legalPage(route){
  <p>Adotamos medidas técnicas e organizacionais compatíveis com a natureza do serviço para reduzir riscos de acesso não autorizado, perda ou uso indevido. Nenhum serviço conectado à internet pode prometer segurança absoluta; o usuário também deve proteger suas credenciais e limitar acessos da equipe.</p>
  <h2>10. Atualizações</h2>
  <p>Esta Política pode ser atualizada para refletir mudanças legais, técnicas ou operacionais. A versão vigente e a data de atualização serão publicadas nesta página. Dúvidas: [PREENCHER E-MAIL DE SUPORTE].</p>
- \`},
- "/reembolso":{title:"Política de Reembolso e Cancelamento",updated:"22 de dezembro de 2026",intro:"Esta Política explica como funcionam os pagamentos, a não renovação e os pedidos de reembolso das assinaturas HoraCerta.",body:\`
+ `},
+ "/reembolso":{title:"Política de Reembolso e Cancelamento",updated:"22 de dezembro de 2026",intro:"Esta Política explica como funcionam os pagamentos, a não renovação e os pedidos de reembolso das assinaturas HoraCerta.",body:`
  <h2>1. Cobrança</h2>
  <p>Os pagamentos são realizados pelo checkout do Mercado Pago. Antes de confirmar, confira o plano, o valor e o período exibidos. Cada pagamento aprovado corresponde a 1 mês de acesso. A renovação recorrente automática não está habilitada; para continuar após o período pago, será necessário realizar novo pagamento.</p>
  <h2>2. Teste grátis</h2>
@@ -146,7 +146,7 @@ function legalPage(route){
  <p>Envie mensagem para <strong>[PREENCHER E-MAIL DE SUPORTE]</strong>, informando o e-mail da conta, nome do estabelecimento, data e valor da cobrança e, se disponível, o identificador da transação do Mercado Pago. Para arrependimento, indique expressamente que deseja exercer esse direito.</p>
  <h2>7. Legislação</h2>
  <p>Esta Política é interpretada de acordo com a legislação brasileira, especialmente o Código de Defesa do Consumidor quando aplicável e as normas relativas a pagamentos.</p>
- \`}
+ `}
  };
  const page=pages[route];if(!page)return false;
  $("root").innerHTML='<main class="legal-wrap"><article class="legal-card"><a class="legal-back" href="/" data-route="/">← Voltar ao HoraCerta</a><span class="eyebrow">INFORMAÇÕES LEGAIS</span><h1>'+page.title+'</h1><p class="legal-meta">Última atualização: '+page.updated+'</p><p class="legal-intro">'+page.intro+'</p><div class="legal-body">'+page.body+'</div><p class="legal-contact">Dúvidas? [PREENCHER E-MAIL DE SUPORTE] · <a href="/privacidade" data-route="/privacidade">Privacidade</a> · <a href="/termos" data-route="/termos">Termos</a> · <a href="/reembolso" data-route="/reembolso">Reembolso</a></p></article></main>';
