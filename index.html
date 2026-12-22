@@ -173,7 +173,6 @@ footer{background:#f7f7f6;border-top-color:#e6e7e9}
    <button class="btn outline small" id="navLogin" onclick="showAuth('login')">Entrar</button>
    <button class="btn primary small" id="navRegister" onclick="showAuth('register')">Criar conta</button>
    <button class="btn primary small hidden" id="navDashboard" onclick="showDashboard()">Meu painel</button>
-   <button class="btn outline small hidden" id="navLogout" onclick="logout()">Sair</button>
   </div>
  </div>
 </header>
@@ -378,7 +377,7 @@ function goHome(){history.replaceState(null,"",location.pathname);showOnly("publ
 async function updatePublicNav(){
  const {data:{session}}=await sb.auth.getSession(),logged=!!session;
  $("navLogin").classList.toggle("hidden",logged);$("navRegister").classList.toggle("hidden",logged);
- $("navDashboard").classList.toggle("hidden",!logged);$("navLogout").classList.toggle("hidden",!logged);
+ $("navDashboard").classList.toggle("hidden",!logged);
 }
 function openPublicSite(){
  if(!currentBusiness?.slug){alert("O link público ainda não está disponível.");return;}
