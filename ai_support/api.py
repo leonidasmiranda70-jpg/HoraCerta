@@ -28,6 +28,7 @@ def write(row):
   LOG.parent.mkdir(parents=True,exist_ok=True)
   with LOG.open("a",encoding="utf-8") as f: f.write(json.dumps(row,ensure_ascii=False)+"\n")
  except Exception: log.exception("log local indisponível")
+@app.get("/api/health")
 @app.get("/health")
 async def health(): return {"status":"ok","provider_configured":bool(os.getenv("OPENAI_API_KEY"))}
 @app.post("/api/suporte/chat")
