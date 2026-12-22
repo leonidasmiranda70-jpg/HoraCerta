@@ -531,9 +531,11 @@ $("demoDate").min=new Date().toISOString().slice(0,10);
 $("demoForm").addEventListener("submit",e=>{e.preventDefault();showMessage("demoResult","Esta demonstração é apenas ilustrativa. Para agendar de verdade, use o link de um profissional cadastrado.");});
 $("year").textContent=new Date().getFullYear();
 (async()=>{
- const slug=new URLSearchParams(location.search).get("agenda");
+ const params=new URLSearchParams(location.search);
+ const slug=params.get("agenda");
  if(slug){await openBooking(slug);return;}
  const {data:{session}}=await sb.auth.getSession();
+ if(params.get("site")==="1"){showOnly("publicPage");await updatePublicNav();return;}
  if(session)await showDashboard();else goHome();
 })();
 </script>
