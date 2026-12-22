@@ -12,12 +12,12 @@ class SupportAgent:
   if g["blocked"] or g["handoff"]: return {"resposta":g["reply"],"confianca":1.0,"handoff_humano":True,"fontes":[],"acao_sugerida":"Atendimento humano"}
   docs=self.r.search(message,4)
   if not docs or docs[0].get("score",0)<.12: return self.fallback()
-  ids=[d["id"] for d in docs]; context="\\n\\n".join("["+d["id"]+"] "+d["text"] for d in docs)
+  ids=[d["id"] for d in docs]; context="\n\n".join("["+d["id"]+"] "+d["text"] for d in docs)
   if not self.client: return self.fallback(ids)
   with self.lock: history=list(self.sessions[(tenant,session)])
-  hist="\\n".join(m["role"]+": "+m["content"] for m in history)[-5000:]
+  hist="\n".join(m["role"]+": "+m["content"] for m in history)[-5000:]
   try:
-   res=self.client.chat.completions.create(model=self.model,temperature=.1,max_tokens=450,response_format={"type":"json_object"},messages=[{"role":"system","content":SYSTEM},{"role":"user","content":"CONHECIMENTO:\\n"+context+"\\nHISTÓRICO:\\n"+hist+"\\nMENSAGEM:\\n"+message}])
+   res=self.client.chat.completions.create(model=self.model,temperature=.1,max_tokens=450,response_format={"type":"json_object"},messages=[{"role":"system","content":SYSTEM},{"role":"user","content":"CONHECIMENTO:\n"+context+"\nHISTÓRICO:\n"+hist+"\nMENSAGEM:\n"+message}])
    data=json.loads(res.choices[0].message.content or "{}")
    bad=validate_output(str(data.get("resposta","")),context)
    if bad: return {"resposta":"Não tenho informação confirmada para prometer isso. Vou encaminhar seu caso para atendimento humano.","confianca":0,"handoff_humano":True,"fontes":ids,"acao_sugerida":"Atendimento humano"}
