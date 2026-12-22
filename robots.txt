@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /app
+Disallow: /login
+Disallow: /cadastro
+Disallow: /onboarding
+
+Sitemap: https://horacerta-eight.vercel.app/sitemap.xml
