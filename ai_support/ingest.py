@@ -9,7 +9,7 @@ def load_chunks(max_chars=900):
  data=json.loads(KB.read_text(encoding="utf-8")); out=[]
  for item in data["policies"]:
   text=item["title"]+". "+item["content"]; buf=""
-  for sentence in re.split(r"(?<=[.!?])\\s+",text):
+  for sentence in re.split(r"(?<=[.!?])\s+",text):
    if buf and len(buf)+len(sentence)>max_chars: out.append({"id":item["id"],"title":item["title"],"topic":item["topic"],"text":buf}); buf=""
    buf=(buf+" "+sentence).strip()
   if buf: out.append({"id":item["id"],"title":item["title"],"topic":item["topic"],"text":buf})
@@ -18,7 +18,7 @@ def embed_texts(texts):
  CACHE.parent.mkdir(parents=True,exist_ok=True); db=sqlite3.connect(CACHE); db.execute("CREATE TABLE IF NOT EXISTS e(k TEXT PRIMARY KEY,v TEXT NOT NULL)")
  out=[None]*len(texts); pending=[]
  for i,t in enumerate(texts):
-  k=hashlib.sha256((MODEL+"\\0"+t).encode()).hexdigest(); row=db.execute("SELECT v FROM e WHERE k=?",(k,)).fetchone()
+  k=hashlib.sha256((MODEL+"\0"+t).encode()).hexdigest(); row=db.execute("SELECT v FROM e WHERE k=?",(k,)).fetchone()
   if row: out[i]=json.loads(row[0])
   else: pending.append((i,k,t))
  if pending:
