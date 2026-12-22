@@ -170,8 +170,10 @@ footer{background:#f7f7f6;border-top-color:#e6e7e9}
    <a href="#recursos" onclick="goHome()">Recursos</a><a href="#como-funciona" onclick="goHome()">Como funciona</a><a href="#planos" onclick="goHome()">Planos</a>
   </nav>
   <div class="nav-actions" id="navActions">
-   <button class="btn outline small" onclick="showAuth('login')">Entrar</button>
-   <button class="btn primary small" onclick="showAuth('register')">Criar conta</button>
+   <button class="btn outline small" id="navLogin" onclick="showAuth('login')">Entrar</button>
+   <button class="btn primary small" id="navRegister" onclick="showAuth('register')">Criar conta</button>
+   <button class="btn primary small hidden" id="navDashboard" onclick="showDashboard()">Meu painel</button>
+   <button class="btn outline small hidden" id="navLogout" onclick="logout()">Sair</button>
   </div>
  </div>
 </header>
@@ -312,12 +314,23 @@ footer{background:#f7f7f6;border-top-color:#e6e7e9}
 
 <main id="dashboardPage" class="hidden app-shell">
  <div class="wrap">
-  <div class="app-top"><div><h1 id="dashTitle">Painel do negócio</h1><p>Seu espaço de demonstração no HoraCerta.</p></div><div><button class="btn outline small" onclick="goHome()">Ver site</button> <button class="btn primary small" onclick="logout()">Sair</button></div></div>
+  <div class="app-top"><div><h1 id="dashTitle">Painel do negócio</h1><p>Bem-vindo ao seu espaço de gestão.</p></div><div><button class="btn outline small" onclick="openPublicSite()">Abrir página pública ↗</button> <button class="btn primary small" onclick="logout()">Sair da conta</button></div></div>
   <div class="stats"><div class="stat"><small>Agendamentos recebidos</small><strong id="statTotal">0</strong></div><div class="stat"><small>Serviços cadastrados</small><strong id="statServices">3</strong></div><div class="stat"><small>Plano selecionado</small><strong style="font-size:18px" id="statPlan">Essencial</strong></div></div>
   <div class="panel">
    <h3 style="font:700 17px Manrope;margin:0 0 4px">Sua página pública</h3>
-   <p style="font-size:12px;color:var(--muted);margin:0 0 15px">Compartilhe o link do seu negócio para que clientes conheçam seus serviços e solicitem horários.</p>
-   <button id="bookingLinkButton" class="btn subtle small" onclick="copyBookingLink()">Copiar meu link de agendamento</button>
+   <p style="font-size:12px;color:var(--muted);margin:0 0 15px">Abrir sua página pública não encerra sua sessão. Compartilhe este link para receber solicitações.</p>
+   <div class="actions"><button id="bookingLinkButton" class="btn subtle small" onclick="copyBookingLink()">Copiar link de agendamento</button><button class="btn outline small" onclick="openPublicSite()">Visualizar página ↗</button></div>
+  </div>
+  <div class="panel">
+   <h3 style="font:700 17px Manrope;margin:0 0 5px">Dados do negócio</h3>
+   <p style="font-size:12px;color:var(--muted);margin:0 0 15px">Mantenha as informações da sua página atualizadas.</p>
+   <form id="businessForm" class="form-grid">
+    <div class="field"><label for="profileBusinessName">Nome do negócio</label><input id="profileBusinessName" required maxlength="100"></div>
+    <div class="field"><label for="profileBusinessCategory">Área de atuação</label><select id="profileBusinessCategory" required><option>Beleza e estética</option><option>Saúde e bem-estar</option><option>Educação e aulas</option><option>Consultoria e serviços profissionais</option><option>Assistência técnica e manutenção</option><option>Automotivo</option><option>Esportes e atividades físicas</option><option>Outros serviços</option></select></div>
+    <div class="field"><label for="profileBusinessPhone">WhatsApp do negócio</label><input id="profileBusinessPhone" maxlength="30" placeholder="(DDD) 99999-9999"></div>
+    <div class="field" style="justify-content:end"><button class="btn primary" type="submit">Salvar dados</button></div>
+   </form>
+   <div id="businessResult" class="result"></div>
   </div>
   
   <div class="panel">
@@ -333,7 +346,7 @@ footer{background:#f7f7f6;border-top-color:#e6e7e9}
   </div>
   <div class="panel">
    <h3 style="font:700 17px Manrope;margin:0 0 15px">Solicitações de agendamento</h3>
-   <div class="table-wrap"><table class="table"><thead><tr><th>Cliente</th><th>Serviço</th><th>Data</th><th>Horário</th><th>Status</th></tr></thead><tbody id="appointmentsBody"><tr><td colspan="5" class="empty">Nenhuma solicitação por enquanto.</td></tr></tbody></table></div>
+   <div class="table-wrap"><table class="table"><thead><tr><th>Cliente</th><th>Serviço</th><th>Data</th><th>Horário</th><th>Status</th><th>Ações</th></tr></thead><tbody id="appointmentsBody"><tr><td colspan="5" class="empty">Nenhuma solicitação por enquanto.</td></tr></tbody></table></div>
   </div>
   <div class="panel">
    <h3 style="font:700 17px Manrope;margin:0 0 7px">Sua operação no HoraCerta</h3>
@@ -352,7 +365,7 @@ const SUPABASE_URL = "https://llnuajjcoaqzkcsrzaaz.supabase.co";
 const SUPABASE_KEY = "sb_publishable_-p877-JlJut_CyIasXi-Jg_hWI0s5Kx";
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const $ = id => document.getElementById(id);
-let authMode = "register", chosenPlan = "Essencial", currentBusiness = null, bookingBusiness = null;
+let authMode = "register", chosenPlan = "Essencial", currentBusiness = null, bookingBusiness = null, dashboardLoading = false;
 const slugify = s => (s||"negocio").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,35) || "negocio";
 function showOnly(id){
  ["publicPage","authPage","dashboardPage","bookingPage"].forEach(x=>$(x).classList.toggle("hidden",x!==id));
@@ -361,7 +374,16 @@ function showOnly(id){
  $("navActions").classList.toggle("hidden",privatePage);
  window.scrollTo({top:0,behavior:"smooth"});
 }
-function goHome(){ history.replaceState(null,"",location.pathname); showOnly("publicPage");}
+function goHome(){history.replaceState(null,"",location.pathname);showOnly("publicPage");updatePublicNav();}
+async function updatePublicNav(){
+ const {data:{session}}=await sb.auth.getSession(),logged=!!session;
+ $("navLogin").classList.toggle("hidden",logged);$("navRegister").classList.toggle("hidden",logged);
+ $("navDashboard").classList.toggle("hidden",!logged);$("navLogout").classList.toggle("hidden",!logged);
+}
+function openPublicSite(){
+ if(!currentBusiness?.slug){alert("O link público ainda não está disponível.");return;}
+ window.open(location.origin+location.pathname+"?agenda="+encodeURIComponent(currentBusiness.slug),"_blank","noopener");
+}
 function showAuth(mode,plan){authMode=mode||"register";chosenPlan=plan||"Essencial";showOnly("authPage");renderAuth();}
 function renderAuth(){
  const registering=authMode==="register";
@@ -399,7 +421,8 @@ async function ensureBusiness(user){
  if(error) throw error;
  if(data){currentBusiness=data;return data;}
  const meta=user.user_metadata||{};
- const name=(meta.business_name||"Meu negócio").trim();
+ const displayName=(meta.full_name||meta.name||meta.user_name||"").trim();
+ const name=(meta.business_name||(displayName?displayName+" · Negócio":"Meu negócio")).trim();
  const category=(meta.business_category||"Outros serviços").trim();
  const slug=slugify(name)+"-"+user.id.slice(0,6);
  const created=await sb.from("businesses").insert({owner_id:user.id,name,slug,category}).select("id,name,slug,category,phone,created_at").single();
@@ -407,17 +430,18 @@ async function ensureBusiness(user){
  currentBusiness=created.data;return created.data;
 }
 async function showDashboard(){
- const {data:{user},error}=await sb.auth.getUser();
- if(error||!user){showAuth("login");return;}
+ if(dashboardLoading)return;dashboardLoading=true;
  try{
+  const {data:{user},error}=await sb.auth.getUser();if(error||!user){showAuth("login");return;}
   const business=await ensureBusiness(user);
   $("dashTitle").textContent=business.name;
-  $("statPlan").textContent="Aguardando ativação";
-  $("statServices").textContent="0";
-  $("bookingLinkText") && ($("bookingLinkText").textContent=location.origin+location.pathname+"?agenda="+business.slug);
-  showOnly("dashboardPage");
-  await loadDashboardData();
- }catch(e){alert("Não foi possível abrir seu painel: "+e.message);}
+  $("profileBusinessName").value=business.name||"";
+  $("profileBusinessCategory").value=business.category||"Outros serviços";
+  $("profileBusinessPhone").value=business.phone||"";
+  $("statPlan").textContent="Ainda não assinado";
+  showOnly("dashboardPage");await loadDashboardData();
+ }catch(e){showMessage("businessResult","Não foi possível abrir o painel: "+e.message);}
+ finally{dashboardLoading=false;}
 }
 async function loadDashboardData(){
  if(!currentBusiness)return;
@@ -429,7 +453,11 @@ async function loadDashboardData(){
  $("statServices").textContent=services.data.length;
  $("statTotal").textContent=appointments.data.length;
  $("servicesList").innerHTML=services.data.length?services.data.map(s=>'<div style="padding:9px 0;border-bottom:1px solid var(--line)"><b>'+escapeHtml(s.name)+'</b> · '+s.duration_minutes+' min · R$ '+(s.price_cents/100).toFixed(2).replace(".",",")+'</div>').join(""):"Nenhum serviço cadastrado ainda.";
- $("appointmentsBody").innerHTML=appointments.data.length?appointments.data.map(a=>'<tr><td>'+escapeHtml(a.customer_name)+'</td><td>'+escapeHtml(services.data.find(s=>s.id===a.service_id)?.name||"Serviço")+'</td><td>'+escapeHtml(a.appointment_date)+'</td><td>'+escapeHtml(String(a.appointment_time).slice(0,5))+'</td><td><span class="pill">'+escapeHtml(a.status==="confirmed"?"Confirmado":a.status==="cancelled"?"Cancelado":"Pendente")+'</span></td></tr>').join(""):'<tr><td colspan="5" class="empty">Nenhuma solicitação por enquanto.</td></tr>';
+ $("appointmentsBody").innerHTML=appointments.data.length?appointments.data.map(a=>{
+   const status=a.status==="confirmed"?"Confirmado":a.status==="cancelled"?"Cancelado":"Pendente";
+   const actions=a.status==="pending"?'<button class="btn primary small" data-id="'+a.id+'" data-status="confirmed" onclick="updateAppointment(this.dataset.id,this.dataset.status)">Confirmar</button> <button class="btn outline small" data-id="'+a.id+'" data-status="cancelled" onclick="updateAppointment(this.dataset.id,this.dataset.status)">Cancelar</button>':(a.status==="confirmed"?'<button class="btn outline small" data-id="'+a.id+'" data-status="cancelled" onclick="updateAppointment(this.dataset.id,this.dataset.status)">Cancelar</button>':'—');
+   return '<tr><td>'+escapeHtml(a.customer_name)+'</td><td>'+escapeHtml(services.data.find(s=>s.id===a.service_id)?.name||"Serviço")+'</td><td>'+escapeHtml(a.appointment_date)+'</td><td>'+escapeHtml(String(a.appointment_time).slice(0,5))+'</td><td><span class="pill">'+status+'</span></td><td>'+actions+'</td></tr>';
+  }).join(""):'<tr><td colspan="6" class="empty">Nenhuma solicitação por enquanto.</td></tr>';
  const link=location.origin+location.pathname+"?agenda="+encodeURIComponent(currentBusiness.slug);
  const btn=$("bookingLinkButton");if(btn){btn.onclick=()=>navigator.clipboard.writeText(link).then(()=>alert("Link copiado! "+link));}
 }
@@ -450,6 +478,7 @@ $("authForm").addEventListener("submit",async e=>{
  }catch(err){showMessage("authResult",err.message||"Não foi possível concluir. Tente novamente.");}
  finally{$("authSubmit").disabled=false;}
 });
+$("businessForm").addEventListener("submit",saveBusinessProfile);
 $("serviceForm").addEventListener("submit",async e=>{
  e.preventDefault();if(!currentBusiness)return;
  const name=$("serviceName").value.trim(),duration_minutes=Number($("serviceDuration").value),price_cents=Math.round(Number($("servicePrice").value)*100);
@@ -457,7 +486,23 @@ $("serviceForm").addEventListener("submit",async e=>{
  if(error){showMessage("serviceResult",error.message);return;}
  $("serviceForm").reset();$("serviceDuration").value=30;$("servicePrice").value="35.00";showMessage("serviceResult","Serviço cadastrado.");await loadDashboardData();
 });
-async function logout(){await sb.auth.signOut();currentBusiness=null;goHome();}
+async function updateAppointment(id,status){
+ const {error}=await sb.from("appointments").update({status}).eq("id",id).eq("business_id",currentBusiness.id);
+ if(error){alert("Não foi possível atualizar o agendamento: "+error.message);return;}
+ await loadDashboardData();showMessage("businessResult",status==="confirmed"?"Agendamento confirmado.":"Agendamento cancelado.");
+}
+async function saveBusinessProfile(e){
+ e.preventDefault();if(!currentBusiness)return;
+ const name=$("profileBusinessName").value.trim(),category=$("profileBusinessCategory").value,phone=$("profileBusinessPhone").value.trim();
+ if(!name){showMessage("businessResult","Informe o nome do negócio.");return;}
+ const {data,error}=await sb.from("businesses").update({name,category,phone:phone||null}).eq("id",currentBusiness.id).select("id,name,slug,category,phone,created_at").single();
+ if(error){showMessage("businessResult","Não foi possível salvar: "+error.message);return;}
+ currentBusiness=data;$("dashTitle").textContent=data.name;showMessage("businessResult","Dados do negócio salvos.");
+}
+async function logout(){
+ const {error}=await sb.auth.signOut();if(error){alert("Não foi possível sair: "+error.message);return;}
+ currentBusiness=null;bookingBusiness=null;history.replaceState(null,"",location.pathname);goHome();await updatePublicNav();
+}
 function copyBookingLink(){
  if(!currentBusiness)return;
  const link=location.origin+location.pathname+"?agenda="+encodeURIComponent(currentBusiness.slug);
