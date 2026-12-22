@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#641923"><meta name="description" content="Flextimix — agenda online para negócios e profissionais.">
+<meta name="theme-color" content="#203f3a"><meta name="description" content="Flextimix — agenda online para negócios e profissionais.">
 <title>Flextimix — agenda organizada, negócio em movimento</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -91,6 +91,49 @@ body{background:var(--bg);color:var(--ink)}
 @media(max-width:620px){.mobile-bottom-nav{background:rgba(255,255,255,.99)}}
 
 
+
+
+/* Flextimix — acabamento claro e verde-petróleo */
+:root{
+  --brand:#386d65;
+  --deep:#203f3a;
+  --ink:#26322f;
+  --muted:#727d78;
+  --bg:#f7f8f5;
+  --line:#e5eae5;
+  --soft:#edf3ef;
+  --white:#fff;
+  --shadow:0 8px 24px rgba(32,63,58,.055);
+}
+body{background:#f7f8f5;color:var(--ink)}
+header,.app-topbar{background:rgba(255,255,255,.96);border-color:var(--line)}
+.logo,.appbar h1,.panel h2,.panel h3,.legal-card h1{color:var(--deep)}
+.logo span{color:var(--brand)}
+.primary,.btn.primary{background:#386d65;color:#fff}
+.primary:hover,.btn.primary:hover{background:#2d5b54}
+.outline,.btn.outline{background:#fff;border-color:#d6e1da;color:#294f49}
+.soft,.eyebrow,.tag{background:#edf3ef;color:#315e55}
+.hero{background:radial-gradient(ellipse at 82% 35%,#dceae399,transparent 42%),linear-gradient(115deg,#fff,#f4f7f3)}
+.hero h1 em{color:#386d65}
+.card,.panel,.stat,.plan,.auth-card,.preview,.appointment-card,.subscription-summary{border-color:#e5eae5;box-shadow:0 2px 10px rgba(32,63,58,.035)}
+.side-link.active,.side-link:hover{background:#edf3ef;color:#203f3a}
+.business-avatar,.avatar,.appointment-avatar,.empty-icon,.setup-mark{background:#edf3ef;color:#386d65}
+.stat strong,.price-text,.subscription-price{color:#203f3a}
+.field input:focus,.field select:focus{outline:3px solid #386d6520;border-color:#83a69d}
+.auth-links,.legal-back{color:#386d65}
+.legal-body a,.legal-contact a,.legal-consent a{color:#386d65}
+.mobile-bottom-nav a.active{color:#386d65}
+.mini-fill{background:#6f958b}
+.plan.pro,.plan.current-plan{border-color:#a9c1b7;background:#fbfdfb}
+.plan-note{color:#386d65}
+.status.active{background:#edf5ef;color:#386d4b}
+.btn,.status,.tag,.eyebrow{border-radius:999px}
+.btn{border-radius:9px}
+.card,.panel,.stat,.plan,.auth-card,.preview,.appointment-card,.subscription-summary{border-radius:12px}
+@media(max-width:620px){
+  .mobile-bottom-nav{background:rgba(255,255,255,.98)}
+  .hero{background:linear-gradient(145deg,#fff,#f3f7f3)}
+}
 
 </style></head><body>
 <header id="siteHeader"><div class="wrap nav">
@@ -255,7 +298,7 @@ if(route==="/app/assinatura"){
    ? (trialRemaining>0?"Seu teste termina em "+trialEnd.toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"})+".":"Seu período de teste terminou.")
    : "";
  const planCard=(key,label,price,tag,features)=>'<article class="plan '+(sub?.plan===key?"current-plan":"")+'" data-plan-card="'+key+'"><span class="tag">'+tag+'</span><h3>'+label+'</h3><div class="price">R$ '+price+'<small>/mês</small></div><ul class="feature-list">'+features.map(x=>'<li>✓ '+x+'</li>').join("")+'</ul><span class="plan-note">'+(sub?.plan===key?"Plano atual":"Selecione para contratar")+'</span><button type="button" class="btn '+(selectedCheckoutPlan===key?"primary":"outline")+' small plan-choice" data-plan-choice="'+key+'" aria-pressed="'+(selectedCheckoutPlan===key?'true':'false')+'">'+(selectedCheckoutPlan===key?"Selecionado":"Escolher "+label)+'</button></article>';
- appShell("subscription","Assinatura",'<section class="subscription-summary"><div><span class="eyebrow">SEU PLANO ATUAL</span><h2>'+current.label+'</h2><p class="subscription-price">R$ '+current.price+'<span>/mês</span></p>'+(trialInfo?'<p class="muted" style="font-size:12px;margin:8px 0 0">'+esc(trialInfo)+'</p>':'')+'</div><span class="status '+(sub?.status==="active_paid"||sub?.status==="trial_active"?"active":"")+'">'+statusLabel(sub?.status)+'</span></section><section class="panel plans-panel"><div class="plans-heading"><div><span class="eyebrow">HORA CERTA PARA CRESCER</span><h2>Planos Flextimix</h2><p>Escolha qual plano deseja contratar. O valor será enviado ao Mercado Pago antes de confirmar.</p></div></div><div class="plans">'+planCard("essential","Essencial",19,"Para começar",["Página pública de agendamento","Cadastro e gestão de serviços","Agenda e solicitações","Link próprio para compartilhar"])+planCard("pro","Profissional",39,"Mais recursos",["Tudo do Essencial","Organização ampliada da operação","Visão gerencial dos atendimentos","Estrutura preparada para equipes"])+'</div><div class="notice">O pagamento é processado pelo Mercado Pago. O valor é o exibido no plano selecionado (R$ 19 ou R$ 39 por mês), e cada pagamento aprovado libera 1 mês. Seu teste grátis termina automaticamente após 7 dias corridos da ativação, sem cobrança automática. Se não pagar, novos agendamentos serão bloqueados, mas o histórico confirmado será preservado. A reativação só acontece depois que o webhook confirmar o pagamento aprovado. A renovação automática recorrente não está habilitada.</div><p id="selectedPlanLabel" class="muted" style="font-size:12px">Plano selecionado: <strong>'+plans[selectedCheckoutPlan].label+' · R$ '+plans[selectedCheckoutPlan].price+'</strong></p><button class="btn primary" id="payMercadoPago" type="button">Continuar com '+plans[selectedCheckoutPlan].label+' · R$ '+plans[selectedCheckoutPlan].price+'</button><div id="paymentMessage"></div></section>');
+ appShell("subscription","Assinatura",'<section class="subscription-summary"><div><span class="eyebrow">SEU PLANO ATUAL</span><h2>'+current.label+'</h2><p class="subscription-price">R$ '+current.price+'<span>/mês</span></p>'+(trialInfo?'<p class="muted" style="font-size:12px;margin:8px 0 0">'+esc(trialInfo)+'</p>':'')+'</div><span class="status '+(sub?.status==="active_paid"||sub?.status==="trial_active"?"active":"")+'">'+statusLabel(sub?.status)+'</span></section><section class="panel plans-panel"><div class="plans-heading"><div><span class="eyebrow">FLEXTIMIX PARA CRESCER</span><h2>Planos Flextimix</h2><p>Escolha qual plano deseja contratar. O valor será enviado ao Mercado Pago antes de confirmar.</p></div></div><div class="plans">'+planCard("essential","Essencial",19,"Para começar",["Página pública de agendamento","Cadastro e gestão de serviços","Agenda e solicitações","Link próprio para compartilhar"])+planCard("pro","Profissional",39,"Mais recursos",["Tudo do Essencial","Organização ampliada da operação","Visão gerencial dos atendimentos","Estrutura preparada para equipes"])+'</div><div class="notice">O pagamento é processado pelo Mercado Pago. O valor é o exibido no plano selecionado (R$ 19 ou R$ 39 por mês), e cada pagamento aprovado libera 1 mês. Seu teste grátis termina automaticamente após 7 dias corridos da ativação, sem cobrança automática. Se não pagar, novos agendamentos serão bloqueados, mas o histórico confirmado será preservado. A reativação só acontece depois que o webhook confirmar o pagamento aprovado. A renovação automática recorrente não está habilitada.</div><p id="selectedPlanLabel" class="muted" style="font-size:12px">Plano selecionado: <strong>'+plans[selectedCheckoutPlan].label+' · R$ '+plans[selectedCheckoutPlan].price+'</strong></p><button class="btn primary" id="payMercadoPago" type="button">Continuar com '+plans[selectedCheckoutPlan].label+' · R$ '+plans[selectedCheckoutPlan].price+'</button><div id="paymentMessage"></div></section>');
  document.querySelectorAll("[data-plan-choice]").forEach(button=>button.onclick=()=>{
    selectedCheckoutPlan=button.dataset.planChoice;
    document.querySelectorAll("[data-plan-choice]").forEach(item=>{
