@@ -223,7 +223,7 @@ header,.app-topbar{background:rgba(255,255,255,.96);border-color:var(--line)}
 <script>
 const SUPABASE_URL="https://llnuajjcoaqzkcsrzaaz.supabase.co";
 const SUPABASE_KEY="sb_publishable_-p877-JlJut_CyIasXi-Jg_hWI0s5Kx";
-const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:window.localStorage}});
 const $=id=>document.getElementById(id);
 const state={user:null,business:null,subscription:null,services:[],appointments:[],staff:[],loyaltyCustomers:[],plan:"essential"};
 let reminderTimer=null;
@@ -243,7 +243,7 @@ function statusLabel(s,trialEndsAt,paidEndsAt){
  if(s==="active_paid"&&paidEndsAt&&now>new Date(paidEndsAt).getTime())return "Pagamento pendente";
  return ({trial_active:"Teste grátis ativo",trial_expired:"Teste encerrado",active_paid:"Plano pago ativo",past_due:"Pagamento pendente"})[s]||"Sem assinatura";
 }
-async function refreshSession(){const {data:{session}}=await sb.auth.getSession();state.user=session?.user||null;return state.user;}
+async function refreshSession(){const result=await sb.auth.getSession();if(result.error){const refreshed=await sb.auth.refreshSession();if(!refreshed.error&&refreshed.data?.session){state.user=refreshed.data.session.user;return state.user;}console.warn("Não foi possível restaurar a sessão salva:",result.error.message);}state.user=result.data?.session?.user||null;return state.user;}
 async function loadAccount(){if(!state.user)return;const {data:b,error}=await sb.from("businesses").select("id,name,slug,category,phone,booking_brand_color,booking_logo_url,booking_cover_url,reminder_enabled,reminder_minutes,loyalty_reward_points,loyalty_reward_description").eq("owner_id",state.user.id).maybeSingle();if(error)throw error;state.business=b||null;state.subscription=null;if(b){await sb.rpc("is_business_publicly_active",{target_business_id:b.id});const r=await sb.from("subscriptions").select("plan,pending_plan,provider_subscription_id,provider_subscription_status,status,trial_starts_at,trial_ends_at,current_period_end").eq("business_id",b.id).maybeSingle();if(r.error)throw r.error;state.subscription=r.data;state.plan=r.data?.plan||"essential";}}
 async function routeGuard(){if(!state.user){go("/login");return false;}await loadAccount();if(!state.business&&path()!=="/onboarding"){go("/onboarding");return false;}return true;}
 function legalPage(route){
