@@ -15,7 +15,7 @@ LOG=Path(os.getenv("CHAT_LOG_PATH","/tmp/flextimix_chat.jsonl")); rates=defaultd
 class Chat(BaseModel): session_id:str=Field(min_length=8,max_length=100); tenant_id:str=Field(min_length=1,max_length=100); mensagem:str=Field(min_length=1,max_length=5000)
 class Feedback(BaseModel): session_id:str=Field(min_length=8,max_length=100); tenant_id:str=Field(min_length=1,max_length=100); message_id:str=Field(min_length=1,max_length=100); rating:str; comment:str=Field(default="",max_length=1000)
 def redact(s):
- s=re.sub(r"[\\w.+-]+@[\\w.-]+\\.[A-Za-z]{2,}","[EMAIL_REDACTED]",s); s=re.sub(r"(?i)(senha|password|token|authorization)\\s*[:=]\\s*\\S+",r"\\1=[REDACTED]",s); return s[:1200]
+ s=re.sub(r"[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}","[EMAIL_REDACTED]",s); s=re.sub(r"(?i)(senha|password|token|authorization)\s*[:=]\s*\S+",r"\1=[REDACTED]",s); return s[:1200]
 def limited(ip):
  now=time.time()
  with lock:
@@ -26,7 +26,7 @@ def limited(ip):
 def write(row):
  try:
   LOG.parent.mkdir(parents=True,exist_ok=True)
-  with LOG.open("a",encoding="utf-8") as f: f.write(json.dumps(row,ensure_ascii=False)+"\\n")
+  with LOG.open("a",encoding="utf-8") as f: f.write(json.dumps(row,ensure_ascii=False)+"\n")
  except Exception: log.exception("log local indisponível")
 @app.get("/health")
 async def health(): return {"status":"ok","provider_configured":bool(os.getenv("OPENAI_API_KEY"))}
