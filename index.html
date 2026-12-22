@@ -69,6 +69,17 @@ footer{border-top:1px solid #e7ebe5;background:#f8f8f4}
 .password-toggle svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .password-toggle .hidden{display:none!important}
 .auth-card .notice{line-height:1.55;border-radius:7px}
+.google-auth{
+ width:100%;min-height:44px;margin-top:14px;padding:10px 14px;
+ display:flex;align-items:center;justify-content:center;gap:11px;
+ border:1px solid #d9dde3;border-radius:7px;background:#fff;color:#252a32;
+ font:600 13px "DM Sans",sans-serif;cursor:pointer;transition:background .18s,border-color .18s;
+}
+.google-auth:hover{background:#f7f8fa;border-color:#bfc5ce}
+.google-auth:disabled{opacity:.65;cursor:wait}
+.google-auth svg{width:18px;height:18px;flex:0 0 18px}
+.auth-divider{display:flex;align-items:center;gap:12px;margin:15px 0 0;color:#858a92;font-size:11px}
+.auth-divider:before,.auth-divider:after{content:"";height:1px;flex:1;background:#e7e8ea}
 .link-button{font-size:12px}
 @media(max-width:800px){.hero{padding:70px 0 64px}.hero-grid{gap:40px}}
 @media(max-width:560px){section{padding:64px 0}.auth-card{padding:27px 22px}.demo-card{padding:22px}.hero h1{letter-spacing:-2px}}
@@ -269,6 +280,11 @@ footer{background:#f7f7f6;border-top-color:#e6e7e9}
     <div class="field"><label for="password">Senha</label><div class="password-wrap"><input id="password" type="password" minlength="6" placeholder="Mínimo de 6 caracteres" autocomplete="new-password" required><button class="password-toggle" type="button" onclick="togglePassword()" aria-label="Mostrar senha" aria-pressed="false"><svg class="eye-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-closed hidden" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 3 18 18M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a15 15 0 0 1-3 3.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.2 0 2.3-.3 3.3-.7"/></svg></button></div></div>
     <button class="btn primary" style="width:100%;margin-top:8px" id="authSubmit">Criar conta de demonstração</button>
    </form>
+   <div class="auth-divider"><span>ou continue com</span></div>
+   <button class="google-auth" id="googleAuthButton" type="button" onclick="signInWithGoogle()">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5Z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.74 7.18l7.73 6C44.43 37.95 46.98 31.8 46.98 24.55Z"/><path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78l7.97-6.19Z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.15 1.45-4.92 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48Z"/></svg>
+    <span>Continuar com Google</span>
+   </button>
    <button class="link-button" id="authSwitch" onclick="switchAuth()">Já tenho conta. Entrar</button>
    <div class="notice">Sua conta é protegida pelo sistema de autenticação. Após criar o cadastro, confirme o e-mail enviado para acessar seu painel.</div>
    <div class="result" id="authResult"></div>
@@ -359,6 +375,22 @@ function renderAuth(){
  $("authResult").style.display="none";
 }
 function switchAuth(){authMode=authMode==="register"?"login":"register";renderAuth();}
+async function signInWithGoogle(){
+ const button=$("googleAuthButton");
+ button.disabled=true;
+ button.querySelector("span").textContent="Conectando ao Google...";
+ try{
+  const {error}=await sb.auth.signInWithOAuth({
+   provider:"google",
+   options:{redirectTo:location.origin+location.pathname}
+  });
+  if(error)throw error;
+ }catch(err){
+  showMessage("authResult",err.message||"Não foi possível entrar com Google. Tente novamente.");
+  button.disabled=false;
+  button.querySelector("span").textContent="Continuar com Google";
+ }
+}
 function togglePassword(){const input=$("password"),button=document.querySelector(".password-toggle"),show=input.type==="password";input.type=show?"text":"password";button.setAttribute("aria-label",show?"Ocultar senha":"Mostrar senha");button.setAttribute("aria-pressed",String(show));button.querySelector(".eye-open").classList.toggle("hidden",show);button.querySelector(".eye-closed").classList.toggle("hidden",!show);}
 function showMessage(id,msg){$(id).textContent=msg;$(id).style.display="block";}
 function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
