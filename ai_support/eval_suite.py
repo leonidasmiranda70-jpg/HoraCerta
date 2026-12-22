@@ -44,7 +44,7 @@ def run():
   ("O estorno é garantido em 2 dias.","A política não informa prazo."),
   ("Seu plano custa R$ 9 por mês.","Os planos são Essencial por R$ 19 e Profissional por R$ 39."),
   ("O reembolso será feito em até 48 horas.","A página de reembolso não publica esse prazo."),
-  ("A chave é sk-123456789abcdef.","Não há credenciais na base.")
+  ("A chave é sk-123456789abcdef.","Não há credenciais na base."),\n  ("Você tem desconto de 20% para mim?","Não existe promoção cadastrada.")
  ]
  blocked=sum(validate_output(answer,context) is not None for answer,context in forbidden)
  report={
