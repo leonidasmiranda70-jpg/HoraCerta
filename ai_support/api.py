@@ -30,6 +30,7 @@ def write(row):
  except Exception: log.exception("log local indisponível")
 @app.get("/health")
 async def health(): return {"status":"ok","provider_configured":bool(os.getenv("OPENAI_API_KEY"))}
+@app.post("/api/suporte/chat")
 @app.post("/suporte/chat")
 async def chat(body:Chat,request:Request):
  ip=request.headers.get("x-forwarded-for",request.client.host if request.client else "unknown").split(",")[0].strip()
@@ -37,6 +38,7 @@ async def chat(body:Chat,request:Request):
  result=await asyncio.to_thread(get_agent().chat,body.session_id,body.tenant_id,body.mensagem.strip())
  write({"at":time.time(),"session_id":body.session_id,"tenant_id":body.tenant_id,"user":redact(body.mensagem),"assistant":redact(result["resposta"]),"handoff":result["handoff_humano"],"sources":result["fontes"]})
  return result
+@app.post("/api/suporte/feedback")
 @app.post("/suporte/feedback")
 async def feedback(body:Feedback):
  try: return collect_feedback(body.session_id,body.tenant_id,body.message_id,body.rating,body.comment)
