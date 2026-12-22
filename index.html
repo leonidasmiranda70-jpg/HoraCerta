@@ -374,6 +374,13 @@ header,.app-topbar{background:rgba(255,255,255,.96);border-color:var(--line)}
 .account-menu-control .account-dropdown{position:absolute;right:0;top:calc(100% + 9px);z-index:60;width:190px;padding:12px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px #1c302b18;display:grid;gap:10px}
 .account-menu-control .account-dropdown[hidden]{display:none!important}
 @media(max-width:620px){.account-menu-control .account-settings-trigger{height:38px;min-width:70px;padding:0 12px}.account-menu-control .menu-label{font-size:11px}}
+
+/* Aviso transparente sobre armazenamento essencial */
+.storage-notice{position:fixed;z-index:1000;left:18px;right:18px;bottom:18px;max-width:560px;margin-left:auto;padding:16px 18px;background:#fff;border:1px solid #e5e7eb;border-radius:12px;box-shadow:0 12px 38px rgba(20,30,25,.16);display:flex;align-items:center;gap:16px}
+.storage-notice p{margin:0;color:#53615b;font-size:12px;line-height:1.55;flex:1}
+.storage-notice strong{display:block;color:#23352e;font-size:13px;margin-bottom:3px}
+.storage-notice button{flex:0 0 auto;border:0;border-radius:8px;background:var(--brand,#8b2635);color:#fff;padding:10px 15px;font:600 12px inherit;cursor:pointer}
+@media(max-width:620px){.storage-notice{left:10px;right:10px;bottom:10px;align-items:flex-start;gap:10px;padding:14px}.storage-notice button{padding:10px 12px}}
 </style></head><body>
 <header id="siteHeader"><div class="wrap nav">
 <a class="logo" href="/" data-route="/">flex<span>timix.</span></a>
@@ -444,7 +451,7 @@ function legalPage(route){
  <h2>1. Responsável e contato</h2>
  <p><strong>Responsável:</strong> Leonidas Miranda da Silva · <strong>Canal de privacidade e suporte:</strong> suporteaoclientehoracerta@gmail.com.</p>
  <h2>2. Dados tratados</h2>
- <ul><li><strong>Conta e estabelecimento:</strong> nome, e-mail, telefone/WhatsApp, nome e categoria do negócio e dados de autenticação. O CPF do titular pode ser solicitado pelo processador somente no fluxo de pagamento, quando exigido.</li><li><strong>Clientes finais:</strong> nome, telefone/WhatsApp, serviço solicitado, data, horário, status e informações necessárias ao agendamento.</li><li><strong>Dados técnicos:</strong> endereço IP, data e hora de acesso, navegador, dispositivo e registros técnicos necessários à segurança e ao funcionamento.</li><li><strong>Pagamento:</strong> plano escolhido, valor, status e identificadores da transação. Os dados do cartão e, quando exigido, o CPF do titular são informados diretamente no checkout do processador. O Flextimix não armazena o número completo do cartão nem o código de segurança.</li></ul>
+ <ul><li><strong>Conta e estabelecimento:</strong> nome, e-mail, telefone/WhatsApp, nome e categoria do negócio e dados de autenticação. O CPF do titular pode ser solicitado pelo processador somente no fluxo de pagamento, quando exigido.</li><li><strong>Clientes finais:</strong> nome, telefone/WhatsApp, serviço solicitado, data, horário, status e informações necessárias ao agendamento.</li><li><strong>Dados técnicos:</strong> endereço IP, data e hora de acesso, navegador, dispositivo, armazenamento local essencial para manter a sessão e registros técnicos necessários à segurança e ao funcionamento.</li><li><strong>Pagamento:</strong> plano escolhido, valor, status e identificadores da transação. Os dados do cartão e, quando exigido, o CPF do titular são informados diretamente no checkout do processador. O Flextimix não armazena o número completo do cartão nem o código de segurança.</li></ul>
  <h2>3. Finalidades</h2>
  <p>Usamos os dados para criar e administrar contas, operar a agenda, exibir páginas públicas, registrar solicitações, permitir a gestão dos atendimentos, processar assinaturas e pagamentos, prestar suporte, enviar comunicações operacionais e lembretes quando essa funcionalidade estiver disponível e habilitada, prevenir fraude e abuso, proteger a plataforma e cumprir obrigações legais.</p>
  <h2>4. Papéis na LGPD</h2>
@@ -454,14 +461,16 @@ function legalPage(route){
  <p>Conforme o contexto, o tratamento pode se apoiar na execução de contrato ou de procedimentos preliminares, cumprimento de obrigação legal ou regulatória, exercício regular de direitos, legítimo interesse após avaliação dos direitos e liberdades do titular, e consentimento quando necessário. O estabelecimento deve identificar a base legal adequada para os dados de seus clientes finais.</p>
  <h2>6. Compartilhamento</h2>
  <p>Compartilhamos apenas os dados necessários com provedores essenciais, incluindo hospedagem e entrega do site (Vercel), banco de dados, autenticação e infraestrutura (Supabase), processamento de pagamentos e provedores de comunicação ou suporte quando utilizados. Esses fornecedores tratam dados para executar suas funções, conforme contratos, configurações e políticas próprias. Não vendemos dados pessoais.</p>
- <h2>7. Retenção e exclusão</h2>
+ <h2>7. Cookies e armazenamento no navegador</h2>
+  <p>O Flextimix utiliza armazenamento local do navegador para manter a sessão de acesso e permitir que o usuário continue conectado entre visitas. Esse armazenamento é essencial para autenticação e funcionamento da plataforma. Não utilizamos cookies de publicidade nem ferramentas próprias de rastreamento de comportamento nesta versão. O usuário pode apagar os dados do navegador, mas isso pode encerrar sua sessão; os registros do negócio salvos no banco de dados não são apagados por essa ação.</p>
+  <h2>8. Retenção e exclusão</h2>
  <p>Guardamos os dados pelo tempo necessário para fornecer o serviço e cumprir as finalidades descritas. Após encerramento da conta ou solicitação válida de exclusão, os dados serão eliminados ou anonimizados quando possível, ressalvados registros necessários a obrigações legais ou regulatórias, prevenção a fraude e exercício regular de direitos. Registros de acesso a aplicações podem ser mantidos pelo prazo legal aplicável, inclusive o previsto no Marco Civil da Internet. Cópias de segurança podem permanecer por período limitado nos ciclos técnicos de retenção dos provedores e deixarão de ser usadas nas operações comuns.</p>
- <h2>8. Direitos dos titulares</h2>
+ <h2>9. Direitos dos titulares</h2>
  <p>Nos termos da LGPD, o titular pode solicitar confirmação de tratamento, acesso, correção, anonimização, bloqueio, eliminação quando cabível, portabilidade nos termos da regulamentação, informação sobre compartilhamento e revisão de decisões automatizadas quando aplicável. Para dados de clientes finais, o pedido deve ser direcionado inicialmente ao estabelecimento controlador; o Flextimix dará suporte quando atuar como operador. Para dados tratados pelo Flextimix como controlador, use o canal indicado nesta Política.</p>
  <p><strong>Canal para solicitações:</strong> suporteaoclientehoracerta@gmail.com. Não envie senhas ou dados completos de cartão.</p>
- <h2>9. Segurança</h2>
+ <h2>10. Segurança</h2>
  <p>Adotamos medidas técnicas e organizacionais compatíveis com a natureza do serviço para reduzir riscos de acesso não autorizado, perda ou uso indevido. Nenhum serviço conectado à internet pode prometer segurança absoluta; o usuário também deve proteger suas credenciais e limitar acessos da equipe.</p>
- <h2>10. Atualizações</h2>
+ <h2>11. Atualizações</h2>
  <p>Esta Política pode ser atualizada para refletir mudanças legais, técnicas ou operacionais. A versão vigente e a data de atualização serão publicadas nesta página. Dúvidas: suporteaoclientehoracerta@gmail.com.</p>
  `},
  "/reembolso":{title:"Política de Reembolso e Cancelamento",updated:"22 de dezembro de 2026",intro:"Esta Política explica como funcionam os pagamentos, a não renovação e os pedidos de reembolso das assinaturas Flextimix.",body:`
@@ -753,9 +762,19 @@ if(p==="/onboarding"){if(!state.user){go("/login");return;}await loadAccount();i
 if(p.startsWith("/b/")){await clientPage(decodeURIComponent(p.slice(3)));return;}
 if(p==="/app"||p.startsWith("/app/")){if(!await routeGuard())return;await dashboard(p);return;}
 go("/");}catch(err){setHeader("public");$("root").innerHTML='<main class="wrap"><div class="client-card card"><h1>Não foi possível carregar esta página.</h1><p class="muted">'+esc(err.message)+'</p><a class="btn primary" href="/" data-route="/">Voltar ao início</a></div></main>';}}
+function showStorageNotice(){
+ try{if(localStorage.getItem("flextimix_storage_notice_v1")==="seen")return;}catch(_){return;}
+ const notice=document.createElement("aside");
+ notice.className="storage-notice";
+ notice.setAttribute("role","status");
+ notice.innerHTML='<p><strong>Sobre o armazenamento</strong>Usamos o armazenamento local do navegador para manter seu acesso conectado. Os dados do negócio e os agendamentos ficam no banco de dados da plataforma. Não usamos cookies de publicidade.</p><button type="button">Entendi</button>';
+ notice.querySelector("button").addEventListener("click",()=>{try{localStorage.setItem("flextimix_storage_notice_v1","seen");}catch(_){}notice.remove();});
+ document.body.appendChild(notice);
+}
 $("year").textContent=new Date().getFullYear();
 sb.auth.onAuthStateChange((_event,session)=>{state.user=session?.user||null;});
 renderRoute();
+showStorageNotice();
 
 
 
