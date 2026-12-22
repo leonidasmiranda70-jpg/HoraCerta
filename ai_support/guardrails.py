@@ -11,7 +11,7 @@ def inspect_input(message):
     return {"blocked":False,"handoff":False}
 
 def validate_output(answer,context):
-    if re.search(r"estorno garantido|reembolso garantido|garantimos o estorno|100% garantido",answer,re.I): return "promessa_proibida"
+    if re.search(r"estorno garantido|reembolso garantido|garantimos o estorno|100% garantido",answer,re.I): return "promessa_proibida"\n    for offer in DISCOUNT.findall(answer):\n        if offer.lower() not in context.lower(): return "desconto_nao_fundamentado"
     for amount in CURRENCY.findall(answer):
         if amount.lower().replace(" ","") not in context.lower().replace(" ",""): return "valor_nao_fundamentado"
     if re.search(r"(estorno|reembolso).{0,45}(em|até)\s+\d+\s*(dias?|horas?)",answer,re.I) and not re.search(r"(estorno|reembolso).{0,45}(em|até)\s+\d+\s*(dias?|horas?)",context,re.I): return "prazo_nao_fundamentado"
