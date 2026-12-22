@@ -64,7 +64,12 @@ window.addEventListener("popstate",renderRoute);
 document.addEventListener("click",e=>{const a=e.target.closest("[data-route]");if(a){e.preventDefault();go(a.getAttribute("data-route"));}const anchor=e.target.closest("[data-anchor]");if(anchor){e.preventDefault();if(path()!=="/")go("/#"+anchor.dataset.anchor);else document.getElementById(anchor.dataset.anchor)?.scrollIntoView({behavior:"smooth"});}});
 function setHeader(mode){$("siteHeader").classList.toggle("hidden",mode==="app"||mode==="client");$("siteFooter").classList.toggle("hidden",mode==="app"||mode==="client");}
 function msg(id,text,error=false){const el=$(id);if(!el)return;el.textContent=text;el.classList.add("message");el.classList.toggle("error",error);el.style.display="block";}
-function statusLabel(s){return ({trial_active:"Teste grátis ativo",trial_expired:"Teste encerrado",active_paid:"Plano pago ativo",past_due:"Pagamento pendente"})[s]||"Sem assinatura";}
+function statusLabel(s,trialEndsAt,paidEndsAt){
+ const now=Date.now();
+ if(s==="trial_active"&&trialEndsAt&&now>new Date(trialEndsAt).getTime())return "Teste encerrado";
+ if(s==="active_paid"&&paidEndsAt&&now>new Date(paidEndsAt).getTime())return "Pagamento pendente";
+ return ({trial_active:"Teste grátis ativo",trial_expired:"Teste encerrado",active_paid:"Plano pago ativo",past_due:"Pagamento pendente"})[s]||"Sem assinatura";
+}
 async function refreshSession(){const {data:{session}}=await sb.auth.getSession();state.user=session?.user||null;return state.user;}
 async function loadAccount(){if(!state.user)return;const {data:b,error}=await sb.from("businesses").select("id,name,slug,category,phone").eq("owner_id",state.user.id).maybeSingle();if(error)throw error;state.business=b||null;state.subscription=null;if(b){await sb.rpc("is_business_publicly_active",{target_business_id:b.id});const r=await sb.from("subscriptions").select("plan,status,trial_starts_at,trial_ends_at,current_period_end").eq("business_id",b.id).maybeSingle();if(r.error)throw r.error;state.subscription=r.data;state.plan=r.data?.plan||"essential";}}
 async function routeGuard(){if(!state.user){go("/login");return false;}await loadAccount();if(!state.business&&path()!=="/onboarding"){go("/onboarding");return false;}return true;}
