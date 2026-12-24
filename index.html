@@ -1210,6 +1210,7 @@ if(route==="/app/servicos"){
    // Busca apenas a existência de vínculos; não depende do total exato retornado pela API.
    const {data:linkedAppointments,error:lookupError}=await sb.from("appointments").select("id").eq("business_id",state.business.id).eq("service_id",serviceId).limit(1);
    if(lookupError)throw lookupError;
+   if(isArchived&&linkedAppointments?.length)throw new Error("Este serviço já está arquivado e possui agendamentos antigos. O histórico precisa ser preservado, então ele não pode ser excluído definitivamente.");
    if(linkedAppointments?.length){
     const {data,error}=await sb.from("services").update({active:false}).eq("id",serviceId).eq("business_id",state.business.id).select("id").maybeSingle();
     if(error)throw error;
