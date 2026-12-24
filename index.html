@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head>
 <meta name="google-site-verification" content="5GE_Zex3XD32-vSPNN9UQtnl0KurS6P2-9gER-ZvlCA" />
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#A91F3A">
+<meta name="theme-color" content="#1769AA">
 <script>if(location.hostname.endsWith(".vercel.app")&&location.hostname!=="horacerta-eight.vercel.app"){location.replace("https://horacerta-eight.vercel.app"+location.pathname+location.search+location.hash);}</script>
 <meta name="description" content="Flextimix é um sistema de agendamento online para profissionais e pequenos negócios. Organize sua agenda, divulgue seus serviços e facilite os agendamentos dos seus clientes.">
 <meta name="robots" content="index, follow">
@@ -693,6 +693,47 @@ header,.app-topbar{background:rgba(255,255,255,.97);border-color:var(--line)}
 @media(prefers-reduced-motion:reduce){
   .public-home .hero-phrase-track{animation:none;transform:none}
 }
+
+
+/* Flextimix — retorno à identidade azul metálica: alteração somente de cores, preservando todo o restante */
+:root{--brand:#1769aa;--deep:#103b68;--ink:#243447;--muted:#68798b;--bg:#f5f8fc;--line:#dce6f0;--soft:#e8f1fa;--white:#fff;--shadow:0 10px 28px rgba(16,59,104,.09)}
+body{background:var(--bg);color:var(--ink)}
+header,.app-topbar{background:rgba(255,255,255,.97);border-color:var(--line)}
+.logo,.appbar h1,.panel h2,.panel h3,.legal-card h1{color:var(--deep)}.logo span{color:var(--brand)}
+.primary,.btn.primary{background:linear-gradient(135deg,#287fbd,#12558f);color:#fff;border-color:#1769aa}
+.primary:hover,.btn.primary:hover{background:linear-gradient(135deg,#1769aa,#0e416f);border-color:#0e416f}
+.outline,.btn.outline{background:#fff;border-color:#a9c5df;color:#164e7d}
+.soft,.eyebrow,.tag{background:#e8f1fa;color:#164e7d}
+.side-link.active,.side-link:hover{background:#e6f0fa;color:#124e80}
+.business-avatar,.avatar,.appointment-avatar,.empty-icon,.setup-mark{background:#e4eff9;color:#1769aa}
+.stat strong,.price-text,.subscription-price{color:#103b68}
+.field input:focus,.field select:focus{outline:3px solid rgba(23,105,170,.16);border-color:#4b91c5}
+.auth-links,.legal-back,.legal-body a,.legal-contact a,.legal-consent a{color:#1769aa}
+.mobile-bottom-nav a.active{color:#1769aa}.mini-fill{background:#438fc4}
+.status.active{background:#e5f1fb;color:#164e7d}.plan-note{color:#1769aa}
+.plan.essential-plan{border:1.5px solid #c4d8ea;background:linear-gradient(155deg,#f0f6fc 0%,#fff 74%);box-shadow:0 7px 22px rgba(23,105,170,.07)}
+.plan.pro-plan{border:1.5px solid #6c9fc8;background:linear-gradient(155deg,#e7f1fa 0%,#fff 74%);box-shadow:0 8px 24px rgba(23,105,170,.11)}
+.plan.essential-plan:before,.plan.pro-plan:before{background:linear-gradient(90deg,#8eb9dc,#1769aa)}
+.plan.essential-plan h3,.plan.essential-plan .price,.plan.pro-plan h3,.plan.pro-plan .price{color:#164e7d}
+.plan.essential-plan .tag,.plan.pro-plan .tag{background:#e8f1fa;color:#164e7d}
+.plan.essential-plan .plan-choice,.plan.essential-plan>a.btn,.plan.pro-plan .plan-choice,.plan.pro-plan>a.btn{background:linear-gradient(135deg,#287fbd,#12558f);color:#fff;border:1px solid #1769aa;box-shadow:0 4px 12px rgba(16,59,104,.15)}
+.plan.essential-plan .plan-choice:hover,.plan.essential-plan>a.btn:hover,.plan.pro-plan .plan-choice:hover,.plan.pro-plan>a.btn:hover{background:#0e416f}
+.plan.essential-plan.current-plan,.plan.pro-plan.current-plan{border-color:#1769aa;box-shadow:0 0 0 2px rgba(23,105,170,.13),0 10px 26px rgba(23,105,170,.10)}
+.plan.premium-plan{border:1.5px solid #174c78;background:linear-gradient(155deg,#102f50 0%,#174b75 58%,#0c2742 100%);color:#f4f8fc;box-shadow:0 12px 30px rgba(16,59,104,.2)}
+.plan.premium-plan:before{background:linear-gradient(90deg,#8fc1e5,#d5e8f7,#287fbd)}
+.plan.premium-plan h3,.plan.premium-plan .price{color:#fff}
+.plan.premium-plan .price small,.plan.premium-plan .feature-list{color:#dceaf6}
+.plan.premium-plan .plan-note{border-color:#5d83a5;color:#d4e8f8}
+.plan.premium-plan .tag.premium-tag{background:rgba(220,239,252,.13);color:#e4f2fc;border:1px solid rgba(220,239,252,.3)}
+.plan.premium-plan .plan-choice,.plan.premium-plan .btn.plan-choice{background:linear-gradient(100deg,#d5e8f7,#83b7dc);color:#123b60;border:0;font-weight:800}
+.plan.premium-plan.current-plan{border-color:#9dc8e8;box-shadow:0 0 0 2px rgba(157,200,232,.2),0 12px 34px rgba(16,59,104,.24)}
+.public-home .eyebrow,.public-home .tag{background:var(--soft);color:var(--deep)}
+.public-home .hero h1 em,.public-home .hero-phrase-window,.public-home .hero-phrase-track em{color:var(--brand)}
+.public-home .btn.primary{background:linear-gradient(135deg,#287fbd,#12558f);color:#fff}
+.public-home .btn.primary:hover{background:#0e416f}
+.public-home .btn.outline{border-color:#a9c5df;color:#164e7d;background:rgba(255,255,255,.88)}
+.public-home .resource-card:hover{border-color:#8eb9dc}.public-home .resource-icon{background:var(--soft);color:var(--brand)}
+.public-home .trial-highlight{border-color:#c4d8ea;background:#edf5fc;color:var(--deep)}
 
 </style></head><body>
 <header id="siteHeader"><div class="wrap nav">
