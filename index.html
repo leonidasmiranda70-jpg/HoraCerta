@@ -735,6 +735,30 @@ header,.app-topbar{background:rgba(255,255,255,.97);border-color:var(--line)}
 .public-home .resource-card:hover{border-color:#8eb9dc}.public-home .resource-icon{background:var(--soft);color:var(--brand)}
 .public-home .trial-highlight{border-color:#c4d8ea;background:#edf5fc;color:var(--deep)}
 
+
+/* Flextimix — animação metálica exclusiva do Premium — efeito decorativo isolado, sem alterar conteúdo ou funcionalidades */
+.plan.premium-plan{isolation:isolate;transition:transform .28s ease,box-shadow .4s ease,border-color .4s ease;animation:premiumMetalPulse 5s ease-in-out infinite}
+.plan.premium-plan:before{z-index:3;box-shadow:0 0 12px rgba(143,193,229,.3)}
+.plan.premium-plan:after{
+ content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;
+ background:linear-gradient(112deg,transparent 0%,transparent 34%,rgba(220,240,255,.035) 42%,rgba(190,224,248,.22) 49%,rgba(255,255,255,.34) 51%,rgba(125,185,225,.12) 55%,transparent 64%,transparent 100%);
+ background-size:240% 100%;background-position:130% 0;
+ animation:premiumMetalSweep 5.8s ease-in-out infinite;
+}
+.plan.premium-plan>*{position:relative;z-index:1}
+.plan.premium-plan:hover{transform:translateY(-3px);box-shadow:0 16px 38px rgba(16,59,104,.3),0 0 18px rgba(91,160,211,.16)}
+.plan.premium-plan .tag.premium-tag{position:relative;overflow:hidden}
+.plan.premium-plan .tag.premium-tag:after{
+ content:"";position:absolute;inset:-30% auto -30% -45%;width:32%;
+ background:linear-gradient(90deg,transparent,rgba(220,240,255,.55),transparent);
+ transform:skewX(-22deg);animation:premiumCrownGleam 5.8s ease-in-out infinite;pointer-events:none
+}
+@keyframes premiumMetalSweep{0%,12%{background-position:130% 0}68%,100%{background-position:-130% 0}}
+@keyframes premiumCrownGleam{0%,20%{left:-45%;opacity:0}35%{opacity:1}58%,100%{left:130%;opacity:0}}
+@keyframes premiumMetalPulse{0%,100%{box-shadow:0 12px 30px rgba(16,59,104,.2),0 0 0 rgba(91,160,211,0)}50%{box-shadow:0 13px 32px rgba(16,59,104,.24),0 0 17px rgba(91,160,211,.12)}}
+@media(hover:hover){.plan.premium-plan:hover{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.plan.premium-plan,.plan.premium-plan:after,.plan.premium-plan .tag.premium-tag:after{animation:none;transition:none}.plan.premium-plan:hover{transform:none}}
+
 </style></head><body>
 <header id="siteHeader"><div class="wrap nav">
 <a class="logo flextimix-wordmark" href="/" data-route="/" aria-label="Flextimix"><span class="wordmark-text"><span class="wordmark-navy">flexti</span><span class="wordmark-blue">mix</span></span><svg class="wordmark-calendar" viewBox="0 0 52 58" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 9V4m26 5V4M8 16h36"/><rect x="5" y="9" width="42" height="44" rx="7"/><path d="M15 26h5m11 0h5M15 36h5m11 0h5M15 46h5m11 0h5"/></g><path d="M3 4l-2-3m48 5 2-3" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></a>
