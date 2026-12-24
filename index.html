@@ -581,7 +581,112 @@ input:focus,select:focus,.field input:focus,.field select:focus{
 @keyframes heroPhraseRoll{0%,23%{transform:translateY(0)}30%,53%{transform:translateY(-25%)}60%,83%{transform:translateY(-50%)}90%,96%{transform:translateY(-75%)}100%{transform:translateY(0)}}
 @media(max-width:620px){.public-home .hero-phrase-window{height:1.08em}.public-home .hero-phrase-track em{height:1.08em;line-height:1.08em}}
 @media(prefers-reduced-motion:reduce){.public-home .hero-phrase-track{animation:none}}
-/* Disponibilidade semanal */.availability-settings{padding-bottom:22px;margin-bottom:24px;border-bottom:1px solid var(--line)}.availability-current{display:grid;gap:4px;padding:12px 14px;margin:14px 0 18px;border:1px solid var(--line);border-radius:9px;background:#f8faf8}.availability-current span{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px}.availability-current strong{font-size:13px;color:var(--deep);font-weight:600;line-height:1.5}.availability-settings h2{margin-bottom:6px}.availability-settings>p{color:var(--muted);font-size:13px;margin:0 0 16px}.business-settings-fields>h2{margin-bottom:6px}.working-days-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}.working-day-option{display:flex;align-items:center;gap:9px;padding:12px;border:1px solid var(--line);border-radius:9px;background:#fff;cursor:pointer;font-size:13px;font-weight:600}.working-day-option input{width:17px;height:17px;accent-color:var(--brand)}.booking-days-note{padding:11px 13px;margin:12px 0 18px;border-radius:9px;background:var(--soft);font-size:12px;color:var(--deep)}@media(max-width:520px){.working-days-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}</style></head><body>
+/* Disponibilidade semanal */.availability-settings{padding-bottom:22px;margin-bottom:24px;border-bottom:1px solid var(--line)}.availability-current{display:grid;gap:4px;padding:12px 14px;margin:14px 0 18px;border:1px solid var(--line);border-radius:9px;background:#f8faf8}.availability-current span{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px}.availability-current strong{font-size:13px;color:var(--deep);font-weight:600;line-height:1.5}.availability-settings h2{margin-bottom:6px}.availability-settings>p{color:var(--muted);font-size:13px;margin:0 0 16px}.business-settings-fields>h2{margin-bottom:6px}.working-days-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}.working-day-option{display:flex;align-items:center;gap:9px;padding:12px;border:1px solid var(--line);border-radius:9px;background:#fff;cursor:pointer;font-size:13px;font-weight:600}.working-day-option input{width:17px;height:17px;accent-color:var(--brand)}.booking-days-note{padding:11px 13px;margin:12px 0 18px;border-radius:9px;background:var(--soft);font-size:12px;color:var(--deep)}@media(max-width:520px){.working-days-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Flextimix — identidade unificada e acabamento de produção */
+:root{
+  --brand:#a91f3a;
+  --deep:#5b1627;
+  --ink:#2d2528;
+  --muted:#766b70;
+  --bg:#fcf8f9;
+  --line:#eadfe2;
+  --soft:#fae9ed;
+  --white:#fff;
+  --shadow:0 10px 28px rgba(91,22,39,.075);
+}
+body{background:var(--bg);color:var(--ink)}
+header,.app-topbar{background:rgba(255,255,255,.97);border-color:var(--line)}
+.primary,.btn.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
+.primary:hover,.btn.primary:hover{background:#86182f;border-color:#86182f}
+.outline,.btn.outline{background:#fff;border-color:#e5c6ce;color:var(--deep)}
+.soft,.eyebrow,.tag{background:var(--soft);color:var(--deep)}
+.side-link.active,.side-link:hover{background:var(--soft);color:var(--deep)}
+.business-avatar,.avatar,.appointment-avatar,.empty-icon,.setup-mark{background:var(--soft);color:var(--brand)}
+.stat strong,.price-text,.subscription-price,.appbar h1,.panel h2,.panel h3{color:var(--deep)}
+.field input:focus,.field select:focus{outline:3px solid rgba(169,31,58,.14);border-color:#c96b80}
+.auth-links,.legal-back,.legal-body a,.legal-contact a,.legal-consent a{color:var(--brand)}
+.mobile-bottom-nav a.active{color:var(--brand)}
+.mini-fill{background:#c64a64}
+.status.active{background:#fae9ed;color:#86182f}
+.plan-note{color:var(--brand)}
+.plan.essential-plan,.plan.pro-plan,.plan.premium-plan{position:relative;overflow:hidden}
+.plan.essential-plan{
+  border:1.5px solid #e5c6ce;
+  background:linear-gradient(155deg,#fff4f6 0%,#fff 72%);
+  box-shadow:0 7px 22px rgba(169,31,58,.07)
+}
+.plan.pro-plan{
+  border:1.5px solid #bd536b;
+  background:linear-gradient(155deg,#fff0f3 0%,#fff 72%);
+  box-shadow:0 8px 24px rgba(169,31,58,.11)
+}
+.plan.essential-plan:before,.plan.pro-plan:before{
+  content:"";position:absolute;inset:0 0 auto;height:4px;
+  background:linear-gradient(90deg,#d88b9b,#a91f3a)
+}
+.plan.essential-plan h3,.plan.essential-plan .price{color:#7d1b31}
+.plan.pro-plan h3,.plan.pro-plan .price{color:#8f1c36}
+.plan.essential-plan .tag,.plan.pro-plan .tag{background:#fae9ed;color:#86182f}
+.plan.essential-plan .plan-choice,.plan.essential-plan>a.btn,
+.plan.pro-plan .plan-choice,.plan.pro-plan>a.btn{
+  background:var(--brand);color:#fff;border:1px solid var(--brand);
+  box-shadow:0 4px 12px rgba(169,31,58,.15)
+}
+.plan.essential-plan .plan-choice:hover,.plan.essential-plan>a.btn:hover,
+.plan.pro-plan .plan-choice:hover,.plan.pro-plan>a.btn:hover{background:#86182f;filter:none}
+.plan.essential-plan.current-plan,.plan.pro-plan.current-plan{
+  border-color:var(--brand);box-shadow:0 0 0 2px rgba(169,31,58,.12),0 10px 26px rgba(169,31,58,.10)
+}
+.plan.premium-plan{
+  border:1.5px solid #7b263d;
+  background:linear-gradient(155deg,#351522 0%,#511a2d 58%,#2b1420 100%);
+  color:#fff8fa;
+  box-shadow:0 12px 30px rgba(72,20,38,.2),0 0 0 1px rgba(169,31,58,.12)
+}
+.plan.premium-plan:before{
+  content:"";position:absolute;inset:0 0 auto;height:4px;
+  background:linear-gradient(90deg,#d98a9d,#f2c4ce,#a91f3a)
+}
+.plan.premium-plan h3,.plan.premium-plan .price{color:#fff}
+.plan.premium-plan .price small{color:#e9cbd2}
+.plan.premium-plan .feature-list{color:#f5e6ea}
+.plan.premium-plan .plan-note{border-color:#865163;color:#f1c8d2}
+.plan.premium-plan .tag.premium-tag{background:rgba(255,226,233,.12);color:#ffe4ea;border:1px solid rgba(255,226,233,.28)}
+.plan.premium-plan .plan-choice,.plan.premium-plan .btn.plan-choice{
+  background:linear-gradient(100deg,#f2c4ce,#d98296);color:#4c1727;border:0;font-weight:800;
+  box-shadow:0 5px 14px rgba(0,0,0,.16)
+}
+.plan.premium-plan .plan-choice:hover,.plan.premium-plan .btn.plan-choice:hover{filter:brightness(1.06)}
+.plan.premium-plan.current-plan{border-color:#f0b8c5;box-shadow:0 0 0 2px rgba(240,184,197,.2),0 12px 34px rgba(72,20,38,.24)}
+.plan.premium-plan.current-plan .plan-note{color:#ffd5df}
+.public-home .hero{
+  background:radial-gradient(ellipse at 82% 35%,rgba(233,190,200,.28),transparent 43%),linear-gradient(115deg,#fffdfd,#fbf1f3)
+}
+.public-home .eyebrow,.public-home .tag{background:var(--soft);color:var(--deep)}
+.public-home .hero h1 em{font-style:normal;color:var(--brand)}
+.public-home .btn.primary{background:var(--brand);color:#fff}
+.public-home .btn.primary:hover{background:#86182f}
+.public-home .btn.outline{border-color:#e5c6ce;color:var(--deep);background:rgba(255,255,255,.86)}
+.public-home .resource-card{border-color:var(--line)}
+.public-home .resource-card:hover{border-color:#d7a3af}
+.public-home .resource-icon{background:var(--soft);color:var(--brand)}
+.public-home .trial-highlight{border-color:#e5c6ce;background:#fff1f4;color:var(--deep)}
+.public-home .preview-label{color:#79505a}
+.public-home .premium-title{color:#fff}
+@media(max-width:620px){
+  .public-home .hero{background:linear-gradient(145deg,#fff,#fbf1f3)}
+  .plan.essential-plan,.plan.pro-plan,.plan.premium-plan{border-radius:14px}
+  .mobile-bottom-nav{background:rgba(255,255,255,.99)}
+}
+/* Carrossel vertical: movimento contínuo, texto legível e sem salto visual */
+.public-home .hero-phrase-window{color:var(--brand)}
+.public-home .hero-phrase-track{animation:heroPhraseRoll 10.5s cubic-bezier(.65,0,.35,1) infinite;transform:translateZ(0)}
+.public-home .hero-phrase-track em{color:var(--brand)}
+@media(prefers-reduced-motion:reduce){
+  .public-home .hero-phrase-track{animation:none;transform:none}
+}
+
+</style></head><body>
 <header id="siteHeader"><div class="wrap nav">
 <a class="logo flextimix-wordmark" href="/" data-route="/" aria-label="Flextimix"><span class="wordmark-text"><span class="wordmark-navy">flexti</span><span class="wordmark-blue">mix</span></span><svg class="wordmark-calendar" viewBox="0 0 52 58" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 9V4m26 5V4M8 16h36"/><rect x="5" y="9" width="42" height="44" rx="7"/><path d="M15 26h5m11 0h5M15 36h5m11 0h5M15 46h5m11 0h5"/></g><path d="M3 4l-2-3m48 5 2-3" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></a>
 <nav class="navlinks"><a href="/#recursos" data-anchor="recursos">Recursos</a><a href="/#como-funciona" data-anchor="como-funciona">Como funciona</a><a href="/#planos" data-anchor="planos">Planos</a></nav>
