@@ -1179,37 +1179,63 @@ if(route==="/app/profissionais"){
  });
  return;
 }
-if(route==="/app/servicos"){appShell("services","Serviços",`<section class="panel"><h2>Adicionar serviço</h2><p>Cadastre o que o cliente pode solicitar pela sua página.</p><form id="serviceForm" class="form-grid"><div class="field"><label>Nome</label><input id="serviceName" required maxlength="100"></div><div class="field"><label>Duração (minutos)</label><input id="duration" type="number" min="5" max="480" value="30" required></div><div class="field"><label>Preço (R$)</label><input id="price" type="number" min="0" step=".01" value="0" required></div><div class="field"><label>Disponibilidade</label><select id="active"><option value="true">Ativo</option><option value="false">Inativo</option></select></div><div class="wide"><button class="btn primary">Adicionar serviço</button></div></form><div id="serviceMessage"></div></section><section class="panel"><h2>Seus serviços</h2><p>Você pode remover um serviço ou reativar um que esteja arquivado.</p>${state.services.map(s=>'<div class="service-row"><div style="min-width:0;flex:1"><b>'+esc(s.name)+'</b><br><small class="muted">'+s.duration_minutes+' min · '+(s.active?"Ativo":"Inativo")+'</small></div><span class="price-text">R$ '+(s.price_cents/100).toFixed(2).replace(".",",")+'</span><div class="service-actions"><button type="button" class="btn outline small" data-service-remove="'+s.id+'">Remover</button>'+(s.active?"":'<button type="button" class="btn soft small" data-service-restore="'+s.id+'">Reativar</button>')+'</div></div>').join("")||'<p class="muted">Você ainda não cadastrou serviços.</p>'}</section>`);
-$("serviceForm").onsubmit=async e=>{e.preventDefault();const {error}=await sb.from("services").insert({business_id:state.business.id,name:$("serviceName").value.trim(),duration_minutes:Number($("duration").value),price_cents:Math.round(Number($("price").value)*100),active:$("active").value==="true"});if(error){msg("serviceMessage",error.message,true);return;}await dashboard("/app/servicos");msg("serviceMessage","Serviço cadastrado.");};
-document.querySelectorAll("[data-service-remove]").forEach(button=>button.onclick=async()=>{
- const serviceId=button.dataset.serviceRemove;
- const service=state.services.find(item=>item.id===serviceId);
- if(!service)return;
- if(!confirm('Remover "'+service.name+'"? Se houver agendamentos vinculados, o serviço será arquivado para preservar o histórico.'))return;
- button.disabled=true;button.textContent="Removendo...";
- try{
-  const {count,error:countError}=await sb.from("appointments").select("id",{count:"exact",head:true}).eq("business_id",state.business.id).eq("service_id",serviceId);
-  if(countError)throw countError;
-  if(count>0){
-   const {data,error}=await sb.from("services").update({active:false}).eq("id",serviceId).eq("business_id",state.business.id).select("id").maybeSingle();
-   if(error)throw error;if(!data)throw new Error("Não foi possível arquivar este serviço.");
-   await dashboard("/app/servicos");msg("serviceMessage","Serviço arquivado. Ele não aparece mais para novos agendamentos, e o histórico foi preservado.");
-  }else{
-   const {data,error}=await sb.from("services").delete().eq("id",serviceId).eq("business_id",state.business.id).select("id").maybeSingle();
-   if(error)throw error;if(!data)throw new Error("Não foi possível remover este serviço.");
-   await dashboard("/app/servicos");msg("serviceMessage","Serviço removido.");
-  }
- }catch(error){button.disabled=false;button.textContent="Remover";msg("serviceMessage",error.message||"Não foi possível remover o serviço. Tente novamente.",true);}
-});
-document.querySelectorAll("[data-service-restore]").forEach(button=>button.onclick=async()=>{
- button.disabled=true;button.textContent="Reativando...";
- try{
-  const {data,error}=await sb.from("services").update({active:true}).eq("id",button.dataset.serviceRestore).eq("business_id",state.business.id).select("id").maybeSingle();
-  if(error)throw error;if(!data)throw new Error("Não foi possível reativar este serviço.");
-  await dashboard("/app/servicos");msg("serviceMessage","Serviço reativado e disponível novamente para agendamentos.");
- }catch(error){button.disabled=false;button.textContent="Reativar";msg("serviceMessage",error.message||"Não foi possível reativar o serviço.",true);}
-});
-return;}
+if(route==="/app/servicos"){
+ const renderServiceRows=()=>state.services.map(service=>'<div class="service-row"><div style="min-width:0;flex:1"><b>'+esc(service.name)+'</b><br><small class="muted">'+service.duration_minutes+' min · '+(service.active?"Ativo":"Arquivado")+'</small></div><span class="price-text">R$ '+(service.price_cents/100).toFixed(2).replace(".",",")+'</span><div class="service-actions"><button type="button" class="btn outline small" data-service-remove="'+service.id+'">'+(service.active?"Remover":"Excluir")+'</button>'+(service.active?"":'<button type="button" class="btn soft small" data-service-restore="'+service.id+'">Reativar</button>')+'</div></div>').join("")||'<p class="muted">Você ainda não cadastrou serviços.</p>';
+ const renderServicePage=()=>appShell("services","Serviços",'<section class="panel"><h2>Adicionar serviço</h2><p>Cadastre o que o cliente pode solicitar pela sua página.</p><form id="serviceForm" class="form-grid"><div class="field"><label>Nome</label><input id="serviceName" required maxlength="100"></div><div class="field"><label>Duração (minutos)</label><input id="duration" type="number" min="5" max="480" value="30" required></div><div class="field"><label>Preço (R$)</label><input id="price" type="number" min="0" step=".01" value="0" required></div><div class="field"><label>Disponibilidade</label><select id="active"><option value="true">Ativo</option><option value="false">Inativo</option></select></div><div class="wide"><button class="btn primary" type="submit">Adicionar serviço</button></div></form><div id="serviceMessage" role="status" aria-live="polite"></div></section><section class="panel"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h2>Seus serviços</h2><button type="button" class="btn outline small" id="serviceRefreshBtn">↻ Atualizar lista</button></div><p>Remova serviços que não utiliza mais. Se já houver agendamentos, eles serão arquivados para preservar o histórico.</p><div id="serviceList">'+renderServiceRows()+'</div></section>');
+ renderServicePage();
+ $("serviceForm").onsubmit=async e=>{
+  e.preventDefault();
+  const submit=e.currentTarget.querySelector('button[type="submit"]');
+  submit.disabled=true;submit.textContent="Salvando...";
+  try{
+   const {error}=await sb.from("services").insert({business_id:state.business.id,name:$("serviceName").value.trim(),duration_minutes:Number($("duration").value),price_cents:Math.round(Number($("price").value)*100),active:$("active").value==="true"});
+   if(error)throw error;
+   await dashboard("/app/servicos");
+   msg("serviceMessage","Serviço cadastrado e lista atualizada.");
+  }catch(error){msg("serviceMessage",error.message||"Não foi possível cadastrar o serviço.",true);submit.disabled=false;submit.textContent="Adicionar serviço";}
+ };
+ $("serviceRefreshBtn").onclick=async()=>{
+  const button=$("serviceRefreshBtn");button.disabled=true;button.textContent="Atualizando...";
+  try{await dashboard("/app/servicos");msg("serviceMessage","Lista atualizada com os dados mais recentes.");}
+  catch(error){const current=$("serviceRefreshBtn");if(current){current.disabled=false;current.textContent="↻ Atualizar lista";}msg("serviceMessage",error.message||"Não foi possível atualizar a lista.",true);}
+ };
+ document.querySelectorAll("[data-service-remove]").forEach(button=>button.onclick=async()=>{
+  const serviceId=button.dataset.serviceRemove;
+  const service=state.services.find(item=>item.id===serviceId);
+  if(!service)return;
+  const isArchived=!service.active;
+  if(!confirm((isArchived?'Excluir definitivamente "':'Remover "')+service.name+'"?' +(isArchived?' Esta ação não poderá ser desfeita.':' Se já houver agendamentos vinculados, o serviço será arquivado para preservar o histórico.')))return;
+  button.disabled=true;button.textContent=isArchived?"Excluindo...":"Removendo...";
+  try{
+   // Busca apenas a existência de vínculos; não depende do total exato retornado pela API.
+   const {data:linkedAppointments,error:lookupError}=await sb.from("appointments").select("id").eq("business_id",state.business.id).eq("service_id",serviceId).limit(1);
+   if(lookupError)throw lookupError;
+   if(linkedAppointments?.length){
+    const {data,error}=await sb.from("services").update({active:false}).eq("id",serviceId).eq("business_id",state.business.id).select("id").maybeSingle();
+    if(error)throw error;
+    if(!data)throw new Error("O serviço não foi alterado. Atualize a página e tente novamente.");
+    await dashboard("/app/servicos");
+    msg("serviceMessage","Serviço arquivado. Ele saiu da página de agendamento e os registros anteriores foram preservados.");
+   }else{
+    const {data,error}=await sb.from("services").delete().eq("id",serviceId).eq("business_id",state.business.id).select("id").maybeSingle();
+    if(error)throw error;
+    if(!data)throw new Error("O serviço não foi removido. Verifique sua conexão e tente novamente.");
+    await dashboard("/app/servicos");
+    msg("serviceMessage","Serviço removido e lista atualizada.");
+   }
+  }catch(error){const current=document.querySelector('[data-service-remove="'+serviceId+'"]');if(current){current.disabled=false;current.textContent=isArchived?"Excluir":"Remover";}msg("serviceMessage",error.message||"Não foi possível remover o serviço. Tente novamente.",true);}
+ });
+ document.querySelectorAll("[data-service-restore]").forEach(button=>button.onclick=async()=>{
+  const serviceId=button.dataset.serviceRestore;button.disabled=true;button.textContent="Reativando...";
+  try{
+   const {data,error}=await sb.from("services").update({active:true}).eq("id",serviceId).eq("business_id",state.business.id).select("id").maybeSingle();
+   if(error)throw error;
+   if(!data)throw new Error("O serviço não foi reativado. Atualize a página e tente novamente.");
+   await dashboard("/app/servicos");msg("serviceMessage","Serviço reativado e lista atualizada.");
+  }catch(error){const current=document.querySelector('[data-service-restore="'+serviceId+'"]');if(current){current.disabled=false;current.textContent="Reativar";}msg("serviceMessage",error.message||"Não foi possível reativar o serviço.",true);}
+ });
+ return;
+}
 if(route==="/app/assinatura"){
  const sub=state.subscription;
  const current=sub?.status==="trial_active"&&sub?.trial_ends_at&&new Date(sub.trial_ends_at).getTime()>Date.now()?plans.premium:(plans[sub?.plan]||plans.essential);
