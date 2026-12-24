@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head>
 <meta name="google-site-verification" content="5GE_Zex3XD32-vSPNN9UQtnl0KurS6P2-9gER-ZvlCA" />
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#547C78">
+<meta name="theme-color" content="#A91F3A">
 <meta name="description" content="Flextimix é um sistema de agendamento online para profissionais e pequenos negócios. Organize sua agenda, divulgue seus serviços e facilite os agendamentos dos seus clientes.">
 <meta name="robots" content="index, follow">
 <meta name="application-name" content="Flextimix">
@@ -660,7 +660,10 @@ header,.app-topbar{background:rgba(255,255,255,.97);border-color:var(--line)}
 .plan.premium-plan.current-plan{border-color:#f0b8c5;box-shadow:0 0 0 2px rgba(240,184,197,.2),0 12px 34px rgba(72,20,38,.24)}
 .plan.premium-plan.current-plan .plan-note{color:#ffd5df}
 .public-home .hero{
-  background:radial-gradient(ellipse at 82% 35%,rgba(233,190,200,.28),transparent 43%),linear-gradient(115deg,#fffdfd,#fbf1f3)
+  background-image:linear-gradient(90deg,rgba(252,248,249,.96) 0%,rgba(252,248,249,.89) 42%,rgba(252,248,249,.46) 100%),url("https://images.unsplash.com/photo-1758598306493-99e22e718e08?auto=format&fit=crop&w=1800&q=85");
+  background-position:center,58% center;
+  background-size:cover;
+  background-repeat:no-repeat;
 }
 .public-home .eyebrow,.public-home .tag{background:var(--soft);color:var(--deep)}
 .public-home .hero h1 em{font-style:normal;color:var(--brand)}
@@ -674,7 +677,11 @@ header,.app-topbar{background:rgba(255,255,255,.97);border-color:var(--line)}
 .public-home .preview-label{color:#79505a}
 .public-home .premium-title{color:#fff}
 @media(max-width:620px){
-  .public-home .hero{background:linear-gradient(145deg,#fff,#fbf1f3)}
+  .public-home .hero{
+    background-image:linear-gradient(90deg,rgba(252,248,249,.94),rgba(252,248,249,.78)),url("https://images.unsplash.com/photo-1758598306493-99e22e718e08?auto=format&fit=crop&w=1200&q=82");
+    background-position:center,62% center;
+    background-size:cover;
+  }
   .plan.essential-plan,.plan.pro-plan,.plan.premium-plan{border-radius:14px}
   .mobile-bottom-nav{background:rgba(255,255,255,.99)}
 }
@@ -802,7 +809,7 @@ function legalPage(route){
 }
 
 function home(){setHeader("public");$("root").innerHTML=`
-<main class="public-home"><section class="hero"><div class="wrap hero-grid"><div><span class="eyebrow">MENOS CONFUSÃO. MAIS TEMPO.</span><h1>Sua agenda em dia.<br>Seu negócio <span class="hero-phrase-window" aria-label="em movimento, com mais leveza e no controle"><span class="hero-phrase-track"><em>em movimento.</em><em>com mais leveza.</em><em>no controle.</em><em>em movimento.</em></span></span></h1><p>Organize seus agendamentos, apresente seus serviços e facilite o contato com seus clientes. Tudo em um só lugar, para você dedicar mais tempo ao que realmente importa: seu negócio.</p><div class="actions"><a class="btn primary" href="/cadastro?plano=essential" data-route="/cadastro?plano=essential">Começar com Essencial · R$ 19,90/mês</a><a class="btn outline" href="#recursos" data-anchor="recursos">Conhecer a plataforma</a></div><p class="muted" style="font-size:11px">Para profissionais autônomos, estúdios e pequenos negócios.</p></div><div><div class="preview-label">Sua rotina organizada em um só lugar</div><div class="preview"><div class="preview-head"><strong>Agenda de hoje</strong><span class="tag">Exemplo</span></div><div class="preview-row"><span class="avatar">MC</span><span><b>Marina Costa</b><br><small class="muted">Consulta · 09:00</small></span><span style="margin-left:auto;color:var(--brand)">Confirmado</span></div><div class="preview-row"><span class="avatar">RA</span><span><b>Rafael Alves</b><br><small class="muted">Sessão · 10:30</small></span><span style="margin-left:auto;color:var(--brand)">Confirmado</span></div><div class="preview-row"><span class="avatar">AS</span><span><b>Ana Souza</b><br><small class="muted">Atendimento · 14:00</small></span><span style="margin-left:auto;color:var(--brand)">Confirmado</span></div></div></div></div><div class="wrap hero-photo-credit"><a href="https://unsplash.com/photos/fashion-designer-on-the-phone-working-on-a-laptop-kk4J92iaSBk" target="_blank" rel="noopener">Foto: Vitaly Gariev / Unsplash</a></div></section>
+<main class="public-home"><section class="hero"><div class="wrap hero-grid"><div><span class="eyebrow">MENOS CONFUSÃO. MAIS TEMPO.</span><h1>Sua agenda em dia.<br>Seu negócio <span class="hero-phrase-window" aria-label="em movimento, com mais leveza e no controle"><span class="hero-phrase-track"><em>em movimento.</em><em>com mais leveza.</em><em>no controle.</em><em>em movimento.</em></span></span></h1><p>Organize seus agendamentos, apresente seus serviços e facilite o contato com seus clientes. Tudo em um só lugar, para você dedicar mais tempo ao que realmente importa: seu negócio.</p><div class="actions"><a class="btn primary" href="/cadastro?plano=essential" data-route="/cadastro?plano=essential">Começar com Essencial · R$ 19,90/mês</a><a class="btn outline" href="#recursos" data-anchor="recursos">Conhecer a plataforma</a></div><p class="muted" style="font-size:11px">Para profissionais autônomos, estúdios e pequenos negócios.</p></div><div><div class="preview-label">Sua rotina organizada em um só lugar</div><div class="preview"><div class="preview-head"><strong>Agenda de hoje</strong><span class="tag">Exemplo</span></div><div class="preview-row"><span class="avatar">MC</span><span><b>Marina Costa</b><br><small class="muted">Consulta · 09:00</small></span><span style="margin-left:auto;color:var(--brand)">Confirmado</span></div><div class="preview-row"><span class="avatar">RA</span><span><b>Rafael Alves</b><br><small class="muted">Sessão · 10:30</small></span><span style="margin-left:auto;color:var(--brand)">Confirmado</span></div><div class="preview-row"><span class="avatar">AS</span><span><b>Ana Souza</b><br><small class="muted">Atendimento · 14:00</small></span><span style="margin-left:auto;color:var(--brand)">Confirmado</span></div></div></div></div><div class="wrap hero-photo-credit"><a href="https://unsplash.com/photos/woman-working-on-a-laptop-at-a-desk-5ruK7pUXzrA" target="_blank" rel="noopener">Foto: Vitaly Gariev / Unsplash</a></div></section>
 <section id="recursos"><div class="wrap"><div class="section-head"><span class="eyebrow">Recursos</span><h2>Uma rotina mais organizada, do primeiro clique ao atendimento.</h2><p>O básico bem resolvido para você cuidar do seu negócio.</p></div><div class="grid3"><article class="card resource-card"><span class="resource-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.07 0l3-3A5 5 0 0 0 13 2.93l-1.72 1.72"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3A5 5 0 0 0 11 21.07l1.72-1.72"/></svg></span><h3>Link próprio</h3><p>Uma página pública com seus serviços para compartilhar no WhatsApp e nas redes.</p></article><article class="card resource-card"><span class="resource-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 15l2 2 5-5"/></svg></span><h3>Solicitações centralizadas</h3><p>Receba pedidos e confirme, cancele ou conclua cada atendimento pelo painel.</p></article><article class="card resource-card"><span class="resource-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 3h8l4 4v14H4V3z"/><path d="M8 3v5h8V3M8 13h8M8 17h5"/></svg></span><h3>Serviços e valores</h3><p>Cadastre duração, preço e disponibilidade de cada serviço.</p></article></div></div></section>
 
 <section class="alt" id="como-funciona"><div class="wrap"><div class="section-head"><span class="eyebrow">Como funciona</span><h2>Configure uma vez. Compartilhe sempre.</h2></div><div class="grid3"><article class="card"><h3>1. Crie sua conta</h3><p>Entre com e-mail e senha ou use sua conta Google.</p></article><article class="card"><h3>2. Monte seu espaço</h3><p>Informe o negócio, adicione serviços e escolha seu plano.</p></article><article class="card"><h3>3. Receba solicitações</h3><p>Compartilhe sua página e gerencie os pedidos pelo painel.</p></article></div></div></section>
