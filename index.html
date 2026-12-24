@@ -1055,7 +1055,7 @@ function showStorageNotice(){
  document.body.appendChild(notice);
 }
 $("year").textContent=new Date().getFullYear();
-sb.auth.onAuthStateChange((_event,session)=>{state.user=session?.user||null;});
+sb.auth.onAuthStateChange((event,session)=>{state.user=session?.user||null;if(event==="SIGNED_IN"&&session?.user&&["/login","/cadastro"].includes(path())){setTimeout(()=>{if(state.user&&["/login","/cadastro"].includes(path()))go("/onboarding");},250);}});
 renderRoute();
 showStorageNotice();
 
