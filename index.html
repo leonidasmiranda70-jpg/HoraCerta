@@ -563,6 +563,12 @@ input:focus,select:focus,.field input:focus,.field select:focus{
 /* Ícone vetorial discreto no título do plano Premium */
 .public-home .premium-title{display:flex;align-items:center;gap:10px}
 .public-home .premium-crown{width:23px;height:23px;flex:0 0 23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.92}
+.password-input-wrap{position:relative;display:flex;align-items:center}
+.password-input-wrap input{width:100%;padding-right:48px}
+.password-visibility-toggle{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:8px;background:transparent;color:#7c8798;cursor:pointer}
+.password-visibility-toggle:hover{background:rgba(124,135,152,.12);color:var(--text,#263244)}
+.password-visibility-toggle:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.password-visibility-toggle svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 </style></head><body>
 <header id="siteHeader"><div class="wrap nav">
 <a class="logo" href="/" data-route="/">flex<span>timix.</span></a>
@@ -686,6 +692,29 @@ function home(){setHeader("public");$("root").innerHTML=`
 <section id="planos"><div class="wrap"><div class="section-head"><span class="eyebrow">Assinatura mensal</span><h2>Escolha o plano que acompanha seu momento.</h2><p>Valores mensais, sem taxa de configuração.</p></div><div class="plans"><article class="plan essential-plan"><span class="tag">✦ ESSENCIAL</span><div class="trial-highlight">7 dias grátis para testar</div><h3>Essencial</h3><div class="price">R$ 19,90<small>/mês</small></div><ul><li>Página pública para receber pedidos de horário</li><li>Cadastro e gestão dos seus serviços</li><li>Agenda com confirmação, cancelamento e conclusão</li><li>Link próprio para compartilhar com clientes</li><li>1 profissional</li><li>1 atendimento por vez</li><li>Até 500 agendamentos por mês</li></ul><a class="btn outline" href="/cadastro?plano=essential" data-route="/cadastro?plano=essential">Assinar Essencial</a></article><article class="plan pro pro-plan"><span class="tag">✦ PROFISSIONAL</span><div class="trial-highlight">7 dias grátis para testar</div><h3>Profissional</h3><div class="price">R$ 39,90<small>/mês</small></div><ul><li>Tudo do Essencial</li><li>Até 5 profissionais com agendas independentes</li><li>Até 5 atendimentos ao mesmo tempo</li><li>Acesso individual para cada profissional</li><li>Gestão centralizada da equipe e dos serviços</li><li>Até 1.000 agendamentos por mês</li></ul><a class="btn primary" href="/cadastro?plano=pro" data-route="/cadastro?plano=pro">Assinar Profissional</a></article><article class="plan premium-plan"><span class="tag premium-tag">✦ PLANO MAIS COMPLETO</span><div class="trial-highlight">7 dias grátis para testar</div><h3 class="premium-title"><svg class="premium-crown" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m2 7 5 4 5-7 5 7 5-4-2 13H4L2 7Z"/><path d="M4 20h16"/></svg><span>Premium</span></h3><div class="price">R$ 59,90<small>/mês</small></div><ul class="feature-list"><li>Tudo do Profissional</li><li>Até 10 profissionais com agendas independentes</li><li>Até 10 atendimentos ao mesmo tempo</li><li>Relatórios para acompanhar o negócio</li><li>Recursos de fidelidade para clientes</li><li>Página personalizada do estabelecimento</li><li>Notificações no navegador para lembretes de atendimentos confirmados</li><li>Até 2.000 agendamentos por mês</li></ul><a class="btn plan-choice" href="/cadastro?plano=premium" data-route="/cadastro?plano=premium">Escolher Premium</a></article></div></div></section>
 </main>`;}
 function authPage(register){setHeader("public");const requestedPlan=new URLSearchParams(location.search).get("plano");const chosen=["essential","pro","premium"].includes(requestedPlan)?requestedPlan:"essential";state.plan=chosen;$( "root" ).innerHTML=`<main class="auth-wrap"><div class="wrap"><div class="auth-card"><a class="logo" href="/" data-route="/">flex<span>timix.</span></a><h1>${register?"Crie sua conta":"Entre na sua conta"}</h1><p>${register?"Seu espaço profissional começa aqui.":"Acesse a gestão do seu negócio."}</p><form id="authForm">${register?'<div class="field"><label>Nome completo</label><input id="fullName" autocomplete="name" required></div>':''}<div class="field"><label>E-mail</label><input id="email" type="email" autocomplete="email" required></div><div class="field"><label>Senha</label><input id="password" type="password" minlength="6" autocomplete="${register?"new-password":"current-password"}" required></div><div class="field legal-consent login-legal-consent"><label style="display:flex;align-items:flex-start;gap:10px;font-weight:500;line-height:1.55"><input id="legalConsent" type="checkbox" required style="width:18px;height:18px;flex:0 0 18px;margin-top:2px;accent-color:var(--brand)"><span>Li e concordo com a <a href="/privacidade" target="_blank" rel="noopener">Política de Privacidade</a>${register?' e com os <a href="/termos" target="_blank" rel="noopener">Termos de Uso</a>':''}.</span></label></div><button class="btn primary" type="submit">${register?"Criar conta":"Entrar"}</button></form><button id="googleButton" class="btn google" type="button"><img class="google-mark" src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="" aria-hidden="true">Continuar com Google</button><div class="auth-links"><a href="${register?"/login":"/cadastro"}" data-route="${register?"/login":"/cadastro"}">${register?"Já tenho conta? Entrar":"Criar uma conta"}</a><a href="/" data-route="/">Voltar ao site</a></div><div id="authMessage"></div></div></div></main>`;
+const passwordField=$("password");
+if(passwordField){
+ const passwordWrap=document.createElement("div");
+ passwordWrap.className="password-input-wrap";
+ passwordField.parentNode.insertBefore(passwordWrap,passwordField);
+ passwordWrap.appendChild(passwordField);
+ const toggle=document.createElement("button");
+ toggle.type="button";
+ toggle.className="password-visibility-toggle";
+ toggle.setAttribute("aria-label","Mostrar senha");
+ toggle.setAttribute("aria-pressed","false");
+ const eye='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+ const eyeOff='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 3 18 18M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a16 16 0 0 1-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10 10 0 0 0 4-.8"/></svg>';
+ toggle.innerHTML=eye;
+ passwordWrap.appendChild(toggle);
+ toggle.addEventListener("click",()=>{
+  const visible=passwordField.type==="password";
+  passwordField.type=visible?"text":"password";
+  toggle.setAttribute("aria-label",visible?"Ocultar senha":"Mostrar senha");
+  toggle.setAttribute("aria-pressed",String(visible));
+  toggle.innerHTML=visible?eyeOff:eye;
+ });
+}
 const consentAccepted=()=>$( "legalConsent" )?.checked===true;
 const consentTimestamp=()=>new Date().toISOString();
 $( "authForm" ).addEventListener("submit",async e=>{e.preventDefault();if(!consentAccepted()){msg("authMessage","Leia e aceite a Política de Privacidade antes de continuar.",true);return;}const button=e.currentTarget.querySelector('button[type="submit"]');button.disabled=true;try{const email=$( "email" ).value.trim().toLowerCase(),password=$( "password" ).value,acceptedAt=consentTimestamp();if(register){const {data,error}=await sb.auth.signUp({email,password,options:{data:{full_name:$( "fullName" ).value.trim(),selected_plan:state.plan,legal_terms_accepted_at:acceptedAt,legal_terms_version:"2026-12-22",legal_privacy_accepted_at:acceptedAt,legal_privacy_version:"2026-12-22"},emailRedirectTo:location.origin+"/login"}});if(error)throw error;if(!data.session){msg("authMessage","Conta criada. Confirme seu e-mail e depois entre para continuar.");return;}}else{const {error}=await sb.auth.signInWithPassword({email,password});if(error)throw error;const {error:legalError}=await sb.auth.updateUser({data:{legal_privacy_accepted_at:acceptedAt,legal_privacy_version:"2026-12-22"}});if(legalError)throw legalError;}await refreshSession();go("/onboarding");}catch(err){msg("authMessage",err.message||"Não foi possível concluir.",true);}finally{button.disabled=false;}});
