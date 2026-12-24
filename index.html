@@ -563,9 +563,9 @@ input:focus,select:focus,.field input:focus,.field select:focus{
 /* Ícone vetorial discreto no título do plano Premium */
 .public-home .premium-title{display:flex;align-items:center;gap:10px}
 .public-home .premium-crown{width:23px;height:23px;flex:0 0 23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.92}
-.resend-email-panel{margin:16px 0 18px;padding:15px;border:1px solid var(--line);border-radius:10px;background:#fffafa}\n.resend-email-panel[hidden]{display:none!important}\n.resend-email-panel p{margin:0 0 11px;color:var(--muted);font-size:12px;line-height:1.6}\n.resend-email-panel .btn{width:100%}\n.resend-email-panel button:disabled{opacity:.65;cursor:not-allowed;transform:none}\n#resendEmailMessage{margin-top:9px;color:var(--muted);font-size:12px}\n.password-input-wrap{position:relative;display:flex;align-items:center}
-.password-input-wrap input{width:100%;padding-right:48px}
-.password-visibility-toggle{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:8px;background:transparent;color:#7c8798;cursor:pointer}
+.resend-email-panel{margin:16px 0 18px;padding:15px;border:1px solid var(--line);border-radius:10px;background:#fffafa}\n.resend-email-panel[hidden]{display:none!important}\n.resend-email-panel p{margin:0 0 11px;color:var(--muted);font-size:12px;line-height:1.6}\n.resend-email-panel .btn{width:100%}\n.resend-email-panel button:disabled{opacity:.65;cursor:not-allowed;transform:none}\n#resendEmailMessage{margin-top:9px;color:var(--muted);font-size:12px}\n.password-input-wrap{position:relative;display:block;width:100%;min-width:0}
+.password-input-wrap input{display:block;width:100%;min-width:0;max-width:100%;padding-right:48px;box-sizing:border-box}
+.password-visibility-toggle{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:8px;background:transparent;color:#7c8798;cursor:pointer;z-index:2}
 .password-visibility-toggle:hover{background:rgba(124,135,152,.12);color:var(--text,#263244)}
 .password-visibility-toggle:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 .password-visibility-toggle svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
