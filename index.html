@@ -1089,7 +1089,7 @@ if(["/termos","/privacidade","/reembolso"].includes(p)){legalPage(p);return;}
 if(p==="/login"||p==="/cadastro"){if(state.user){go("/app");return;}authPage(p==="/cadastro");return;}
 if(p==="/onboarding"){if(!state.user){go("/login");return;}await loadAccount();if(state.business){go("/app");return;}onboarding();return;}
 if(p.startsWith("/b/")){await clientPage(decodeURIComponent(p.slice(3)));return;}
-if(p==="/app"||p.startsWith("/app/")){if(!await routeGuard())return;await dashboard(p);return;}
+if(p==="/app"||p.startsWith("/app/")){if(!await routeGuard())return;await dashboard(p);window.scrollTo(0,0);return;}
 go("/");}catch(err){setHeader("public");$("root").innerHTML='<main class="wrap"><div class="client-card card"><h1>Não foi possível carregar esta página.</h1><p class="muted">'+esc(err.message)+'</p><a class="btn primary" href="/" data-route="/">Voltar ao início</a></div></main>';}}
 function showStorageNotice(){
  try{if(localStorage.getItem("flextimix_storage_notice_v1")==="seen")return;}catch(_){return;}
