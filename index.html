@@ -1033,6 +1033,77 @@ header,.app-topbar{background:rgba(255,255,255,.97);border-color:var(--line)}
   }
 }
 
+
+/* Plano Profissional: identidade própria em cobre e areia, sem competir com o Premium. */
+.plan.pro-plan,
+.plan.pro.pro-plan{
+  position:relative;
+  overflow:hidden;
+  border:1.5px solid #d8b79f;
+  background:linear-gradient(155deg,#fffdfb 0%,#fbf3ed 100%);
+  color:#49372f;
+  box-shadow:0 8px 24px rgba(119,75,48,.08);
+}
+.plan.pro-plan:before,
+.plan.pro.pro-plan:before{
+  content:"";
+  position:absolute;
+  inset:0 0 auto;
+  height:3px;
+  background:linear-gradient(90deg,#9a5b3c,#d6a47f,#b77b58);
+}
+.plan.pro-plan h3,
+.plan.pro.pro-plan h3{color:#70432f;font-size:20px;letter-spacing:-.35px}
+.plan.pro-plan .price,
+.plan.pro.pro-plan .price{color:#70432f}
+.plan.pro-plan .price small,
+.plan.pro.pro-plan .price small{color:#8d7568}
+.plan.pro-plan .feature-list,
+.plan.pro.pro-plan .feature-list{color:#766257}
+.plan.pro-plan .tag,
+.plan.pro.pro-plan .tag{
+  background:#f2e4da;
+  color:#875239;
+  border:1px solid #e6cbbb;
+  letter-spacing:.8px;
+}
+.plan.pro-plan .trial-highlight,
+.plan.pro.pro-plan .trial-highlight{
+  display:inline-flex;
+  align-items:center;
+  margin:12px 0 2px;
+  padding:6px 10px;
+  border:1px solid #e8cbb7;
+  border-radius:999px;
+  background:#fff8f2;
+  color:#89563a;
+  font-size:11px;
+  font-weight:700;
+}
+.plan.pro-plan .plan-note,
+.plan.pro.pro-plan .plan-note{border-color:#ead8cb;color:#89563a}
+.plan.pro-plan .plan-choice,
+.plan.pro.pro-plan .plan-choice,
+.plan.pro.pro-plan .btn.primary{
+  background:#9a5b3c;
+  border-color:#9a5b3c;
+  color:#fff;
+  font-weight:700;
+}
+.plan.pro-plan .plan-choice:hover,
+.plan.pro.pro-plan .plan-choice:hover,
+.plan.pro.pro-plan .btn.primary:hover{background:#7f472f;filter:none}
+.plan.pro-plan.current-plan,
+.plan.pro.pro-plan.current-plan{
+  border-color:#a96b4b;
+  box-shadow:0 0 0 2px rgba(169,107,75,.14),0 10px 28px rgba(119,75,48,.1);
+}
+.plan.pro-plan.current-plan .plan-note,
+.plan.pro.pro-plan.current-plan .plan-note{color:#70432f}
+@media(max-width:620px){
+  .plan.pro-plan,.plan.pro.pro-plan{padding:23px;border-radius:14px}
+}
+
 </style>
 <style id="flextimix-intro-motion">
 /* Entrada da home: movimento discreto, com foco no conteúdo */
