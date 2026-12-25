@@ -1114,6 +1114,25 @@ header,.app-topbar{background:rgba(255,255,255,.97);border-color:var(--line)}
 .premium-nav a.locked .premium-nav-state{color:#9aa5ad}
 @media(max-width:420px){.premium-nav{gap:8px}.premium-nav a{min-height:58px;padding:9px;gap:8px}.premium-nav-mark{width:30px;height:30px;flex-basis:30px}.premium-nav-name{font-size:11px}.premium-nav-state{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.premium-nav a{transition:none}}
+
+/* Identidade exclusiva do Premium: verde-petróleo e champagne. */
+.plan.premium-plan{background:linear-gradient(148deg,#123f3b 0%,#174e49 48%,#103b3a 100%)!important;border:1.5px solid #b99a62!important;color:#f7f4ec!important;box-shadow:0 14px 34px rgba(18,63,59,.22),0 0 0 1px rgba(214,190,139,.16)!important}
+.plan.premium-plan:before{background:linear-gradient(90deg,#d9c59a,#f1e3c2,#a98a55)!important;height:3px}
+.plan.premium-plan:after{background:linear-gradient(112deg,transparent 0%,transparent 34%,rgba(220,240,225,.035) 42%,rgba(190,218,194,.16) 49%,rgba(255,250,235,.22) 51%,rgba(201,181,133,.12) 55%,transparent 64%,transparent 100%)!important;background-size:240% 100%;background-position:130% 0;animation:premiumMetalSweepContinuous 5.8s linear infinite}
+.plan.premium-plan h3{color:#fff!important;font-size:22px;letter-spacing:-.45px}
+.plan.premium-plan h3:after{content:"A experiência completa para seu negócio crescer";display:block;margin-top:6px;color:#d7c8a6;font-size:11px;font-weight:500;letter-spacing:.15px;line-height:1.45}
+.plan.premium-plan .price{color:#fff!important}
+.plan.premium-plan .price small{color:#d9d0bd!important}
+.plan.premium-plan .feature-list{color:#f0eee5!important}
+.plan.premium-plan .feature-list li{padding:3px 0}
+.plan.premium-plan .tag.premium-tag{background:rgba(222,205,164,.13)!important;color:#f1dfb8!important;border:1px solid rgba(222,205,164,.55)!important;letter-spacing:1px}
+.plan.premium-plan .tag.premium-tag:after{background:linear-gradient(90deg,transparent,rgba(255,246,220,.55),transparent)!important}
+.plan.premium-plan .plan-choice,.plan.premium-plan .btn.plan-choice{background:linear-gradient(105deg,#e1d0a7,#c5aa72)!important;color:#173d39!important;border:1px solid rgba(255,244,215,.5)!important;font-weight:800;box-shadow:0 5px 14px rgba(7,35,32,.18)}
+.plan.premium-plan .plan-choice:hover,.plan.premium-plan .btn.plan-choice:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.plan.premium-plan.current-plan{border-color:#e0c995!important;box-shadow:0 0 0 2px rgba(224,201,149,.22),0 14px 34px rgba(18,63,59,.24)!important}
+.plan.premium-plan .plan-note{color:#e5d3a9!important;border-color:rgba(229,211,169,.4)!important}
+@media(max-width:620px){.plan.premium-plan{border-radius:16px!important;padding:24px!important}.plan.premium-plan h3:after{max-width:270px}}
+@media(prefers-reduced-motion:reduce){.plan.premium-plan,.plan.premium-plan:after,.plan.premium-plan .tag.premium-tag:after{animation:none!important}}
 </style>
 
 </head><body>
