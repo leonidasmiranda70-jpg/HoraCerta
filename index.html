@@ -1000,6 +1000,39 @@ header,.app-topbar{background:rgba(255,255,255,.97);border-color:var(--line)}
   50%{box-shadow:0 13px 32px rgba(24,59,86,.24),0 0 17px rgba(85,166,157,.11)}
 }
 
+
+/* Flextimix — ciclo contínuo do brilho Premium: remove a pausa no fim do percurso e mantém o reflexo em movimento */
+.plan.premium-plan{animation:premiumMetalPulseContinuous 5s ease-in-out infinite}
+.plan.premium-plan:after{
+  background-size:240% 100%;
+  background-position:130% 0;
+  animation:premiumMetalSweepContinuous 5.8s linear infinite;
+  will-change:background-position;
+}
+.plan.premium-plan .tag.premium-tag:after{
+  animation:premiumCrownGleamContinuous 5.8s linear infinite;
+  will-change:left,opacity;
+}
+@keyframes premiumMetalSweepContinuous{
+  from{background-position:130% 0}
+  to{background-position:-130% 0}
+}
+@keyframes premiumCrownGleamContinuous{
+  0%{left:-45%;opacity:0}
+  8%{opacity:.85}
+  42%{left:130%;opacity:0}
+  100%{left:130%;opacity:0}
+}
+@keyframes premiumMetalPulseContinuous{
+  0%,100%{box-shadow:0 12px 30px rgba(24,59,86,.2),0 0 0 rgba(85,166,157,0)}
+  50%{box-shadow:0 13px 32px rgba(24,59,86,.24),0 0 17px rgba(85,166,157,.11)}
+}
+@media(prefers-reduced-motion:reduce){
+  .plan.premium-plan,.plan.premium-plan:after,.plan.premium-plan .tag.premium-tag:after{
+    animation:none!important;will-change:auto
+  }
+}
+
 </style>
 <style id="flextimix-intro-motion">
 /* Entrada da home: movimento discreto, com foco no conteúdo */
