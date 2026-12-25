@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head>
 <meta name="google-site-verification" content="5GE_Zex3XD32-vSPNN9UQtnl0KurS6P2-9gER-ZvlCA" />
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1769AA">
 <script>if(location.hostname.endsWith(".vercel.app")&&location.hostname!=="horacerta-eight.vercel.app"){location.replace("https://horacerta-eight.vercel.app"+location.pathname+location.search+location.hash);}</script>
 <meta name="description" content="Flextimix é um sistema de agendamento online para profissionais e pequenos negócios. Organize sua agenda, divulgue seus serviços e facilite os agendamentos dos seus clientes.">
@@ -758,6 +758,116 @@ header,.app-topbar{background:rgba(255,255,255,.97);border-color:var(--line)}
 @keyframes premiumMetalPulse{0%,100%{box-shadow:0 12px 30px rgba(16,59,104,.2),0 0 0 rgba(91,160,211,0)}50%{box-shadow:0 13px 32px rgba(16,59,104,.24),0 0 17px rgba(91,160,211,.12)}}
 @media(hover:hover){.plan.premium-plan:hover{transform:translateY(-3px)}}
 @media(prefers-reduced-motion:reduce){.plan.premium-plan,.plan.premium-plan:after,.plan.premium-plan .tag.premium-tag:after{animation:none;transition:none}.plan.premium-plan:hover{transform:none}}
+
+
+/* Flextimix — ajustes finais para navegadores internos (Instagram, Facebook e similares) */
+html{
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+  scroll-padding-top:76px;
+}
+body{
+  min-width:320px;
+  overflow-x:clip;
+  -webkit-tap-highlight-color:transparent;
+}
+img,video,canvas,svg{max-width:100%}
+button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+button,[role="button"],a.btn{touch-action:manipulation}
+.wrap,.app-main,.panel,.card,.client-card,.auth-card,
+.hero-grid,.appbar,.appbar-actions,.form-grid,.stats,
+.appointment-card,.appointment-main,.appointment-person{min-width:0}
+.field input,.field select,.field textarea{max-width:100%}
+.table-wrap{
+  max-width:100%;
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;
+}
+@media(max-width:760px){
+  .wrap{width:min(100% - 32px,680px)}
+  .hero-grid{gap:28px}
+  .hero h1{font-size:clamp(35px,8.5vw,48px);overflow-wrap:anywhere}
+  .hero p{font-size:15px}
+  .actions{gap:9px}
+  .actions .btn{flex:1 1 145px}
+  .app-main{max-width:100%;padding-left:16px;padding-right:16px}
+  .appbar{min-width:0}
+  .appbar-actions{max-width:100%}
+  .panel,.card{max-width:100%}
+  .subscription-summary{flex-wrap:wrap}
+  .appointment-main{min-width:0}
+  .appointment-person strong,.appointment-when strong{overflow-wrap:anywhere}
+}
+@media(max-width:620px){
+  html{scroll-padding-top:64px}
+  .wrap{width:calc(100% - 28px)}
+  .hero{padding:46px 0 42px}
+  .hero h1{font-size:clamp(33px,9vw,42px);line-height:1.12;letter-spacing:-1.6px}
+  .hero .actions{display:grid;grid-template-columns:1fr}
+  .hero .actions .btn{width:100%;min-height:46px}
+  .section-head{padding:0 4px}
+  .section-head h2{font-size:clamp(26px,7vw,34px)}
+  .app-topbar{gap:8px;min-width:0}
+  .app-topbar>.flextimix-wordmark{min-width:0;max-width:56%;overflow:hidden}
+  .account-menu{min-width:0;max-width:44%}
+  .account-name{max-width:82px}
+  .app-main{padding-left:14px;padding-right:14px;padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+  .appbar-actions{display:flex;flex-wrap:wrap;gap:8px}
+  .appbar-actions .btn{flex:1 1 auto;min-width:0;white-space:normal}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat{min-width:0}
+  .stat strong{overflow-wrap:anywhere}
+  .panel{padding:15px}
+  .form-grid{grid-template-columns:minmax(0,1fr);gap:0}
+  .form-grid .wide{grid-column:auto}
+  .field input,.field select,.field textarea{
+    width:100%;
+    min-width:0;
+    min-height:46px;
+    font-size:16px;
+  }
+  .field label{line-height:1.4}
+  .btn,button{max-width:100%}
+  .mobile-bottom-nav{
+    padding:7px 5px calc(7px + env(safe-area-inset-bottom));
+    min-height:58px;
+  }
+  .mobile-bottom-nav a{min-width:0;min-height:42px}
+  .storage-notice{
+    left:10px;right:10px;
+    bottom:calc(10px + env(safe-area-inset-bottom));
+    max-width:calc(100% - 20px);
+    flex-wrap:wrap;
+  }
+  .storage-notice p{min-width:0;overflow-wrap:anywhere}
+  .client-card{width:100%;max-width:100%;margin:18px auto;padding:18px}
+  .client-card h1{font-size:clamp(23px,7vw,29px);overflow-wrap:anywhere}
+  .client-card .form-grid{grid-template-columns:minmax(0,1fr)}
+  .client-card .btn{min-height:48px}
+  .subscription-summary{padding:17px}
+  .plans{grid-template-columns:minmax(0,1fr)}
+  .plan{min-width:0}
+  .table-wrap{margin-left:-2px;margin-right:-2px}
+}
+@media(max-width:360px){
+  .wrap{width:calc(100% - 24px)}
+  .app-topbar{padding-left:10px!important;padding-right:10px!important}
+  .app-topbar>.flextimix-wordmark .wordmark-text{font-size:24px}
+  .app-main{padding-left:11px;padding-right:11px}
+  .stats{gap:8px}
+  .stat{padding:11px}
+  .stat strong{font-size:22px}
+  .mobile-bottom-nav a{font-size:9px}
+}
+@media(orientation:landscape) and (max-height:500px) and (max-width:900px){
+  .mobile-bottom-nav{position:static}
+  .app-main{padding-bottom:28px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{scroll-behavior:auto!important}
+}
 
 </style>
 <style id="flextimix-intro-motion">
