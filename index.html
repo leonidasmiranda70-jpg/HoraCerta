@@ -1186,6 +1186,30 @@ header,.app-topbar{background:rgba(255,255,255,.97);border-color:var(--line)}
   .app-topbar .account-settings-trigger{min-height:35px;padding:0 10px;font-size:10px}
 }
 
+
+/* Mobile touch polish: remove browser blue tap/selection flashes from interface controls. */
+html,body,button,a,[role="button"],.btn,.side-link,.mobile-bottom-nav,
+.account-menu,.account-menu-control,.account-dropdown,.preview,.preview *,
+.preview-toast,.resource-card,.resource-icon,.plan-choice,.tag,.status,
+.appbar h1,.appbar h2,.appbar h3,.panel h2,.panel h3,
+.section-head h2,.eyebrow,.preview-label{
+  -webkit-tap-highlight-color:transparent;
+}
+button,a,[role="button"],.btn,.side-link,.mobile-bottom-nav,
+.account-menu,.account-menu-control,.account-dropdown,
+.preview,.preview *, .preview-toast,.resource-card,.resource-icon,
+.plan-choice,.tag,.status,.appbar h1,.appbar h2,.appbar h3,
+.panel h2,.panel h3,.section-head h2,.eyebrow,.preview-label{
+  -webkit-user-select:none;
+  user-select:none;
+  -webkit-touch-callout:none;
+}
+input,textarea,select,[contenteditable="true"]{
+  -webkit-user-select:text;
+  user-select:text;
+  -webkit-tap-highlight-color:transparent;
+}
+
 </style>
 <style id="flextimix-intro-motion">
 /* Entrada da home: movimento discreto, com foco no conteúdo */
