@@ -1635,7 +1635,7 @@ function intelligenceDashboard(){
  const cancellationRate=inPeriod.length?Math.round(canceled.length/inPeriod.length*100):0;
  const serviceCounts={};completed.forEach(a=>{const name=state.services.find(x=>x.id===a.service_id)?.name||"Serviço arquivado";serviceCounts[name]=(serviceCounts[name]||0)+1;});
  const topServices=Object.entries(serviceCounts).sort((a,b)=>b[1]-a[1]).slice(0,5),serviceMax=Math.max(1,...topServices.map(x=>x[1]));
- const hourCounts={};inPeriod.filter(a=>a.status!=="canceled").forEach(a=>{const hour=String(a.appointment_time||"").slice(0,2);if(/^\\d{2}$/.test(hour))hourCounts[hour]=(hourCounts[hour]||0)+1;});
+ const hourCounts={};inPeriod.filter(a=>a.status!=="canceled").forEach(a=>{const hour=String(a.appointment_time||"").slice(0,2);if(/^\d{2}$/.test(hour))hourCounts[hour]=(hourCounts[hour]||0)+1;});
  const peak=Object.entries(hourCounts).sort((a,b)=>b[1]-a[1]).slice(0,4),hourMax=Math.max(1,...peak.map(x=>x[1]));
  const staffCounts={};completed.forEach(a=>{const name=state.staff.find(x=>x.id===a.staff_id)?.name||"Sem profissional vinculado";staffCounts[name]=(staffCounts[name]||0)+1;});
  const staffTop=Object.entries(staffCounts).sort((a,b)=>b[1]-a[1]).slice(0,5),staffMax=Math.max(1,...staffTop.map(x=>x[1]));
