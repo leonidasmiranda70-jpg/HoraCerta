@@ -1210,6 +1210,26 @@ input,textarea,select,[contenteditable="true"]{
   -webkit-tap-highlight-color:transparent;
 }
 
+
+/* Regra global de toque e seleção: aplicada a todas as telas públicas e internas. */
+*,*::before,*::after{
+  -webkit-tap-highlight-color:transparent !important;
+}
+html,body,body *:not(input):not(textarea):not(select):not(option):not([contenteditable="true"]):not([data-allow-select="true"]){
+  -webkit-user-select:none;
+  user-select:none;
+  -webkit-touch-callout:none;
+}
+input,textarea,select,option,[contenteditable="true"],[data-allow-select="true"]{
+  -webkit-user-select:text;
+  user-select:text;
+  -webkit-touch-callout:default;
+}
+::selection{
+  background:rgba(52,120,168,.16);
+  color:inherit;
+}
+
 </style>
 <style id="flextimix-intro-motion">
 /* Entrada da home: movimento discreto, com foco no conteúdo */
