@@ -1211,11 +1211,13 @@ input,textarea,select,[contenteditable="true"]{
 }
 
 
-/* Regra global de toque e seleção: aplicada a todas as telas públicas e internas. */
+/* Toque sem flash azul no site inteiro; textos continuam selecionáveis. */
 *,*::before,*::after{
   -webkit-tap-highlight-color:transparent !important;
 }
-html,body,body *:not(input):not(textarea):not(select):not(option):not([contenteditable="true"]):not([data-allow-select="true"]){
+button,a,[role="button"],.btn,.side-link,.mobile-bottom-nav,
+.account-menu-control,.account-settings-trigger,.account-dropdown button,
+[data-action],[data-plan-choice],.working-day-option,.premium-nav a{
   -webkit-user-select:none;
   user-select:none;
   -webkit-touch-callout:none;
