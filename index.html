@@ -1098,6 +1098,22 @@ header,.app-topbar{background:rgba(255,255,255,.97);border-color:var(--line)}
 .btn:focus-visible,button:focus-visible,.side-link:focus-visible,.mobile-bottom-nav a:focus-visible,[role="button"]:focus-visible{outline:3px solid rgba(52,120,168,.25);outline-offset:2px}
 @keyframes flexTapIcon{0%{transform:scale(1)}45%{transform:scale(1.16)}100%{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.btn,button,.side-link,.mobile-bottom-nav a,[role="button"],.mobile-bottom-nav a:active span{transition:none!important;animation:none!important}}
+
+/* Atalhos Premium com aparência de recursos de produto, não etiquetas soltas. */
+.premium-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:-4px 0 22px}
+.premium-nav a{display:flex;align-items:center;gap:11px;min-width:0;min-height:62px;padding:10px 12px;border:1px solid #dce6ed;border-radius:12px;background:linear-gradient(145deg,#fff 0%,#f8fbfd 100%);color:#29485e;text-decoration:none;box-shadow:0 2px 7px rgba(35,65,85,.035);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease,background .18s ease}
+.premium-nav a:hover{transform:translateY(-1px);border-color:#b8d0df;box-shadow:0 6px 16px rgba(35,65,85,.08)}
+.premium-nav-mark{display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;border-radius:10px;background:#eaf2f7;color:#3478a8;font-size:17px}
+.premium-nav-copy{display:grid;gap:3px;min-width:0}
+.premium-nav-name{font-size:12px;font-weight:700;line-height:1.25;color:#29485e}
+.premium-nav-state{font-size:10px;line-height:1.2;color:#82919c;font-weight:600}
+.premium-nav-arrow{margin-left:auto;color:#8ba1af;font-size:20px;line-height:1}
+.premium-nav a.locked{opacity:1;background:#f8fafb;border-color:#e2e8ed}
+.premium-nav a.locked .premium-nav-mark{background:#eef1f3;color:#84919a;font-size:14px}
+.premium-nav a.locked .premium-nav-name{color:#647582}
+.premium-nav a.locked .premium-nav-state{color:#9aa5ad}
+@media(max-width:420px){.premium-nav{gap:8px}.premium-nav a{min-height:58px;padding:9px;gap:8px}.premium-nav-mark{width:30px;height:30px;flex-basis:30px}.premium-nav-name{font-size:11px}.premium-nav-state{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.premium-nav a{transition:none}}
 </style>
 
 </head><body>
@@ -1305,7 +1321,7 @@ function sidebar(active){return `<aside class="sidebar"><div class="side-label">
 function isTrialAccess(){return state.subscription?.status==="trial_active"&&!!state.subscription?.trial_ends_at&&new Date(state.subscription.trial_ends_at).getTime()>Date.now();}
 function effectivePlan(){return isTrialAccess()?"premium":(state.subscription?.plan||"essential");}
 function isPremium(){if(isTrialAccess())return true;return state.subscription?.status==="active_paid"&&state.subscription?.plan==="premium"&&(!state.subscription?.current_period_end||new Date(state.subscription.current_period_end).getTime()>Date.now());}
-function premiumNav(){const links=[["/app/relatorios","Relatórios"],["/app/fidelidade","Fidelidade"],["/app/pagina","Página personalizada"],["/app/lembretes","Lembretes"]];return '<nav class="premium-nav" aria-label="Recursos Premium">'+links.map(([url,label])=>'<a class="'+(isPremium()?"":"locked")+'" href="'+url+'" data-route="'+url+'">'+label+(isPremium()?"":" · Premium")+"</a>").join("")+"</nav>";}
+function premiumNav(){const links=[["/app/relatorios","Relatórios"],["/app/fidelidade","Fidelidade"],["/app/pagina","Página personalizada"],["/app/lembretes","Lembretes"]];return '<nav class="premium-nav" aria-label="Recursos Premium">'+links.map(([url,label])=>'<a class="'+(isPremium()?"":"locked")+'" href="'+url+'" data-route="'+url+'"><span class="premium-nav-mark" aria-hidden="true">'+(isPremium()?"✦":"♙")+'</span><span class="premium-nav-copy"><span class="premium-nav-name">'+label+'</span>'+(isPremium()?'<span class="premium-nav-state">Incluído no Premium</span>':'<span class="premium-nav-state">Recurso Premium</span>')+'</span><span class="premium-nav-arrow" aria-hidden="true">›</span></a>').join("")+"</nav>";}
 function startReminderWatcher(){
  if(reminderTimer){clearInterval(reminderTimer);reminderTimer=null;}
  // O recurso é exclusivo do Premium e só roda após autorização explícita do navegador.
