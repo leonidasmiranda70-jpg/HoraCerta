@@ -13,10 +13,10 @@
   "theme_color": "#547c78",
   "icons": [
     {
-      "src": "/assets/flextimix-app-icon.svg",
+      "src": "/assets/flextimix-app-icon.svg?v=2",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any"
+      "purpose": "any maskable"
     }
   ]
 }
