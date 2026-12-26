@@ -1361,6 +1361,44 @@ input,textarea,select,option,[contenteditable="true"],[data-allow-select="true"]
 @media(prefers-reduced-motion:reduce){.plan.premium-plan,.plan.premium-plan:after,.plan.premium-plan .tag.premium-tag:after{animation:none!important}}
 </style>
 
+
+<style id="flextimix-app-polish">
+/* Acabamento do aplicativo instalado: navegação mais compacta e áreas seguras do aparelho. */
+.app-topbar{isolation:isolate}
+.app-main{animation:flexAppEnter .32s cubic-bezier(.2,.7,.25,1) both}
+@keyframes flexAppEnter{from{opacity:.82;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.app-topbar .account-menu{max-width:min(58vw,340px)}
+.app-topbar .account-name{max-width:clamp(72px,18vw,190px)}
+.app-topbar .account-settings-trigger{min-width:54px}
+@media(max-width:620px){
+  .app-topbar{min-height:calc(58px + env(safe-area-inset-top));height:auto;padding-top:env(safe-area-inset-top)}
+  .app-topbar .flextimix-wordmark{min-width:0}
+  .app-topbar .wordmark-text{font-size:25px}
+  .app-topbar .wordmark-calendar{width:23px;height:27px}
+  .app-topbar .account-menu{max-width:65vw}
+  .app-topbar .account-name{max-width:clamp(58px,19vw,112px)}
+  .app-main{padding-bottom:calc(124px + env(safe-area-inset-bottom))}
+  .mobile-bottom-nav{
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:5px 6px;
+    padding:8px 9px max(9px,env(safe-area-inset-bottom));
+    min-height:calc(104px + env(safe-area-inset-bottom));
+    align-content:center;
+  }
+  .mobile-bottom-nav a{min-height:43px;padding:4px 2px;font-size:10px}
+  .mobile-bottom-nav a span{width:24px;height:22px;font-size:18px}
+  .mobile-bottom-nav a:nth-child(n+5){min-height:36px;background:#f8fafb;border-color:#edf1f4;color:#71808d;font-size:9px}
+  .mobile-bottom-nav a:nth-child(n+5) span{width:19px;height:17px;font-size:14px}
+  .mobile-bottom-nav a:nth-child(n+5).active{background:#edf5fa;border-color:#d7e6ef;color:#285b79}
+  .mobile-bottom-nav a:nth-child(n+5).active span{color:#3478a8}
+}
+@media(display-mode:standalone){
+  body{overscroll-behavior-y:contain}
+  .app-topbar{backdrop-filter:saturate(1.15) blur(14px)}
+}
+@media(prefers-reduced-motion:reduce){.app-main{animation:none}}
+</style>
+
 </head><body>
 <header id="siteHeader"><div class="wrap nav">
 <a class="logo flextimix-wordmark" href="/" data-route="/" aria-label="Flextimix"><span class="wordmark-text"><span class="wordmark-navy">flexti</span><span class="wordmark-blue">mix</span></span><svg class="wordmark-calendar" viewBox="0 0 52 58" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 9V4m26 5V4M8 16h36"/><rect x="5" y="9" width="42" height="44" rx="7"/><path d="M15 26h5m11 0h5M15 36h5m11 0h5M15 46h5m11 0h5"/></g><path d="M3 4l-2-3m48 5 2-3" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></a>

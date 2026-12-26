@@ -1,4 +1,4 @@
-const CACHE_NAME="flextimix-shell-v1";
+const CACHE_NAME="flextimix-shell-v2";
 const APP_SHELL=["/","/manifest.webmanifest","/assets/flextimix-app-icon.svg"];
 
 self.addEventListener("install",event=>{
