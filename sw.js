@@ -1,5 +1,5 @@
-const CACHE_NAME="flextimix-shell-v4";
-const APP_SHELL=["/","/manifest.webmanifest","/assets/flextimix-app-icon.svg?v=2"];
+const CACHE_NAME="flextimix-shell-v5";
+const APP_SHELL=["/","/manifest.webmanifest","/assets/flextimix-app-icon-192.png?v=3","/assets/flextimix-app-icon.svg?v=3"];
 
 self.addEventListener("install",event=>{
   event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(APP_SHELL)).then(()=>self.skipWaiting()));
