@@ -2,7 +2,13 @@
 <html lang="pt-BR"><head>
 <meta name="google-site-verification" content="5GE_Zex3XD32-vSPNN9UQtnl0KurS6P2-9gER-ZvlCA" />
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#183B56">
+<meta name="theme-color" content="#547c78">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="/assets/flextimix-app-icon.svg">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Flextimix">
 <script>if(location.hostname.endsWith(".vercel.app")&&location.hostname!=="horacerta-eight.vercel.app"){location.replace("https://horacerta-eight.vercel.app"+location.pathname+location.search+location.hash);}</script>
 <meta name="description" content="Flextimix é um sistema de agendamento online para profissionais e pequenos negócios. Organize sua agenda, divulgue seus serviços e facilite os agendamentos dos seus clientes.">
 <meta name="robots" content="index, follow">
@@ -1974,6 +1980,79 @@ showStorageNotice();
 
 
 
+</script>
+
+
+<style>
+#flextimix-install{position:fixed;z-index:9999;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));width:min(390px,calc(100vw - 28px));padding:13px 14px;border:1px solid #dce6e1;border-radius:14px;background:rgba(255,255,255,.97);box-shadow:0 12px 38px rgba(24,48,42,.16);backdrop-filter:blur(12px);font-family:"DM Sans",sans-serif}
+#flextimix-install[hidden]{display:none}
+#flextimix-install .install-inner{display:flex;align-items:center;gap:11px}
+#flextimix-install .install-mark{width:39px;height:39px;flex:0 0 39px;border-radius:11px;background:#10265f;display:grid;place-items:center}
+#flextimix-install .install-mark svg{width:25px;height:25px}
+#flextimix-install .install-copy{min-width:0;flex:1;display:grid;gap:2px}
+#flextimix-install .install-copy strong{font-size:13px;color:#263b3a;font-weight:700}
+#flextimix-install .install-copy small{font-size:11px;line-height:1.35;color:#727e79}
+#flextimix-install button{border:0;border-radius:8px;padding:9px 12px;background:#547c78;color:white;font:700 12px "DM Sans",sans-serif;white-space:nowrap}
+#flextimix-install button.install-close{padding:5px 7px;background:transparent;color:#7a8580;font-size:19px}
+@media(max-width:520px){#flextimix-install{right:14px;bottom:calc(14px + env(safe-area-inset-bottom));width:calc(100vw - 28px)}}
+</style>
+<aside id="flextimix-install" hidden aria-live="polite">
+  <div class="install-inner">
+    <span class="install-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><rect x="5" y="8" width="22" height="19" rx="4" stroke="#fff" stroke-width="2"/><path d="M10 5v6M22 5v6M5 14h22" stroke="#6fb5ff" stroke-width="2" stroke-linecap="round"/><path d="m11 20 3 3 7-7" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <span class="install-copy"><strong>Instale o Flextimix</strong><small id="flextimix-install-hint">Acesse sua agenda direto pela tela inicial.</small></span>
+    <button type="button" id="flextimix-install-action">Instalar</button>
+    <button type="button" class="install-close" id="flextimix-install-close" aria-label="Fechar aviso">×</button>
+  </div>
+</aside>
+<script>
+(function(){
+  const banner=document.getElementById("flextimix-install");
+  const action=document.getElementById("flextimix-install-action");
+  const hint=document.getElementById("flextimix-install-hint");
+  const close=document.getElementById("flextimix-install-close");
+  if(!banner||!action||!hint||!close)return;
+  let installEvent=null;
+  const standalone=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
+  const ios=/iphone|ipad|ipod/i.test(window.navigator.userAgent);
+  const dismissed=()=>{try{return sessionStorage.getItem("flextimix_install_dismissed")==="1"}catch(_){return false}};
+  const show=()=>{if(!standalone&&!dismissed())banner.hidden=false};
+  const hide=()=>{banner.hidden=true};
+  if("serviceWorker" in navigator&&location.protocol==="https:"){
+    window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}),{once:true});
+  }
+  if(standalone)return;
+  window.addEventListener("beforeinstallprompt",event=>{
+    event.preventDefault();
+    installEvent=event;
+    action.textContent="Instalar";
+    hint.textContent="Acesse sua agenda direto pela tela inicial.";
+    show();
+  });
+  window.addEventListener("appinstalled",()=>{installEvent=null;hide()});
+  if(ios){
+    action.textContent="Como instalar";
+    hint.textContent="Adicione à Tela de Início pelo menu Compartilhar.";
+    show();
+  }
+  action.addEventListener("click",async()=>{
+    if(installEvent){
+      installEvent.prompt();
+      const choice=await installEvent.userChoice;
+      installEvent=null;
+      if(choice&&choice.outcome==="accepted")hide();
+      return;
+    }
+    if(ios){
+      hint.textContent="No Safari: toque em Compartilhar e depois em Adicionar à Tela de Início.";
+      action.textContent="Entendi";
+      action.onclick=hide;
+    }
+  });
+  close.addEventListener("click",()=>{
+    hide();
+    try{sessionStorage.setItem("flextimix_install_dismissed","1")}catch(_){}
+  });
+})();
 </script>
 
 </body></html>
