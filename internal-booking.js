@@ -249,7 +249,7 @@
     var confirmed = active.filter(function (a) { return a.status === "confirmed"; }).length;
     var pending = active.filter(function (a) { return a.status === "pending"; }).length;
 
-    panel.innerHTML =
+    var overviewHtml =
       '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap">' +
         '<div><span class="eyebrow">VISÃO GERAL</span><h2 style="margin-top:6px">Resumo da agenda</h2>' +
         '<p class="internal-booking-intro">Acompanhe os horários cadastrados pela equipe e os pedidos feitos pelos clientes.</p></div>' +
@@ -273,6 +273,10 @@
               (a.status === "confirmed" ? "Confirmado" : "Pendente") + '</span></div>';
           }).join("") + '</div>'
         : '<p class="muted" style="font-size:12px;margin:10px 0 0">Não há próximos atendimentos confirmados ou pendentes.</p>');
+
+    // O observer da navegação também observa este painel. Só atualize o DOM
+    // quando o conteúdo realmente mudar, evitando um ciclo infinito de mutações.
+    if (panel.innerHTML !== overviewHtml) panel.innerHTML = overviewHtml;
   }
 
   function markInternalAppointments() {
