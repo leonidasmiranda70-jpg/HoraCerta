@@ -38,6 +38,16 @@
       ".internal-booking-panel .internal-booking-message{margin-top:12px}" +
       ".internal-booking-panel .internal-booking-message .btn{margin-top:9px}" +
       ".appointment-origin{display:inline-flex;align-items:center;width:max-content;margin-top:4px;padding:3px 7px;border-radius:6px;background:#edf5fa;color:#315f7d;font-size:10px;font-weight:700}" +
+      ".agenda-overview{margin:0 0 14px;border:1px solid #e2e8e6;background:#fff}" +
+      ".agenda-overview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:13px 0}" +
+      ".agenda-overview-stat{padding:12px;border:1px solid #e7ecea;border-radius:9px;background:#fbfcfb}" +
+      ".agenda-overview-stat strong{display:block;font:700 22px Outfit,sans-serif;color:var(--ink)}" +
+      ".agenda-overview-stat span{font-size:11px;color:var(--muted)}" +
+      ".agenda-next-list{display:grid;gap:8px;margin-top:12px}" +
+      ".agenda-next-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #edf0ef}" +
+      ".agenda-next-item strong{display:block;font-size:12px}" +
+      ".agenda-next-item small{display:block;color:var(--muted);font-size:11px}" +
+      "@media(max-width:620px){.agenda-overview-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.agenda-overview-stat{padding:9px}.agenda-overview-stat strong{font-size:19px}.agenda-next-item{align-items:flex-start}}" +
       "@media(max-width:620px){.internal-booking-panel .internal-booking-actions{display:grid;grid-template-columns:1fr 1fr}.internal-booking-panel .internal-booking-actions .btn{width:100%;min-width:0}}";
     document.head.appendChild(style);
   }
@@ -213,6 +223,58 @@
     });
   }
 
+  function renderAgendaOverview() {
+    var panel = byId("agendaOverview");
+    if (!panel) {
+      panel = document.createElement("section");
+      panel.id = "agendaOverview";
+      panel.className = "panel agenda-overview";
+      var form = byId("internalBookingPanel");
+      if (form) form.insertAdjacentElement("afterend", panel);
+    }
+    if (!panel) return;
+
+    var today = new Date().toLocaleDateString("en-CA", { timeZone: "America/Sao_Paulo" });
+    var now = new Date().toLocaleString("sv-SE", { timeZone: "America/Sao_Paulo" });
+    var active = (state.appointments || []).filter(function (a) {
+      return a.status === "confirmed" || a.status === "pending";
+    });
+    var todayItems = active.filter(function (a) { return a.appointment_date === today; });
+    var nextItems = active.filter(function (a) {
+      return a.appointment_date > today ||
+        (a.appointment_date === today && String(a.appointment_time).slice(0, 5) >= now.slice(11, 16));
+    }).sort(function (a, b) {
+      return (a.appointment_date + " " + a.appointment_time).localeCompare(b.appointment_date + " " + b.appointment_time);
+    }).slice(0, 4);
+    var confirmed = active.filter(function (a) { return a.status === "confirmed"; }).length;
+    var pending = active.filter(function (a) { return a.status === "pending"; }).length;
+
+    panel.innerHTML =
+      '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap">' +
+        '<div><span class="eyebrow">VISÃO GERAL</span><h2 style="margin-top:6px">Resumo da agenda</h2>' +
+        '<p class="internal-booking-intro">Acompanhe os horários cadastrados pela equipe e os pedidos feitos pelos clientes.</p></div>' +
+        '<a class="btn soft small" href="/app/lembretes" data-route="/app/lembretes">Configurar lembretes</a>' +
+      '</div>' +
+      '<div class="agenda-overview-grid">' +
+        '<div class="agenda-overview-stat"><strong>' + todayItems.length + '</strong><span>Atendimentos hoje</span></div>' +
+        '<div class="agenda-overview-stat"><strong>' + confirmed + '</strong><span>Confirmados</span></div>' +
+        '<div class="agenda-overview-stat"><strong>' + pending + '</strong><span>Aguardando resposta</span></div>' +
+      '</div>' +
+      '<strong style="font-size:12px">Próximos atendimentos</strong>' +
+      (nextItems.length
+        ? '<div class="agenda-next-list">' + nextItems.map(function (a) {
+            var service = (state.services || []).find(function (s) { return s.id === a.service_id; });
+            var dateLabel = a.appointment_date === today ? "Hoje" :
+              new Date(a.appointment_date + "T12:00:00").toLocaleDateString("pt-BR", { day: "2-digit", month: "short" });
+            return '<div class="agenda-next-item"><div><strong>' + esc(a.customer_name) + '</strong><small>' +
+              esc(service ? service.name : "Serviço") + ' · ' + dateLabel + ' às ' +
+              esc(String(a.appointment_time).slice(0, 5)) + '</small></div><span class="status ' +
+              (a.status === "confirmed" ? "active" : "") + '">' +
+              (a.status === "confirmed" ? "Confirmado" : "Pendente") + '</span></div>';
+          }).join("") + '</div>'
+        : '<p class="muted" style="font-size:12px;margin:10px 0 0">Não há próximos atendimentos confirmados ou pendentes.</p>');
+  }
+
   function markInternalAppointments() {
     var cards = root.querySelectorAll(".appointment-card");
     var appointments = state.appointments || [];
@@ -274,6 +336,7 @@
       renderInternalForm(panel);
 
     }
+    renderAgendaOverview();
     markInternalAppointments();
   }
 
