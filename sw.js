@@ -1,4 +1,4 @@
-const CACHE_NAME="flextimix-shell-v5";
+const CACHE_NAME="flextimix-shell-v6";
 const APP_SHELL=["/","/manifest.webmanifest","/assets/flextimix-app-icon-192.png?v=3","/assets/flextimix-app-icon.svg?v=3"];
 
 self.addEventListener("install",event=>{
@@ -32,4 +32,22 @@ self.addEventListener("fetch",event=>{
       return response;
     })));
   }
+});
+
+
+self.addEventListener("notificationclick",event=>{
+  event.notification.close();
+  const target=event.notification.data&&event.notification.data.url
+    ?event.notification.data.url:"/app/agenda";
+  event.waitUntil((async()=>{
+    const windows=await self.clients.matchAll({type:"window",includeUncontrolled:true});
+    for(const client of windows){
+      if("focus" in client){
+        await client.focus();
+        if("navigate" in client)await client.navigate(target);
+        return;
+      }
+    }
+    if(self.clients.openWindow)await self.clients.openWindow(target);
+  })());
 });
