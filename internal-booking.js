@@ -85,6 +85,9 @@
         '</form>' +
       '</div>';
 
+    var appbar = root.querySelector(".appbar");
+    if (appbar) appbar.insertAdjacentElement("afterend", panel.firstElementChild);
+
     var dateInput = byId("internalDate");
     dateInput.min = new Date().toLocaleDateString("en-CA", { timeZone: "America/Sao_Paulo" });
 
@@ -269,8 +272,7 @@
     if (!byId("internalBookingPanel")) {
       var panel = document.createElement("div");
       renderInternalForm(panel);
-      var appbar = root.querySelector(".appbar");
-      if (appbar) appbar.insertAdjacentElement("afterend", panel.firstElementChild);
+
     }
     markInternalAppointments();
   }
