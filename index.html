@@ -1841,7 +1841,7 @@ if(route==="/app/lembretes"){
  }
  return;
 }
-if(route==="/app/agenda"){appShell("agenda","Agenda e solicitações",`<section class="panel"><h2>Solicitações recebidas</h2><p>Confirme os pedidos aceitos, cancele os indisponíveis e conclua os atendimentos realizados.</p>${appointmentRows()}</section>`);bindAppointmentActions();return;}
+if(route==="/app/agenda"){appShell("agenda","Agenda de atendimentos",`<section class="panel"><h2>Todos os atendimentos</h2><p>Veja os horários cadastrados pela equipe e as solicitações feitas pelos clientes. Confirme, cancele ou conclua cada atendimento.</p>${appointmentRows()}</section>`);bindAppointmentActions();return;}
 if(route==="/app/profissionais"){
  const plan=plans[effectivePlan()]||plans.essential;
  const pendingPlan=state.subscription?.pending_plan?plans[state.subscription.pending_plan]:null;
