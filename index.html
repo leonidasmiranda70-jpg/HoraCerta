@@ -1607,28 +1607,57 @@ function isTrialAccess(){return state.subscription?.status==="trial_active"&&!!s
 function effectivePlan(){return isTrialAccess()?"premium":(state.subscription?.plan||"essential");}
 function isPremium(){if(isTrialAccess())return true;return state.subscription?.status==="active_paid"&&state.subscription?.plan==="premium"&&(!state.subscription?.current_period_end||new Date(state.subscription.current_period_end).getTime()>Date.now());}
 function premiumNav(){const links=[["/app/relatorios","Relatórios"],["/app/fidelidade","Fidelidade"],["/app/pagina","Página personalizada"],["/app/lembretes","Lembretes"]];return '<nav class="premium-nav" aria-label="Recursos Premium">'+links.map(([url,label])=>'<a class="'+(isPremium()?"":"locked")+'" href="'+url+'" data-route="'+url+'"><span class="premium-nav-mark" aria-hidden="true">'+(isPremium()?"✦":"✧")+'</span><span class="premium-nav-copy"><span class="premium-nav-name">'+label+'</span>'+(isPremium()?'<span class="premium-nav-state">Incluído no Premium</span>':'<span class="premium-nav-state">Recurso Premium</span>')+'</span><span class="premium-nav-arrow" aria-hidden="true">›</span></a>').join("")+"</nav>";}
+async function showFlextimixNotification(title,options){
+ if(!("Notification" in window)||Notification.permission!=="granted")return false;
+ try{
+  if("serviceWorker" in navigator){
+   const registration=await navigator.serviceWorker.ready;
+   if(registration&&registration.showNotification){
+    await registration.showNotification(title,Object.assign({icon:"/assets/flextimix-app-icon-192.png",badge:"/assets/flextimix-app-icon-192.png"},options||{}));
+    return true;
+   }
+  }
+ }catch(error){console.warn("Notificação pelo aplicativo indisponível; tentando o navegador.",error);}
+ try{
+  const notice=new Notification(title,options||{});
+  notice.onclick=()=>{window.focus();notice.close();};
+  return true;
+ }catch(error){console.warn("Não foi possível exibir o lembrete:",error);return false;}
+}
 function startReminderWatcher(){
  if(reminderTimer){clearInterval(reminderTimer);reminderTimer=null;}
- // O recurso é exclusivo do Premium e só roda após autorização explícita do navegador.
  if(!isPremium()||!state.business?.reminder_enabled||!("Notification" in window)||Notification.permission!=="granted")return;
- const check=()=>{
-  const now=Date.now(),lead=(Number(state.business.reminder_minutes)||60)*60000;
-  state.appointments.filter(a=>a.status==="confirmed").forEach(a=>{
-   const when=new Date(a.appointment_date+"T"+String(a.appointment_time).slice(0,8));
-   const diff=when.getTime()-now;
-   if(diff>0&&diff<=lead){
-    const key="flextimix-reminder-"+a.id;
-    try{
-     if(!localStorage.getItem(key)){
-      const notice=new Notification("Atendimento se aproximando",{body:a.customer_name+" · "+String(a.appointment_time).slice(0,5)+" · "+a.appointment_date,tag:key});
-      notice.onclick=()=>{window.focus();notice.close();};
-      localStorage.setItem(key,"1");
-     }
-    }catch(error){console.warn("Não foi possível exibir o lembrete:",error);}
+ let checking=false;
+ const check=async()=>{
+  if(checking)return;
+  checking=true;
+  try{
+   const now=Date.now(),lead=(Number(state.business.reminder_minutes)||60)*60000;
+   const upcoming=(state.appointments||[]).filter(a=>a.status==="confirmed");
+   for(const a of upcoming){
+    const date=String(a.appointment_date||"");
+    const time=String(a.appointment_time||"").slice(0,5);
+    if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(date)||!/^\\d{2}:\\d{2}$/.test(time))continue;
+    const when=new Date(date+"T"+time+":00-03:00");
+    const diff=when.getTime()-now;
+    if(diff<=0||diff>lead)continue;
+    const key="flextimix-reminder-"+state.business.id+"-"+a.id;
+    let alreadySent=false;
+    try{alreadySent=localStorage.getItem(key)==="1";}catch(_){}
+    if(alreadySent)continue;
+    const service=(state.services||[]).find(s=>s.id===a.service_id);
+    const dateLabel=new Date(date+"T12:00:00-03:00").toLocaleDateString("pt-BR");
+    const sent=await showFlextimixNotification("Atendimento se aproximando",{
+     body:a.customer_name+" · "+(service?.name||"Atendimento")+" · "+dateLabel+" às "+time,
+     tag:key,
+     data:{url:"/app/agenda",appointmentId:a.id}
+    });
+    if(sent){try{localStorage.setItem(key,"1");}catch(_){}}
    }
-  });
+  }finally{checking=false;}
  };
- check();reminderTimer=setInterval(check,60000);
+ check();
+ reminderTimer=setInterval(check,30000);
 }
 function employeeAppShell(title,body){setHeader("app");$("root").innerHTML=`<div class="app-topbar"><a class="logo flextimix-wordmark" href="/app/agenda" data-route="/app/agenda" aria-label="Flextimix"><span class="wordmark-text"><span class="wordmark-navy">flexti</span><span class="wordmark-blue">mix</span></span><svg class="wordmark-calendar" viewBox="0 0 52 58" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 9V4m26 5V4M8 16h36"/><rect x="5" y="9" width="42" height="44" rx="7"/><path d="M15 26h5m11 0h5M15 36h5m11 0h5M15 46h5m11 0h5"/></g><path d="M3 4l-2-3m48 5 2-3" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></a><div class="account-menu"><span class="business-avatar">${esc((state.employee?.name||"P").slice(0,1).toUpperCase())}</span><span class="account-name">${esc(state.employee?.name||"Profissional")}</span><div class="account-menu-control"><button class="account-settings-trigger" id="employeeAccountMenuButton" type="button" aria-label="Abrir configurações e opções da conta" aria-expanded="false" aria-controls="employeeAccountDropdown" title="Configurações e conta"><span class="menu-label">MENU</span></button><div class="account-dropdown" id="employeeAccountDropdown" hidden><strong>${esc(state.business?.name||"Flextimix")}</strong><button id="employeeLogout" type="button">Sair da conta</button></div></div></div></div><div class="app-layout"><aside class="sidebar"><div class="side-label">ÁREA DO PROFISSIONAL</div><a class="side-link active" href="/app/agenda" data-route="/app/agenda"><span class="nav-icon">▦</span>Minha agenda</a></aside><main class="app-main"><div class="appbar"><div><h1>${title}</h1><p>${esc(state.business?.name||"Acesso da equipe")} · Acesso individual</p></div></div>${body}</main></div>`;const menuButton=$("employeeAccountMenuButton"),menu=$("employeeAccountDropdown");if(menuButton&&menu){menuButton.onclick=()=>{const open=menu.hidden;menu.hidden=!open;menuButton.setAttribute("aria-expanded",String(open));};}const logout=$("employeeLogout");if(logout)logout.onclick=async()=>{await sb.auth.signOut();state.user=null;state.employee=null;state.business=null;go("/");};}function appShell(active,title,body){setHeader("app");const url=location.origin+"/b/"+(state.business?.slug||"");const sub=state.subscription;const label=sub?statusLabel(sub.status):"Sem assinatura";$("root").innerHTML=`<div class="app-topbar"><a class="logo flextimix-wordmark" href="/app" data-route="/app" aria-label="Flextimix"><span class="wordmark-text"><span class="wordmark-navy">flexti</span><span class="wordmark-blue">mix</span></span><svg class="wordmark-calendar" viewBox="0 0 52 58" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 9V4m26 5V4M8 16h36"/><rect x="5" y="9" width="42" height="44" rx="7"/><path d="M15 26h5m11 0h5M15 36h5m11 0h5M15 46h5m11 0h5"/></g><path d="M3 4l-2-3m48 5 2-3" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></a><div class="account-menu"><span class="business-avatar">${esc((state.business?.name||"H").slice(0,1).toUpperCase())}</span><span class="account-name">${esc(state.business?.name||"Meu negócio")}</span><div class="account-menu-control"><button class="account-settings-trigger" id="accountMenuButton" type="button" aria-label="Abrir configurações e opções da conta" aria-expanded="false" aria-controls="accountDropdown" title="Configurações e conta"><span class="menu-label">MENU</span></button><div class="account-dropdown" id="accountDropdown" hidden><strong>${esc(state.business?.name||"Meu negócio")}</strong><a href="/app/configuracoes" data-route="/app/configuracoes">Configurações</a><button id="logout" type="button">Sair da conta</button></div></div></div></div><div class="app-layout">${sidebar(active)}<main class="app-main">${sub?.status==="trial_active"?`<div class="notice">Teste grátis com acesso completo ao Premium: até 10 profissionais, 2.000 agendamentos por mês e todos os recursos. Termina em ${new Date(sub.trial_ends_at).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"})}. Depois do prazo, os recursos operacionais serão bloqueados até a contratação de um plano.</div>`:""}${["trial_expired","past_due"].includes(sub?.status)?`<div class="notice" role="status" style="background:#fff8ed;color:#62513b;border:1px solid #efdfc6"><strong>${sub.status==="trial_expired"?"Seu período de avaliação gratuita foi concluído.":"Sua assinatura precisa de atenção."}</strong> ${sub.status==="trial_expired"?"Seus agendamentos e histórico continuam armazenados e disponíveis para consulta. Para retomar os agendamentos e voltar a aproveitar os recursos da plataforma, escolha o plano ideal para o seu negócio.":"Seus agendamentos e histórico continuam preservados. Regularize sua assinatura para voltar a criar e gerenciar agendamentos."} <a href="/app/assinatura" data-route="/app/assinatura" style="display:inline-block;margin-left:4px;color:#285b79;font-weight:700;text-decoration:underline">${sub.status==="trial_expired"?"Ver planos e reativar acesso":"Acessar assinatura"}</a>.</div>`:""}<div class="appbar"><div><h1>${title}</h1><p>Seu espaço de trabalho <span class="status ${sub?.status==="active_paid"||sub?.status==="trial_active"?"active":""}">${label}</span></p></div><div class="appbar-actions"><a class="btn primary small" href="${url}" target="_blank" rel="noopener">Abrir página pública ↗</a><button class="btn outline small" id="copyLink"><span aria-hidden="true">▢</span> Copiar link</button></div></div>${premiumNav()}${body}</main></div></div>`;
 startReminderWatcher();
@@ -1779,7 +1808,7 @@ if(route==="/app/pagina"){
 if(route==="/app/lembretes"){
  const b=state.business;
  const permission=()=>"Notification" in window?Notification.permission:"unsupported";
- appShell("settings","Lembretes de atendimento",`<section class="panel"><span class="eyebrow">RECURSO PREMIUM</span><h2>Notificações no navegador</h2><p>Receba um aviso neste navegador quando um atendimento confirmado estiver próximo. Para funcionar, permita as notificações e mantenha o Flextimix aberto em uma aba. O aviso é enviado ao responsável que estiver conectado a este painel.</p><div class="notice" id="notificationPermissionStatus" role="status" aria-live="polite"></div><div class="actions" style="margin:12px 0 18px"><button class="btn primary" type="button" id="enableNotifications">Permitir notificações</button><button class="btn outline" type="button" id="testNotification" disabled>Enviar notificação de teste</button></div><form id="reminderForm" class="form-grid"><div class="field"><label for="reminderEnabled">Lembretes automáticos</label><select id="reminderEnabled"><option value="true" ${b.reminder_enabled!==false?"selected":""}>Ativados</option><option value="false" ${b.reminder_enabled===false?"selected":""}>Desativados</option></select></div><div class="field"><label for="reminderMinutes">Avisar com antecedência</label><select id="reminderMinutes">${[15,30,60,120,240,1440].map(n=>'<option value="'+n+'" '+(Number(b.reminder_minutes||60)===n?"selected":"")+'>'+(n===1440?"24 horas":n+" minutos")+'</option>').join("")}</select></div><div class="wide"><button class="btn primary">Salvar preferências</button></div></form><div id="reminderMessage" aria-live="polite"></div></section><section class="panel"><h2>Como funciona</h2><p>O Flextimix verifica os atendimentos confirmados e mostra um aviso no horário configurado. Se o navegador bloquear a permissão, abra as configurações do site no navegador e permita notificações.</p><p class="muted" style="font-size:12px;margin-bottom:0">Importante: nesta versão, os avisos funcionam enquanto o painel estiver aberto. Notificações push com o navegador fechado ainda não fazem parte do sistema.</p></section><section class="panel"><h2>Mensagem para o cliente</h2><p>O lembrete automático por WhatsApp depende de conectar um provedor oficial de mensagens. Por enquanto, o envio ao cliente ainda não está automatizado.</p></section>`);
+ appShell("settings","Lembretes de atendimento",`<section class="panel"><span class="eyebrow">RECURSO PREMIUM</span><h2>Notificações no navegador</h2><p>Receba um aviso antecipado neste navegador para cada atendimento confirmado. Permita as notificações e mantenha o Flextimix aberto; ele pode ficar em segundo plano enquanto você trabalha em outras abas.</p><div class="notice" id="notificationPermissionStatus" role="status" aria-live="polite"></div><div class="actions" style="margin:12px 0 18px"><button class="btn primary" type="button" id="enableNotifications">Permitir notificações</button><button class="btn outline" type="button" id="testNotification" disabled>Enviar notificação de teste</button></div><form id="reminderForm" class="form-grid"><div class="field"><label for="reminderEnabled">Lembretes automáticos</label><select id="reminderEnabled"><option value="true" ${b.reminder_enabled!==false?"selected":""}>Ativados</option><option value="false" ${b.reminder_enabled===false?"selected":""}>Desativados</option></select></div><div class="field"><label for="reminderMinutes">Avisar com antecedência</label><select id="reminderMinutes">${[15,30,60,120,240,1440].map(n=>'<option value="'+n+'" '+(Number(b.reminder_minutes||60)===n?"selected":"")+'>'+(n===1440?"24 horas":n+" minutos")+'</option>').join("")}</select></div><div class="wide"><button class="btn primary">Salvar preferências</button></div></form><div id="reminderMessage" aria-live="polite"></div></section><section class="panel"><h2>Como funciona</h2><p>O Flextimix verifica os atendimentos confirmados e mostra um aviso no horário configurado. Se o navegador bloquear a permissão, abra as configurações do site no navegador e permita notificações.</p><p class="muted" style="font-size:12px;margin-bottom:0">Importante: nesta versão, os avisos funcionam enquanto o painel estiver aberto. Notificações push com o navegador fechado ainda não fazem parte do sistema.</p></section><section class="panel"><h2>Mensagem para o cliente</h2><p>O lembrete automático por WhatsApp depende de conectar um provedor oficial de mensagens. Por enquanto, o envio ao cliente ainda não está automatizado.</p></section>`);
  const permissionStatus=$("notificationPermissionStatus"),enableButton=$("enableNotifications"),testButton=$("testNotification");
  const refreshPermission=()=>{
   const current=permission();
@@ -1805,11 +1834,11 @@ if(route==="/app/lembretes"){
    msg("reminderMessage",result==="granted"?"Permissão ativada. Você já pode enviar uma notificação de teste.":result==="denied"?"Permissão bloqueada. Altere essa opção nas configurações do site no navegador.":"Permissão não concedida.",result!=="granted");
   }catch(error){msg("reminderMessage","Não foi possível solicitar a permissão neste navegador.",true);}
  };
- testButton.onclick=()=>{
+ testButton.onclick=async()=>{
   if(!isPremium()||permission()!=="granted")return;
-  try{const notice=new Notification("Flextimix — notificações ativadas",{body:"Tudo certo! Este navegador pode mostrar os lembretes dos seus atendimentos."});notice.onclick=()=>{window.focus();notice.close();};}
-  catch(error){msg("reminderMessage","O navegador não conseguiu exibir a notificação de teste.",true);}
- };
+  const sent=await showFlextimixNotification("Flextimix — notificações ativadas",{body:"Tudo certo! Este navegador pode mostrar os lembretes antecipados dos seus atendimentos.",tag:"flextimix-test"});
+  if(!sent)msg("reminderMessage","O navegador não conseguiu exibir a notificação de teste.",true);
+ }
  return;
 }
 if(route==="/app/agenda"){appShell("agenda","Agenda e solicitações",`<section class="panel"><h2>Solicitações recebidas</h2><p>Confirme os pedidos aceitos, cancele os indisponíveis e conclua os atendimentos realizados.</p>${appointmentRows()}</section>`);bindAppointmentActions();return;}
