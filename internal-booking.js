@@ -293,7 +293,7 @@
 
   function attach() {
     var title = currentAgendaTitle();
-    if (title !== "Agenda e solicitações" && title !== "Minha agenda") return;
+    if (title !== "Agenda e solicitações" && title !== "Agenda de atendimentos" && title !== "Minha agenda") return;
     addStyles();
 
     var actions = root.querySelector(".appbar-actions");
